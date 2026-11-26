@@ -508,9 +508,9 @@
     "semantic_hash": "fe284d600257aa57e1cf0134866ae88f"
   },
   "web/src/app/catalog/catalog-client.tsx": {
-    "mtime": 1795687335.7914655,
-    "seen": 1795687361.4766788,
-    "ast_hash": "041fb25735e31033e44196d1add2baf3",
+    "mtime": 1795688115.4983568,
+    "seen": 1795688300.2852879,
+    "ast_hash": "1d06ddb1c4ecb52c4ef9128e6f878dad",
     "semantic_hash": ""
   },
   "web/src/app/catalog/page.tsx": {
@@ -730,9 +730,9 @@
     "semantic_hash": ""
   },
   "data/README.md": {
-    "mtime": 1795687335.9066002,
-    "seen": 1795687361.477984,
-    "ast_hash": "cbb961dad33a2314990527d046c8922d",
+    "mtime": 1795687436.0880432,
+    "seen": 1795688300.286619,
+    "ast_hash": "0bc212de30645e56656ba3f929d8ced2",
     "semantic_hash": ""
   },
   "docs/ASSET_SOURCES.md": {
