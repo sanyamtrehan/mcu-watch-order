@@ -215,3 +215,6 @@
 .titleDrawer > footer { align-items: center; border-top: 1px solid rgb(36 215 255 / .15); display: flex; gap: .8rem; justify-content: space-between; padding-top: 1rem; }.titleDrawer > footer a { align-items: center; color: var(--cyan); display: flex; font-size: .64rem; gap: .3rem; text-align: right; }
 @media (max-width: 1100px) { .filterGroup { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .filterGroup { grid-template-columns: 1fr; }.filterMenu:nth-child(4) .filterPopover { width: 100%; }.inspectRunButton { border-bottom: 1px solid rgb(36 215 255 / .16); border-right: 0; min-height: 2.5rem; }.drawerActions { grid-template-columns: 1fr; } }
+
+.page .episodeTitle { color: #c9deef; font-family: inherit; font-size: .9rem; font-weight: 500; letter-spacing: 0; line-height: 1.5; margin: .4rem 0 0; overflow-wrap: anywhere; text-transform: none; }
+.sourceCredit { color: rgb(139 164 193); font-size: .75rem; line-height: 1.6; margin: 1rem 0 0; }.sourceCredit a { color: var(--cyan); text-decoration: underline; text-underline-offset: .15em; }

@@ -1,16 +1,34 @@
 # MCU Release Catalog Seed
 
 `mcu-release-catalog.json` is the normalized catalog snapshot used by the
-Next.js/Supabase application. It contains 916 release-order entries:
+Next.js/Supabase application. It contains 955 release-order entries:
 
-- 71 movies
-- 14 specials and one-shots
-- 41 series with 831 episodes
+- 77 movies
+- 18 specials and one-shots
+- 44 series with 860 episodes
 
 Each title, season, episode, and watchable item has a stable ID. Movies and
 specials have one watch unit; every TV episode has one watch unit. This lets
 future progress rows and ordering entries remain stable when display names or
 metadata are corrected.
+
+Episode names are stored as `catalog_episodes.title` and as `title` on each seed
+episode, separately from the parent series title. The November 26, 2026 backfill
+covers all 860 existing episodes. Future unconfirmed names may be `null`; missing,
+blank, or non-string names fail seed validation. Existing IDs and episode numbers
+are preserved, including combined episodes.
+
+Titles are attributed to [TVmaze](https://www.tvmaze.com) under
+[CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/), with
+[TheTVDB](https://thetvdb.com/series/marvel-studios-legends/allseasons/official)
+used for Legends. Per-series source links and numbering adjustments are recorded
+in `source.episodeTitles` in the seed. The app reads stored titles; browsing the
+catalog does not make requests to these providers.
+
+Run `npm run catalog:test` to verify the backfill and title validation. Apply
+`20261126000100_add_episode_titles.sql` before deploying the updated web app or
+MCP function; the migration adds the column and backfills titles without
+rebuilding release order or changing watch progress.
 
 `titleRelations` contains curated, direct movie-sequel edges. An edge points
 from the sequel to its immediate predecessor. It deliberately does not imply
@@ -32,6 +50,6 @@ Special-format sources:
 - [Marvel One-Shots](https://en.wikipedia.org/wiki/Marvel_One-Shots)
 - [Marvel's Special Presentations](https://en.wikipedia.org/wiki/Marvel%27s_Special_Presentations)
 
-This is a baseline, not the final catalog. It currently reaches May 2026 and
+This is a baseline, not the final catalog. It currently reaches November 2026 and
 still needs periodic review for corrected titles, source URLs and revisions,
 additional releases, title relationships, and curated chronological ordering.

@@ -9,6 +9,26 @@ export type CatalogUnit = {
   runtimeMinutes: number
   seasonNumber: number | null
   episodeNumber: string | null
+  episodeTitle: string | null
+}
+
+export function matchesCatalogQuery(unit: CatalogUnit, query: string) {
+  const needle = query.trim().toLocaleLowerCase()
+  return unit.title.toLocaleLowerCase().includes(needle) || Boolean(unit.episodeTitle?.toLocaleLowerCase().includes(needle))
+}
+
+export function unitResult(unit: CatalogUnit) {
+  return {
+    id: unit.id,
+    position: unit.position,
+    title: unit.title,
+    type: unit.kind,
+    releaseDate: unit.releaseDate,
+    runtimeMinutes: unit.runtimeMinutes,
+    season: unit.seasonNumber,
+    episode: unit.episodeNumber,
+    episodeTitle: unit.episodeTitle,
+  }
 }
 
 export function summarizeProgress(units: CatalogUnit[], watchedIds: Set<string>) {

@@ -7,6 +7,7 @@ type WatchUnitKind = 'movie' | 'special' | 'episode';
 
 interface Episode {
   id: string;
+  title: string | null;
   number: string;
   releaseDate: string;
   watchUnitId: string;
@@ -104,7 +105,7 @@ async function importCatalog() {
     );
     const episodeRows = catalog.series.flatMap((series) =>
       series.seasons.flatMap((season) =>
-        season.episodes.map((episode) => [episode.id, season.id, episode.number, episode.releaseDate]),
+        season.episodes.map((episode) => [episode.id, season.id, episode.number, episode.releaseDate, episode.title]),
       ),
     );
     const watchUnitRows: unknown[][] = [
@@ -126,7 +127,7 @@ async function importCatalog() {
 
     await bulkUpsert(queryRunner, 'catalog_titles', ['id', 'title', 'kind', 'release_date'], titleRows, ['id'], ['title', 'kind', 'release_date'], ['"updated_at" = now()']);
     await bulkUpsert(queryRunner, 'catalog_seasons', ['id', 'title_id', 'season_number'], seasonRows, ['id'], ['title_id', 'season_number']);
-    await bulkUpsert(queryRunner, 'catalog_episodes', ['id', 'season_id', 'episode_number', 'release_date'], episodeRows, ['id'], ['season_id', 'episode_number', 'release_date']);
+    await bulkUpsert(queryRunner, 'catalog_episodes', ['id', 'season_id', 'episode_number', 'release_date', 'title'], episodeRows, ['id'], ['season_id', 'episode_number', 'release_date', 'title']);
     await bulkUpsert(queryRunner, 'watch_units', ['id', 'title_id', 'kind', 'release_date', 'episode_id', 'runtime_minutes'], watchUnitRows, ['id'], ['title_id', 'kind', 'release_date', 'episode_id', 'runtime_minutes']);
     await bulkUpsert(
       queryRunner,

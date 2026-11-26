@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { summarizeProgress, summarizeTitleProgress } from './catalog.ts'
+import { matchesCatalogQuery, summarizeProgress, summarizeTitleProgress, unitResult } from './catalog.ts'
 
 const unit = (id, runtimeMinutes, title = `Title ${id}`, titleId = id) => ({
   id,
@@ -13,6 +13,7 @@ const unit = (id, runtimeMinutes, title = `Title ${id}`, titleId = id) => ({
   runtimeMinutes,
   seasonNumber: null,
   episodeNumber: null,
+  episodeTitle: null,
 })
 
 test('summarizes only catalog progress and returns the next release-order item', () => {
@@ -55,4 +56,21 @@ test('returns title choices instead of guessing an ambiguous partial match', () 
   ], new Set(), 'Spider')
 
   assert.deepEqual(progress.matches?.map(({ title }) => title), ['Spider-Man', 'Spider-Man 2'])
+})
+
+test('searches episode titles and preserves the parent series in tool results', () => {
+  const episode = { ...unit('1', 45, 'Loki', 'loki'), kind: 'episode', titleKind: 'series', seasonNumber: 1, episodeNumber: '1', episodeTitle: 'Glorious Purpose' }
+  assert.equal(matchesCatalogQuery(episode, ' glorious PURPOSE '), true)
+  assert.equal(matchesCatalogQuery(episode, 'Loki'), true)
+  assert.equal(matchesCatalogQuery(episode, 'Wanda'), false)
+  assert.equal(matchesCatalogQuery(unit('2', 100), 'Glorious Purpose'), false)
+  assert.equal(matchesCatalogQuery(unit('2', 100), ''), true)
+  assert.deepEqual(unitResult(episode), {
+    id: '1', position: 1, title: 'Loki', type: 'episode', releaseDate: '2026-01-01',
+    runtimeMinutes: 45, season: 1, episode: '1', episodeTitle: 'Glorious Purpose',
+  })
+  assert.equal(unitResult(unit('2', 100)).episodeTitle, null)
+  const progress = summarizeTitleProgress([episode], new Set(), 'Loki')
+  assert.equal(progress.next?.episodeTitle, 'Glorious Purpose')
+  assert.equal(progress.units?.[0].episodeTitle, 'Glorious Purpose')
 })

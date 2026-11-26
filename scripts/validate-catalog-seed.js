@@ -43,6 +43,12 @@ assertUnique(seasons.map(({ id }) => id), 'Season IDs');
 assertUnique(watchUnits.map(({ watchUnitId }) => watchUnitId), 'Watch-unit IDs');
 assertUnique(episodes.map(({ id }) => id), 'Episode IDs');
 
+for (const episode of episodes) {
+  if (episode.title !== null && (typeof episode.title !== 'string' || !episode.title.trim())) {
+    throw new Error(`Invalid episode title for ${episode.id}: ${episode.title}`);
+  }
+}
+
 for (const item of watchUnits) {
   if (!Number.isInteger(item.runtimeMinutes) || item.runtimeMinutes <= 0) {
     throw new Error(`Invalid runtime for ${item.id}: ${item.runtimeMinutes}`);

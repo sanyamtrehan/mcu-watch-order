@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "catalog:validate": "node scripts/validate-catalog-seed.js",
+    "catalog:test": "node --test scripts/episode-titles.test.mjs",
     "catalog:runtimes": "node scripts/fetch-catalog-runtimes.mjs",
     "catalog:import": "node scripts/import-catalog-seed.js",
     "mcp:test": "node --test --experimental-strip-types supabase/functions/mcp/catalog.test.mjs",

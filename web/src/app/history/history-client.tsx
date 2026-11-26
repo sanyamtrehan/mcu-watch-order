@@ -35,7 +35,7 @@ export function HistoryClient({ units, account, initialRemoteHistory }: Props) {
   </main>;
 }
 
-function unitLabel(unit: DashboardUnit) { return unit.unitKind === "episode" ? `Season ${unit.seasonNumber} · Episode ${unit.episodeNumber}` : unit.unitKind === "movie" ? "Feature film" : "Special"; }
+function unitLabel(unit: DashboardUnit) { return unit.unitKind === "episode" ? `Season ${unit.seasonNumber} · Episode ${unit.episodeNumber}${unit.episodeTitle ? ` · ${unit.episodeTitle}` : ""}` : unit.unitKind === "movie" ? "Feature film" : "Special"; }
 function formatTimestamp(value: string) { return new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short" }).format(new Date(value)); }
 function subscribe(onChange: () => void) { window.addEventListener("storage", onChange); window.addEventListener(LOCAL_WATCH_HISTORY_EVENT, onChange); return () => { window.removeEventListener("storage", onChange); window.removeEventListener(LOCAL_WATCH_HISTORY_EVENT, onChange); }; }
 function snapshot() { return window.localStorage.getItem(LOCAL_WATCH_HISTORY_KEY) ?? ""; }

@@ -5,7 +5,7 @@ import { pipeline } from 'npm:@supabase/middleware@1'
 import { withOAuthProtectedResource, withSupabase } from 'npm:@supabase/server@1'
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@^2.117.2'
 import { z } from 'npm:zod@^4.3.6'
-import { summarizeProgress, summarizeTitleProgress, type CatalogUnit } from './catalog.ts'
+import { matchesCatalogQuery, summarizeProgress, summarizeTitleProgress, unitResult, type CatalogUnit } from './catalog.ts'
 
 type Embedded<T> = T | T[] | null
 const oauthMeta = {
@@ -23,6 +23,7 @@ type OrderingRecord = {
     title: Embedded<{ id: string; title: string; kind: CatalogUnit['titleKind'] }>
     episode: Embedded<{
       episode_number: string
+      title: string | null
       season: Embedded<{ season_number: number }>
     }>
   }>
@@ -39,7 +40,7 @@ async function loadCatalog(supabase: SupabaseClient): Promise<CatalogUnit[]> {
       watch_unit:watch_units!inner(
         id, title_id, kind, release_date, runtime_minutes,
         title:catalog_titles!inner(id, title, kind),
-        episode:catalog_episodes(episode_number, season:catalog_seasons(season_number))
+        episode:catalog_episodes(episode_number, title, season:catalog_seasons(season_number))
       )
     `)
     .eq('ordering_id', 'release')
@@ -65,6 +66,7 @@ async function loadCatalog(supabase: SupabaseClient): Promise<CatalogUnit[]> {
       runtimeMinutes: unit.runtime_minutes,
       seasonNumber: season?.season_number ?? null,
       episodeNumber: episode?.episode_number ?? null,
+      episodeTitle: episode?.title ?? null,
     }]
   })
 }
@@ -73,19 +75,6 @@ async function loadWatchedIds(supabase: SupabaseClient) {
   const { data, error } = await supabase.from('watch_progress').select('watch_unit_id').eq('status', 'watched')
   if (error) throw new Error(`Unable to load watch progress: ${error.message}`)
   return new Set((data ?? []).map(({ watch_unit_id }) => watch_unit_id as string))
-}
-
-function unitResult(unit: CatalogUnit) {
-  return {
-    id: unit.id,
-    position: unit.position,
-    title: unit.title,
-    type: unit.kind,
-    releaseDate: unit.releaseDate,
-    runtimeMinutes: unit.runtimeMinutes,
-    season: unit.seasonNumber,
-    episode: unit.episodeNumber,
-  }
 }
 
 function result(value: Record<string, unknown>) {
@@ -108,7 +97,7 @@ Deno.serve(
         server.registerTool(
           'search_catalog',
           {
-            description: 'Search the MCU watch-order catalog by title. Use this when the user asks whether a movie, special, series, season, or episode is in the catalog.',
+            description: 'Search the MCU watch-order catalog by movie, special, series, or episode title. Use this when the user asks whether a movie, special, series, season, or episode is in the catalog.',
             inputSchema: z.object({
               query: z.string().max(100).default(''),
               type: z.enum(['all', 'movie', 'special', 'episode']).default('all'),
@@ -121,7 +110,7 @@ Deno.serve(
             const needle = query.trim().toLocaleLowerCase()
             const units = (await loadCatalog(supabase))
               .filter((unit) => type === 'all' || unit.kind === type)
-              .filter((unit) => !needle || unit.title.toLocaleLowerCase().includes(needle))
+              .filter((unit) => matchesCatalogQuery(unit, needle))
               .slice(0, limit)
               .map(unitResult)
             return result({ units, count: units.length })

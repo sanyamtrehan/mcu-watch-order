@@ -3,7 +3,7 @@ import { collectPages } from "@/lib/supabase/pagination";
 
 type TitleRow = { id: string; title: string; kind: "movie" | "special" | "series" };
 type SeasonRow = { id: string; season_number: number };
-type EpisodeRow = { id: string; season_id: string; episode_number: string };
+type EpisodeRow = { id: string; season_id: string; episode_number: string; title: string | null };
 type WatchUnitRow = {
   id: string;
   title_id: string;
@@ -27,6 +27,7 @@ export type DashboardUnit = {
   seasonNumber: number | null;
   seasonId: string | null;
   episodeNumber: string | null;
+  episodeTitle: string | null;
 };
 
 export type TitleRelationship = {
@@ -48,7 +49,7 @@ export async function getReleaseOrderCatalog(): Promise<ReleaseOrderCatalog> {
     collectPages<OrderingRow>((from, to) => supabase.from("ordering_entries").select("position, watch_unit_id").eq("ordering_id", "release").order("position").range(from, to)),
     collectPages<WatchUnitRow>((from, to) => supabase.from("watch_units").select("id, title_id, episode_id, kind, release_date, runtime_minutes").order("id").range(from, to)),
     collectPages<TitleRow>((from, to) => supabase.from("catalog_titles").select("id, title, kind").order("id").range(from, to)),
-    collectPages<EpisodeRow>((from, to) => supabase.from("catalog_episodes").select("id, season_id, episode_number").order("id").range(from, to)),
+    collectPages<EpisodeRow>((from, to) => supabase.from("catalog_episodes").select("id, season_id, episode_number, title").order("id").range(from, to)),
     collectPages<SeasonRow>((from, to) => supabase.from("catalog_seasons").select("id, season_number").order("id").range(from, to)),
     collectPages<RelationRow>((from, to) => supabase.from("title_relations").select("from_title_id, to_title_id, type").order("from_title_id").order("to_title_id").range(from, to)),
   ]);
@@ -78,6 +79,7 @@ export async function getReleaseOrderCatalog(): Promise<ReleaseOrderCatalog> {
       seasonNumber: season?.season_number ?? null,
       seasonId: episode?.season_id ?? null,
       episodeNumber: episode?.episode_number ?? null,
+      episodeTitle: episode?.title ?? null,
     }];
   });
 
