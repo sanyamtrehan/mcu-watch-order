@@ -229,9 +229,9 @@
   .heading > span { margin-top: 0; }
   .filterGroup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .filterMenu:nth-child(4) { grid-column: 1 / -1; }
-  .filterMenu summary { min-height: 3.5rem; padding: .6rem; }
+  .filterMenu summary { min-height: 3rem; padding: .5rem .6rem; }
   .filterMenu summary > span { font-size: .65rem; }
-  .filterMenu summary strong { font-size: .875rem; }
+  .filterMenu summary strong { font-size: .8125rem; }
   .filterMenu .filterPopover,
   .filterMenu:nth-child(3) .filterPopover,
   .filterMenu:nth-child(4) .filterPopover { left: 0; min-width: 0; right: auto; width: 100%; }
@@ -259,16 +259,16 @@
   .tableConsoleHeader > span { font-size: .6rem; overflow-wrap: anywhere; }
   .tableWrap table { display: block; min-width: 0; padding: 0; width: 100%; }
   .tableWrap thead { clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
-  .tableWrap tbody { display: grid; gap: .75rem; }
+  .tableWrap tbody { display: grid; gap: .5rem; }
   .tableWrap tbody tr {
     background-color: rgb(5 14 31 / .96);
     border: 1px solid rgb(132 185 255 / .2);
     border-radius: 12px;
     display: grid;
-    gap: .65rem .75rem;
+    gap: .35rem .6rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     min-width: 0;
-    padding: .75rem;
+    padding: .6rem;
   }
   .tableWrap tbody tr.watchedRow { background-color: rgb(5 34 42 / .96); }
   .tableWrap tbody tr.selectedRow { border-color: var(--cyan); box-shadow: inset 3px 0 var(--cyan); }
@@ -288,45 +288,48 @@
   .tableWrap .rowSelector > span { display: inline; font-size: .75rem; margin: 0; }
   .selectCell input { height: 20px; width: 20px; }
   .tableWrap td.recordCell { align-self: center; text-align: right; }
-  .tableWrap td.recordCell > strong { font-size: .875rem; }
+  .tableWrap td.recordCell > strong { font-size: .75rem; }
   .recordCell > strong::before { content: "#"; }
   .tableWrap td.recordCell > span { display: none; }
   .tableWrap td.titleCell { grid-column: 1 / -1; }
   .tableWrap .titleCell .inspectTitle { min-height: 44px; width: 100%; }
-  .tableWrap .titleCell .inspectTitle strong { font-size: 1rem; line-height: 1.4; overflow: visible; overflow-wrap: anywhere; white-space: normal; }
+  .tableWrap .titleCell .inspectTitle strong { font-size: .875rem; line-height: 1.3; overflow: visible; overflow-wrap: anywhere; white-space: normal; }
+  .page .episodeTitle { font-size: .8125rem; line-height: 1.35; margin-top: .15rem; }
   .tableWrap .titleCell .episodeInline { max-width: 100%; }
   .tableWrap .titleCell .episodeInline small { font-size: .625rem; }
-  .tableWrap .titleCell .episodeInline b { font-size: .875rem; }
+  .tableWrap .titleCell .episodeInline b { font-size: .75rem; }
+  .tableWrap .titleCell .episodeInline { margin-top: .3rem; }
+  .tableWrap .titleCell .episodeInline > span { gap: .4rem; padding: .2rem .45rem; }
   .tableWrap .titleCell .identityBadges > span { font-size: .625rem; max-width: 100%; overflow-wrap: anywhere; width: auto; }
   .rowMeta { flex-wrap: wrap; }
   .rowMeta span { font-size: .65rem; }
   .tableWrap td.classCell,
-  .tableWrap td.releaseCell { border-top: 1px solid rgb(132 185 255 / .15); padding-top: .65rem; }
+  .tableWrap td.releaseCell { border-top: 1px solid rgb(132 185 255 / .15); padding-top: .4rem; }
   .classCell::before,
-  .releaseCell::before { color: #9eafc9; display: block; font-size: .7rem; margin-bottom: .25rem; }
+  .releaseCell::before { color: #9eafc9; display: block; font-size: .625rem; margin-bottom: .15rem; }
   .classCell::before { content: "Runtime"; }
   .releaseCell::before { content: "Released"; }
   .classCell strong,
   .releaseCell span,
   .progressCell small { display: none; }
   .classCell span,
-  .releaseCell time { color: #dce5f4; font-size: .8rem; letter-spacing: 0; line-height: 1.5; margin: 0; text-transform: none; }
+  .releaseCell time { color: #dce5f4; font-size: .75rem; letter-spacing: 0; line-height: 1.4; margin: 0; text-transform: none; }
   .tableWrap td.progressCell { align-self: center; }
   .progressCell .statusWatched,
   .progressCell .statusUnwatched { font-size: .7rem; }
   .tableWrap .actionCell .watchButton,
-  .tableWrap .actionCell .undoButton { font-size: .8rem; min-height: 44px; min-width: 0; width: 100%; }
+  .tableWrap .actionCell .undoButton { font-size: .75rem; min-height: 44px; min-width: 0; width: 100%; }
   .tableWrap tbody tr.episodeRunRow { background: transparent; border: 0; display: block; padding: 0; }
   .tableWrap .episodeRunRow > td { display: block; }
   .episodeRunSummary { display: grid; grid-template-columns: minmax(0, 1fr) 44px; }
   .episodeRunSelector { font-size: .7rem; min-height: 44px; }
   .episodeRunSelector input { height: 20px; width: 20px; }
   .inspectRunButton { min-height: 44px; min-width: 44px; }
-  .episodeRunToggle { gap: .75rem; grid-column: 1 / -1; padding: 1rem; width: 100%; }
+  .episodeRunToggle { gap: .5rem; grid-column: 1 / -1; padding: .75rem; width: 100%; }
   .episodeRunTitle { grid-column: 1 / -1; }
-  .episodeRunTitle strong { font-size: 1rem; line-height: 1.4; overflow: visible; overflow-wrap: anywhere; white-space: normal; }
+  .episodeRunTitle strong { font-size: .875rem; line-height: 1.3; overflow: visible; overflow-wrap: anywhere; white-space: normal; }
   .episodeRunToggle small { font-size: .625rem; }
-  .episodeRunTitle > span { font-size: .7rem; line-height: 1.7; }
+  .episodeRunTitle > span { font-size: .65rem; line-height: 1.5; }
   .episodeRunProgress { align-items: baseline; display: flex; gap: .5rem; grid-column: 1; grid-row: 2; }
   .episodeRunCommand { font-size: .7rem; grid-column: 2; grid-row: 2; }
   .episodeRunMatches { grid-column: 1 / -1; grid-row: 3; }
