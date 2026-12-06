@@ -1,7 +1,7 @@
-# Graph Report - mcu-watch-order  (2026-11-26)
+# Graph Report - mcu-watch-order  (2026-12-07)
 
 ## Corpus Check
-- 171 files · ~108,524 words
+- 171 files · ~108,666 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 28 file(s) not represented in the graph (top: (none) 9, .css 7, .scss 6)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f1741664`
+- Built from commit: `c9ea4b00`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -616,8 +616,8 @@ _Questions this graph is uniquely positioned to answer:_
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `catalog-client.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.1168091168091168 - nodes in this community are weakly interconnected._
-- **Why does `CommandNav()` connect `local-dashboard.tsx` to `sound-toggle.tsx`, `Dashboard Delivery Phases`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+- **Why does `next` connect `next` to `catalog-client.tsx`, `web/package.json`, `login/page.tsx`, `local-dashboard.tsx`, `createClient`?**
+  _High betweenness centrality (0.009) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `LocalDashboard()` (e.g. with `historySnapshot()` and `serverSnapshot()`) actually correct?**
   _`LocalDashboard()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **Should `frontend/package.json` be split into smaller, more focused modules?**

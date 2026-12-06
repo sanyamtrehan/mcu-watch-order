@@ -1,11 +1,11 @@
 # MCU Release Catalog Seed
 
 `mcu-release-catalog.json` is the normalized catalog snapshot used by the
-Next.js/Supabase application. It contains 955 release-order entries:
+Next.js/Supabase application. It contains 959 release-order entries:
 
 - 77 movies
 - 18 specials and one-shots
-- 44 series with 860 episodes
+- 45 series with 864 episodes
 
 Each title, season, episode, and watchable item has a stable ID. Movies and
 specials have one watch unit; every TV episode has one watch unit. This lets
@@ -53,3 +53,7 @@ Special-format sources:
 This is a baseline, not the final catalog. It currently reaches November 2026 and
 still needs periodic review for corrected titles, source URLs and revisions,
 additional releases, title relationships, and curated chronological ordering.
+
+Marvel Zombies season 1 adds four episodes released September 24, 2025. Episode
+names and runtimes (37, 33, 32 and 31 minutes) are sourced from
+[TVmaze](https://www.tvmaze.com/shows/58949/marvel-zombies/episodeguide).

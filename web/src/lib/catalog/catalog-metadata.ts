@@ -22,7 +22,7 @@ const SOURCES: Record<CatalogCollectionId, { label: string; url: string }> = {
   web: { label: "Wikipedia · MCU digital series", url: "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series" },
 };
 
-const ANIMATION = ["spider-verse", "spider-ham", "spider-within", "series-modok", "series-hit-monkey", "series-what-if", "series-i-am-groot", "friendly-neighborhood"];
+const ANIMATION = ["spider-verse", "spider-ham", "spider-within", "series-modok", "series-hit-monkey", "series-what-if", "series-marvel-zombies", "series-i-am-groot", "friendly-neighborhood"];
 const WEB = ["double-agent", "academy", "whih-newsfront", "slingshot", "daily-bugle"];
 const DEFENDERS = ["series-daredevil", "series-jessica-jones", "series-luke-cage", "series-iron-fist", "series-the-defenders", "series-the-punisher", "series-echo", "daredevil-born-again", "movie-daredevil", "movie-elektra", "punisher-one-last-kill"];
 const SPIDER = ["spider-man", "spider-noir", "peter-s-to-do-list", "movie-venom", "movie-morbius", "movie-madame-web", "movie-kraven"];

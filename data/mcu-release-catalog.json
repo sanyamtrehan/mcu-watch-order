@@ -32,7 +32,8 @@
       "https://en.wikipedia.org/wiki/Spider-Man:_Brand_New_Day",
       "https://en.wikipedia.org/wiki/Wonder_Man_(TV_series)",
       "https://en.wikipedia.org/wiki/Daredevil:_Born_Again_season_2",
-      "https://en.wikipedia.org/wiki/VisionQuest"
+      "https://en.wikipedia.org/wiki/VisionQuest",
+      "https://en.wikipedia.org/wiki/Marvel_Zombies_(TV_series)"
     ],
     "notes": "Release dates are cross-checked against Wikipedia and the Marvel Cinematic Universe Wiki. The release catalog includes MCU titles through Phase Five and released Phase Six titles through VisionQuest, plus the live-action Marvel realities connected through the MCU multiverse and selected legacy films and shorts: Raimi Spider-Man, Amazing Spider-Man, Sony Spider-Man Universe including the live-action Spider-Noir series and released animated Spider-Verse films and shorts, Fox X-Men, Fantastic Four, Blade, Ghost Rider, Hulk, Punisher, and Daredevil/Elektra. Existing stable IDs are preserved so catalog refreshes do not detach watch progress.",
     "completeMcuPhase": 5,
@@ -42,7 +43,8 @@
       "Daredevil: Born Again season 2",
       "The Punisher: One Last Kill",
       "Spider-Man: Brand New Day",
-      "VisionQuest"
+      "VisionQuest",
+      "Marvel Zombies"
     ],
     "runtime": {
       "lastReviewed": "2026-11-16",
@@ -128,7 +130,8 @@
         "series-ironheart": "https://www.tvmaze.com/shows/47859/ironheart",
         "series-wonder-man": "https://www.tvmaze.com/shows/62569/wonder-man",
         "series-spider-noir": "https://www.tvmaze.com/shows/77003/spider-noir",
-        "series-visionquest": "https://www.tvmaze.com/shows/64950/visionquest"
+        "series-visionquest": "https://www.tvmaze.com/shows/64950/visionquest",
+        "series-marvel-zombies": "https://www.tvmaze.com/shows/58949/marvel-zombies"
       },
       "notes": "TVmaze titles matched by series, season, episode and release date. Existing combined Agents of S.H.I.E.L.D. entries retain both part titles. Blade combines the two pilot parts; Assembled episodes 15–23 map to TVmaze season 2; Daily Bugle season 2 episodes 14–19 map to TVmaze season 4. Existing IDs, numbering and release dates are preserved."
     }
@@ -8182,6 +8185,50 @@
       "id": "series-ironheart"
     },
     {
+      "title": "Marvel Zombies",
+      "seasons": [
+        {
+          "number": 1,
+          "episodes": [
+            {
+              "number": "1",
+              "releaseDate": "2025-09-24",
+              "id": "series-marvel-zombies-season-1-episode-1",
+              "watchUnitId": "watch-series-marvel-zombies-season-1-episode-1",
+              "runtimeMinutes": 37,
+              "title": "Episode 1"
+            },
+            {
+              "number": "2",
+              "releaseDate": "2025-09-24",
+              "id": "series-marvel-zombies-season-1-episode-2",
+              "watchUnitId": "watch-series-marvel-zombies-season-1-episode-2",
+              "runtimeMinutes": 33,
+              "title": "Episode 2"
+            },
+            {
+              "number": "3",
+              "releaseDate": "2025-09-24",
+              "id": "series-marvel-zombies-season-1-episode-3",
+              "watchUnitId": "watch-series-marvel-zombies-season-1-episode-3",
+              "runtimeMinutes": 32,
+              "title": "Episode 3"
+            },
+            {
+              "number": "4",
+              "releaseDate": "2025-09-24",
+              "id": "series-marvel-zombies-season-1-episode-4",
+              "watchUnitId": "watch-series-marvel-zombies-season-1-episode-4",
+              "runtimeMinutes": 31,
+              "title": "Episode 4"
+            }
+          ],
+          "id": "series-marvel-zombies-season-1"
+        }
+      ],
+      "id": "series-marvel-zombies"
+    },
+    {
       "title": "Wonder Man",
       "seasons": [
         {
@@ -8699,6 +8746,11 @@
     {
       "fromTitleId": "series-visionquest",
       "toTitleId": "series-wanda-vision",
+      "type": "spin-off"
+    },
+    {
+      "fromTitleId": "series-marvel-zombies",
+      "toTitleId": "series-what-if",
       "type": "spin-off"
     }
   ],

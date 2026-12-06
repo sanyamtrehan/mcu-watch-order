@@ -69,6 +69,7 @@ const EXACT_ARTWORK: Record<string, CatalogArtwork> = {
   "Luke Cage": "luke-cage",
   "Marvel Studios Assembled": "assembled",
   "Marvel Studios Legends": "legends",
+  "Marvel Zombies": "what-if",
   "Madame Web": "spider-man",
   Morbius: "spider-man",
   "Moon Knight": "moon-knight",
