@@ -1,11 +1,11 @@
 # MCU Release Catalog Seed
 
 `mcu-release-catalog.json` is the normalized catalog snapshot used by the
-Next.js/Supabase application. It contains 959 release-order entries:
+Next.js/Supabase application. It contains 963 release-order entries:
 
 - 77 movies
 - 18 specials and one-shots
-- 45 series with 864 episodes
+- 46 series with 868 episodes
 
 Each title, season, episode, and watchable item has a stable ID. Movies and
 specials have one watch unit; every TV episode has one watch unit. This lets
@@ -57,3 +57,9 @@ additional releases, title relationships, and curated chronological ordering.
 Marvel Zombies season 1 adds four episodes released September 24, 2025. Episode
 names and runtimes (37, 33, 32 and 31 minutes) are sourced from
 [TVmaze](https://www.tvmaze.com/shows/58949/marvel-zombies/episodeguide).
+
+Eyes of Wakanda season 1 adds four episodes released August 1, 2025. Episode
+names and runtimes (31, 31, 30 and 29 minutes) are sourced from
+[TVmaze](https://www.tvmaze.com/shows/73415/eyes-of-wakanda/episodeguide).
+MCU phase releases are included even when animated; animation alone is not a
+reason to exclude them.

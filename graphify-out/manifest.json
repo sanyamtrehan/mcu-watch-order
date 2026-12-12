@@ -230,9 +230,9 @@
     "semantic_hash": "bca7bfe87c64c692d467acbb9df6e926"
   },
   "data/mcu-release-catalog.json": {
-    "mtime": 1796585021.669319,
-    "seen": 1796585037.710319,
-    "ast_hash": "b6a7a394855a3d9e8d212322a9662801",
+    "mtime": 1796918711.4969652,
+    "seen": 1796918718.4891431,
+    "ast_hash": "44121f88b15ccc7d8ff73d31f420feb6",
     "semantic_hash": ""
   },
   "frontend/.vscode/extensions.json": {
@@ -730,9 +730,9 @@
     "semantic_hash": ""
   },
   "data/README.md": {
-    "mtime": 1796585021.6697817,
-    "seen": 1796585037.712533,
-    "ast_hash": "ef09644c0f1b575dca62d46877a57094",
+    "mtime": 1796918711.4975705,
+    "seen": 1796918718.491213,
+    "ast_hash": "a48707fadf25d213fd9a1010a58a6475",
     "semantic_hash": ""
   },
   "docs/ASSET_SOURCES.md": {
@@ -940,9 +940,9 @@
     "semantic_hash": ""
   },
   "web/src/lib/catalog/catalog-artwork.ts": {
-    "mtime": 1796585021.6701183,
-    "seen": 1796585037.711694,
-    "ast_hash": "39aa24cbea01246487ccf9999620c2db",
+    "mtime": 1796918711.497433,
+    "seen": 1796918718.490465,
+    "ast_hash": "16fb246ce8e3535fa67c34c1b8477f86",
     "semantic_hash": ""
   },
   "web/public/images/catalog/README.md": {
@@ -1180,9 +1180,9 @@
     "semantic_hash": ""
   },
   "web/src/lib/catalog/catalog-metadata.ts": {
-    "mtime": 1796585021.6700335,
-    "seen": 1796585037.7117171,
-    "ast_hash": "0441063d720829b3c91b6c26e6b042c0",
+    "mtime": 1796918711.497284,
+    "seen": 1796918718.490486,
+    "ast_hash": "77d9fc8b66993d93a94a307207fc6801",
     "semantic_hash": ""
   },
   "web/src/lib/progress/local-progress.test.mjs": {

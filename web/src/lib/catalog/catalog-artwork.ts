@@ -53,6 +53,7 @@ const EXACT_ARTWORK: Record<string, CatalogArtwork> = {
   "Deadpool and Korg React": "avengers",
   "Director by Night": "moon-knight",
   Echo: "hawkeye",
+  "Eyes of Wakanda": "black-panther",
   Elektra: "daredevil",
   Eternals: "eternals",
   Hawkeye: "hawkeye",

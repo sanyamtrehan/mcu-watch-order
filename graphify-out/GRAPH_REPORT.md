@@ -1,7 +1,7 @@
-# Graph Report - mcu-watch-order  (2026-12-07)
+# Graph Report - mcu-watch-order  (2026-12-10)
 
 ## Corpus Check
-- 171 files · ~108,666 words
+- 171 files · ~108,813 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 28 file(s) not represented in the graph (top: (none) 9, .css 7, .scss 6)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c9ea4b00`
+- Built from commit: `6eaacb6f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
