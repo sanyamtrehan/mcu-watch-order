@@ -1,0 +1,1130 @@
+{
+  "movie-blade": {
+    "src": "/images/catalog/titles/movie-blade.jpg",
+    "width": 258,
+    "height": 387,
+    "page": "https://en.wikipedia.org/wiki/Blade_(1998_film)",
+    "image": "https://upload.wikimedia.org/wikipedia/en/1/19/Blade_movie.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Blade (1998 film)"
+  },
+  "movie-x-men": {
+    "src": "/images/catalog/titles/movie-x-men.jpg",
+    "width": 248,
+    "height": 368,
+    "page": "https://en.wikipedia.org/wiki/X-Men_(film)",
+    "image": "https://upload.wikimedia.org/wikipedia/en/8/81/X-MenfilmPoster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "X-Men (film)"
+  },
+  "movie-spider-man-2002": {
+    "src": "/images/catalog/titles/movie-spider-man-2002.jpg",
+    "width": 260,
+    "height": 383,
+    "page": "https://en.wikipedia.org/wiki/Spider-Man_(2002_film)",
+    "image": "https://upload.wikimedia.org/wikipedia/en/6/6c/Spider-Man_%282002_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Spider-Man (2002 film)"
+  },
+  "movie-daredevil-2003": {
+    "src": "/images/catalog/titles/movie-daredevil-2003.jpg",
+    "width": 250,
+    "height": 375,
+    "page": "https://en.wikipedia.org/wiki/Daredevil_(film)",
+    "image": "https://upload.wikimedia.org/wikipedia/en/0/04/Daredevil_poster.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Daredevil (film)"
+  },
+  "movie-x2": {
+    "src": "/images/catalog/titles/movie-x2.jpg",
+    "width": 260,
+    "height": 384,
+    "page": "https://en.wikipedia.org/wiki/X2_(film)",
+    "image": "https://upload.wikimedia.org/wikipedia/en/3/3e/X2_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "X2 (film)"
+  },
+  "movie-hulk-2003": {
+    "src": "/images/catalog/titles/movie-hulk-2003.jpg",
+    "width": 256,
+    "height": 376,
+    "page": "https://en.wikipedia.org/wiki/Hulk_(film)",
+    "image": "https://upload.wikimedia.org/wikipedia/en/5/59/Hulk_movie.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Hulk (film)"
+  },
+  "movie-the-punisher-2004": {
+    "src": "/images/catalog/titles/movie-the-punisher-2004.jpg",
+    "width": 260,
+    "height": 383,
+    "page": "https://en.wikipedia.org/wiki/The_Punisher_(2004_film)",
+    "image": "https://upload.wikimedia.org/wikipedia/en/d/d9/Punisher_ver2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "The Punisher (2004 film)"
+  },
+  "movie-x-men-first-class": {
+    "src": "/images/catalog/titles/movie-x-men-first-class.jpg",
+    "width": 259,
+    "height": 384,
+    "page": "https://en.wikipedia.org/wiki/X-Men%3A_First_Class",
+    "image": "https://upload.wikimedia.org/wikipedia/en/5/55/X-MenFirstClassMoviePoster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "X-Men: First Class"
+  },
+  "movie-the-amazing-spider-man-2": {
+    "src": "/images/catalog/titles/movie-the-amazing-spider-man-2.jpg",
+    "width": 259,
+    "height": 383,
+    "page": "https://en.wikipedia.org/wiki/The_Amazing_Spider-Man_2",
+    "image": "https://upload.wikimedia.org/wikipedia/en/2/24/The_Amazing_Spider-Man_2_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "The Amazing Spider-Man 2"
+  },
+  "movie-captain-america-civil-war": {
+    "src": "/images/catalog/titles/movie-captain-america-civil-war.jpg",
+    "width": 260,
+    "height": 384,
+    "page": "https://en.wikipedia.org/wiki/Captain_America%3A_Civil_War",
+    "image": "https://upload.wikimedia.org/wikipedia/en/5/53/Captain_America_Civil_War_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Captain America: Civil War"
+  },
+  "movie-black-panther": {
+    "src": "/images/catalog/titles/movie-black-panther.jpg",
+    "width": 220,
+    "height": 326,
+    "page": "https://en.wikipedia.org/wiki/Black_Panther_(film)",
+    "image": "https://upload.wikimedia.org/wikipedia/en/d/d6/Black_Panther_%28film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Black Panther (film)"
+  },
+  "movie-blade-ii": {
+    "src": "/images/catalog/titles/movie-blade-ii.jpg",
+    "width": 250,
+    "height": 317,
+    "page": "https://en.wikipedia.org/wiki/Blade_II",
+    "image": "https://upload.wikimedia.org/wikipedia/en/6/6d/Blade_II_movie.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Blade II"
+  },
+  "movie-spider-man-2": {
+    "src": "/images/catalog/titles/movie-spider-man-2.jpg",
+    "width": 259,
+    "height": 383,
+    "page": "https://en.wikipedia.org/wiki/Spider-Man_2",
+    "image": "https://upload.wikimedia.org/wikipedia/en/4/4e/Spider-Man_2_USA_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Spider-Man 2"
+  },
+  "movie-blade-trinity": {
+    "src": "/images/catalog/titles/movie-blade-trinity.jpg",
+    "width": 259,
+    "height": 384,
+    "page": "https://en.wikipedia.org/wiki/Blade%3A_Trinity",
+    "image": "https://upload.wikimedia.org/wikipedia/en/8/86/Blade_Trinity_poster.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Blade: Trinity"
+  },
+  "movie-elektra": {
+    "src": "/images/catalog/titles/movie-elektra.jpg",
+    "width": 259,
+    "height": 383,
+    "page": "https://en.wikipedia.org/wiki/Elektra_(2005_film)",
+    "image": "https://upload.wikimedia.org/wikipedia/en/2/21/Elektra_teaser.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Elektra (2005 film)"
+  },
+  "movie-spider-man-3": {
+    "src": "/images/catalog/titles/movie-spider-man-3.jpg",
+    "width": 260,
+    "height": 382,
+    "page": "https://en.wikipedia.org/wiki/Spider-Man_3",
+    "image": "https://upload.wikimedia.org/wikipedia/en/7/7a/Spider-Man_3%2C_International_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Spider-Man 3"
+  },
+  "movie-iron-man-2": {
+    "src": "/images/catalog/titles/movie-iron-man-2.jpg",
+    "width": 260,
+    "height": 384,
+    "page": "https://en.wikipedia.org/wiki/Iron_Man_2",
+    "image": "https://upload.wikimedia.org/wikipedia/en/e/ed/Iron_Man_2_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Iron Man 2"
+  },
+  "movie-thor": {
+    "src": "/images/catalog/titles/movie-thor.jpg",
+    "width": 260,
+    "height": 384,
+    "page": "https://en.wikipedia.org/wiki/Thor_(film)",
+    "image": "https://upload.wikimedia.org/wikipedia/en/9/95/Thor_%28film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Thor (film)"
+  },
+  "movie-marvel-s-the-avengers": {
+    "src": "/images/catalog/titles/movie-marvel-s-the-avengers.jpg",
+    "width": 260,
+    "height": 384,
+    "page": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)",
+    "image": "https://upload.wikimedia.org/wikipedia/en/8/8a/The_Avengers_%282012_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "The Avengers (2012 film)"
+  },
+  "movie-captain-america-the-winter-soldier": {
+    "src": "/images/catalog/titles/movie-captain-america-the-winter-soldier.jpg",
+    "width": 260,
+    "height": 384,
+    "page": "https://en.wikipedia.org/wiki/Captain_America%3A_The_Winter_Soldier",
+    "image": "https://upload.wikimedia.org/wikipedia/en/9/9e/Captain_America_The_Winter_Soldier_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Captain America: The Winter Soldier"
+  },
+  "movie-logan": {
+    "src": "/images/catalog/titles/movie-logan.jpg",
+    "width": 220,
+    "height": 326,
+    "page": "https://en.wikipedia.org/wiki/Logan_(film)",
+    "image": "https://upload.wikimedia.org/wikipedia/en/3/37/Logan_2017_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Logan (film)"
+  },
+  "movie-black-panther-wakanda-forever": {
+    "src": "/images/catalog/titles/movie-black-panther-wakanda-forever.jpg",
+    "width": 260,
+    "height": 385,
+    "page": "https://en.wikipedia.org/wiki/Black_Panther%3A_Wakanda_Forever",
+    "image": "https://upload.wikimedia.org/wikipedia/en/3/3b/Black_Panther_Wakanda_Forever_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Black Panther: Wakanda Forever"
+  },
+  "movie-venom-the-last-dance": {
+    "src": "/images/catalog/titles/movie-venom-the-last-dance.jpg",
+    "width": 250,
+    "height": 375,
+    "page": "https://en.wikipedia.org/wiki/Venom%3A_The_Last_Dance",
+    "image": "https://upload.wikimedia.org/wikipedia/en/a/a3/Venom_The_Last_Dance_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Venom: The Last Dance"
+  },
+  "movie-captain-america-brave-new-world": {
+    "src": "/images/catalog/titles/movie-captain-america-brave-new-world.jpg",
+    "width": 259,
+    "height": 384,
+    "page": "https://en.wikipedia.org/wiki/Captain_America%3A_Brave_New_World",
+    "image": "https://upload.wikimedia.org/wikipedia/en/a/a4/Captain_America_Brave_New_World_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "Captain America: Brave New World"
+  },
+  "movie-the-fantastic-four-first-steps": {
+    "src": "/images/catalog/titles/movie-the-fantastic-four-first-steps.jpg",
+    "width": 259,
+    "height": 383,
+    "page": "https://en.wikipedia.org/wiki/The_Fantastic_Four%3A_First_Steps",
+    "image": "https://upload.wikimedia.org/wikipedia/en/1/13/The_Fantastic_Four_First_Steps_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "The Fantastic Four: First Steps"
+  },
+  "special-the-punisher-dirty-laundry": {
+    "src": "/images/catalog/titles/special-the-punisher-dirty-laundry.jpg",
+    "width": 268,
+    "height": 371,
+    "page": "https://en.wikipedia.org/wiki/The_Punisher%3A_Dirty_Laundry",
+    "image": "https://upload.wikimedia.org/wikipedia/en/c/cf/Poster_for_Dirty_Laundry.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "title": "The Punisher: Dirty Laundry"
+  },
+  "movie-fantastic-four-2005": {
+    "src": "/images/catalog/titles/movie-fantastic-four-2005.jpg",
+    "width": 800,
+    "height": 1185,
+    "page": "https://www.imdb.com/title/tt0120667/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNjY2YmZmMzUtZWY5Mi00MzI3LTljOTgtYTMwMWY1ODI5ZWY5XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Fantastic Four"
+  },
+  "movie-x-men-the-last-stand": {
+    "src": "/images/catalog/titles/movie-x-men-the-last-stand.jpg",
+    "width": 978,
+    "height": 1419,
+    "page": "https://www.imdb.com/title/tt0376994/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMThmOWE3OWEtODJmNC00ZDEzLTk4MWUtNzEzM2RiNmJiZmU3XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "X-Men: The Last Stand"
+  },
+  "movie-ghost-rider": {
+    "src": "/images/catalog/titles/movie-ghost-rider.jpg",
+    "width": 450,
+    "height": 667,
+    "page": "https://www.imdb.com/title/tt0259324/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMzIyNDE5ODI1OV5BMl5BanBnXkFtZTcwNTIyNDE0MQ@@._V1_QL75_UX400_.jpg",
+    "title": "Ghost Rider"
+  },
+  "movie-fantastic-four-rise-of-the-silver-surfer": {
+    "src": "/images/catalog/titles/movie-fantastic-four-rise-of-the-silver-surfer.jpg",
+    "width": 1280,
+    "height": 1846,
+    "page": "https://www.imdb.com/title/tt0486576/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNmZmMTU0OGQtOWRmNS00ZjA1LWJkM2EtYmUwNGEzMjIyZDM1XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Fantastic Four: Rise of the Silver Surfer"
+  },
+  "movie-iron-man": {
+    "src": "/images/catalog/titles/movie-iron-man.jpg",
+    "width": 1382,
+    "height": 2048,
+    "page": "https://www.imdb.com/title/tt0371746/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMTczNTI2ODUwOF5BMl5BanBnXkFtZTcwMTU0NTIzMw@@._V1_QL75_UX400_.jpg",
+    "title": "Iron Man"
+  },
+  "movie-punisher-war-zone": {
+    "src": "/images/catalog/titles/movie-punisher-war-zone.jpg",
+    "width": 1012,
+    "height": 1500,
+    "page": "https://www.imdb.com/title/tt0450314/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZTdlOTkyZjUtODE4NC00ODZmLTg5OGYtMjkwZDY0MTZhMTQ0XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Punisher: War Zone"
+  },
+  "movie-x-men-origins-wolverine": {
+    "src": "/images/catalog/titles/movie-x-men-origins-wolverine.jpg",
+    "width": 1015,
+    "height": 1500,
+    "page": "https://www.imdb.com/title/tt0458525/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZjQwOGEzNjUtNDgwYS00NzUzLWJhZjAtNmFlNzY2YTQyOTllXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "X-Men Origins: Wolverine"
+  },
+  "movie-captain-america-the-first-avenger": {
+    "src": "/images/catalog/titles/movie-captain-america-the-first-avenger.jpg",
+    "width": 1125,
+    "height": 1600,
+    "page": "https://www.imdb.com/title/tt0458339/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNzUyM2YyY2MtNzNlMS00MWU5LTgxNjAtNzZlNmI2NjU2NDZlXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Captain America: The First Avenger"
+  },
+  "movie-ghost-rider-spirit-of-vengeance": {
+    "src": "/images/catalog/titles/movie-ghost-rider-spirit-of-vengeance.jpg",
+    "width": 2025,
+    "height": 3000,
+    "page": "https://www.imdb.com/title/tt1071875/",
+    "image": "https://m.media-amazon.com/images/M/MV5BN2FmZGVlNTgtYTllNC00YmUzLTk5YmUtNWNhMzk3ZmE2NmQ0XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Ghost Rider: Spirit of Vengeance"
+  },
+  "movie-iron-man-3": {
+    "src": "/images/catalog/titles/movie-iron-man-3.jpg",
+    "width": 1382,
+    "height": 2048,
+    "page": "https://www.imdb.com/title/tt1300854/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMjIzMzAzMjQyM15BMl5BanBnXkFtZTcwNzM2NjcyOQ@@._V1_QL75_UX400_.jpg",
+    "title": "Iron Man 3"
+  },
+  "movie-the-wolverine": {
+    "src": "/images/catalog/titles/movie-the-wolverine.jpg",
+    "width": 2000,
+    "height": 3000,
+    "page": "https://www.imdb.com/title/tt1430132/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNGU0MzRhMWEtYTBkNS00NzliLWJkMmUtMDFlMjkyOTkyYmZlXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "The Wolverine"
+  },
+  "movie-thor-the-dark-world": {
+    "src": "/images/catalog/titles/movie-thor-the-dark-world.jpg",
+    "width": 770,
+    "height": 1100,
+    "page": "https://www.imdb.com/title/tt1981115/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMTQyNzAwOTUxOF5BMl5BanBnXkFtZTcwMTE0OTc5OQ@@._V1_QL75_UX400_.jpg",
+    "title": "Thor: The Dark World"
+  },
+  "movie-x-men-days-of-future-past": {
+    "src": "/images/catalog/titles/movie-x-men-days-of-future-past.jpg",
+    "width": 1013,
+    "height": 1500,
+    "page": "https://www.imdb.com/title/tt1877832/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNzNiYWE4NjMtMTU4OS00NmM4LWE4ZjAtYmE5OTA5NjkzODExXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "X-Men: Days of Future Past"
+  },
+  "movie-guardians-of-the-galaxy": {
+    "src": "/images/catalog/titles/movie-guardians-of-the-galaxy.jpg",
+    "width": 1012,
+    "height": 1500,
+    "page": "https://www.imdb.com/title/tt2015381/",
+    "image": "https://m.media-amazon.com/images/M/MV5BM2ZmNjQ2MzAtNDlhNi00MmQyLWJhZDMtNmJiMjFlOWY4MzcxXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Guardians of the Galaxy"
+  },
+  "movie-avengers-age-of-ultron": {
+    "src": "/images/catalog/titles/movie-avengers-age-of-ultron.jpg",
+    "width": 864,
+    "height": 1280,
+    "page": "https://www.imdb.com/title/tt2395427/",
+    "image": "https://m.media-amazon.com/images/M/MV5BODBhYTg1NGQtNGVmNS00ZTdiLThjYTYtZDFkNzRiNTZmNDZjXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Avengers: Age of Ultron"
+  },
+  "movie-ant-man": {
+    "src": "/images/catalog/titles/movie-ant-man.jpg",
+    "width": 488,
+    "height": 725,
+    "page": "https://www.imdb.com/title/tt0478970/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMjM2NTQ5Mzc2M15BMl5BanBnXkFtZTgwNTcxMDI2NTE@._V1_QL75_UX400_.jpg",
+    "title": "Ant-Man"
+  },
+  "movie-fantastic-four-2015": {
+    "src": "/images/catalog/titles/movie-fantastic-four-2015.jpg",
+    "width": 1382,
+    "height": 2048,
+    "page": "https://www.imdb.com/title/tt1502712/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMTk0OTMyMDA0OF5BMl5BanBnXkFtZTgwMzY5NTkzNTE@._V1_QL75_UX400_.jpg",
+    "title": "Fantastic Four"
+  },
+  "movie-deadpool": {
+    "src": "/images/catalog/titles/movie-deadpool.jpg",
+    "width": 2000,
+    "height": 3000,
+    "page": "https://www.imdb.com/title/tt1431045/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNzY3ZWU5NGQtOTViNC00ZWVmLTliNjAtNzViNzlkZWQ4YzQ4XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Deadpool"
+  },
+  "movie-x-men-apocalypse": {
+    "src": "/images/catalog/titles/movie-x-men-apocalypse.jpg",
+    "width": 700,
+    "height": 1037,
+    "page": "https://www.imdb.com/title/tt3385516/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNjVhNWY3NjItNmZjOS00NTU3LWFiZTctNzdjNGM5Y2Y0MDUwXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "X-Men: Apocalypse"
+  },
+  "movie-doctor-strange": {
+    "src": "/images/catalog/titles/movie-doctor-strange.jpg",
+    "width": 1382,
+    "height": 2048,
+    "page": "https://www.imdb.com/title/tt1211837/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNjgwNzAzNjk1Nl5BMl5BanBnXkFtZTgwMzQ2NjI1OTE@._V1_QL75_UX400_.jpg",
+    "title": "Doctor Strange"
+  },
+  "movie-guardians-of-the-galaxy-vol-2": {
+    "src": "/images/catalog/titles/movie-guardians-of-the-galaxy-vol-2.jpg",
+    "width": 509,
+    "height": 755,
+    "page": "https://www.imdb.com/title/tt3896198/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNWE5MGI3MDctMmU5Ni00YzI2LWEzMTQtZGIyZDA5MzQzNDBhXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Guardians of the Galaxy: Vol. 2"
+  },
+  "movie-spider-man-homecoming": {
+    "src": "/images/catalog/titles/movie-spider-man-homecoming.jpg",
+    "width": 1383,
+    "height": 2048,
+    "page": "https://www.imdb.com/title/tt2250912/",
+    "image": "https://m.media-amazon.com/images/M/MV5BODY2MTAzOTQ4M15BMl5BanBnXkFtZTgwNzg5MTE0MjI@._V1_QL75_UX400_.jpg",
+    "title": "Spider-Man: Homecoming"
+  },
+  "movie-thor-ragnarok": {
+    "src": "/images/catalog/titles/movie-thor-ragnarok.jpg",
+    "width": 1382,
+    "height": 2048,
+    "page": "https://www.imdb.com/title/tt3501632/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMjMyNDkzMzI1OF5BMl5BanBnXkFtZTgwODcxODg5MjI@._V1_QL75_UX400_.jpg",
+    "title": "Thor: Ragnarok"
+  },
+  "movie-avengers-infinity-war": {
+    "src": "/images/catalog/titles/movie-avengers-infinity-war.jpg",
+    "width": 1382,
+    "height": 2048,
+    "page": "https://www.imdb.com/title/tt4154756/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMjMxNjY2MDU1OV5BMl5BanBnXkFtZTgwNzY1MTUwNTM@._V1_QL75_UX400_.jpg",
+    "title": "Avengers: Infinity War"
+  },
+  "movie-deadpool-2": {
+    "src": "/images/catalog/titles/movie-deadpool-2.jpg",
+    "width": 2025,
+    "height": 3000,
+    "page": "https://www.imdb.com/title/tt5463162/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNGY3N2ZhYmMtYTlmYi00ZWIzLWJiZWMtMjgxMjljYTk3MDAwXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Deadpool 2"
+  },
+  "movie-ant-man-and-the-wasp": {
+    "src": "/images/catalog/titles/movie-ant-man-and-the-wasp.jpg",
+    "width": 1688,
+    "height": 2500,
+    "page": "https://www.imdb.com/title/tt5095030/",
+    "image": "https://m.media-amazon.com/images/M/MV5BODVkY2ZmZTAtYzFhMi00YzZlLWE2YWMtMDBiYjY2OTU4ZWM0XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Ant-Man and the Wasp"
+  },
+  "movie-venom": {
+    "src": "/images/catalog/titles/movie-venom.jpg",
+    "width": 1080,
+    "height": 1596,
+    "page": "https://www.imdb.com/title/tt1270797/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNTYwMDg5MDItNjhmZi00NmVmLThjNWItMmNkMjVkMWRhNzI2XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Venom"
+  },
+  "movie-spider-man-into-the-spider-verse": {
+    "src": "/images/catalog/titles/movie-spider-man-into-the-spider-verse.jpg",
+    "width": 1381,
+    "height": 2048,
+    "page": "https://www.imdb.com/title/tt4633694/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMjMwNDkxMTgzOF5BMl5BanBnXkFtZTgwNTkwNTQ3NjM@._V1_QL75_UX400_.jpg",
+    "title": "Spider-Man: Into the Spider-Verse"
+  },
+  "movie-captain-marvel": {
+    "src": "/images/catalog/titles/movie-captain-marvel.jpg",
+    "width": 1688,
+    "height": 2500,
+    "page": "https://www.imdb.com/title/tt4154664/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZDI1NGU2ODAtNzBiNy00MWY5LWIyMGEtZjUxZjUwZmZiNjBlXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Captain Marvel"
+  },
+  "movie-avengers-endgame": {
+    "src": "/images/catalog/titles/movie-avengers-endgame.jpg",
+    "width": 1382,
+    "height": 2048,
+    "page": "https://www.imdb.com/title/tt4154796/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMTc5MDE2ODcwNV5BMl5BanBnXkFtZTgwMzI2NzQ2NzM@._V1_QL75_UX400_.jpg",
+    "title": "Avengers: Endgame"
+  },
+  "movie-spider-man-far-from-home": {
+    "src": "/images/catalog/titles/movie-spider-man-far-from-home.jpg",
+    "width": 1500,
+    "height": 2229,
+    "page": "https://www.imdb.com/title/tt6320628/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMzNhNTE0NWQtN2E1Ny00NjcwLTg1YTctMGY1NmMwODJmY2NmXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Spider-Man: Far from Home"
+  },
+  "movie-the-new-mutants": {
+    "src": "/images/catalog/titles/movie-the-new-mutants.jpg",
+    "width": 2000,
+    "height": 2963,
+    "page": "https://www.imdb.com/title/tt4682266/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZGVlMjBkYmMtZDhmYS00N2QyLWI2YTgtMDU2N2UwOWYzM2MxXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "The New Mutants"
+  },
+  "movie-black-widow": {
+    "src": "/images/catalog/titles/movie-black-widow.jpg",
+    "width": 1013,
+    "height": 1500,
+    "page": "https://www.imdb.com/title/tt3480822/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZTMyZTA0ZTItYjY3Yi00ODNjLWExYTgtYzgxZTk0NTg0Y2FlXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Black Widow"
+  },
+  "movie-shang-chi-and-the-legend-of-the-ten-rings": {
+    "src": "/images/catalog/titles/movie-shang-chi-and-the-legend-of-the-ten-rings.jpg",
+    "width": 1688,
+    "height": 2500,
+    "page": "https://www.imdb.com/title/tt9376612/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZmY5MDcyNzAtYzg3MC00MGNlLTg3OGItNmRjYThkZGVlNzAyXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Shang-Chi and the Legend of the Ten Rings"
+  },
+  "movie-venom-let-there-be-carnage": {
+    "src": "/images/catalog/titles/movie-venom-let-there-be-carnage.jpg",
+    "width": 691,
+    "height": 1024,
+    "page": "https://www.imdb.com/title/tt7097896/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZGIxMTU1MjItM2FmMi00YmFiLTgwNDMtMTczYmVjYTBhNGZhXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Venom: Let There Be Carnage"
+  },
+  "movie-eternals": {
+    "src": "/images/catalog/titles/movie-eternals.jpg",
+    "width": 1688,
+    "height": 2500,
+    "page": "https://www.imdb.com/title/tt9032400/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZTBiZjI2M2UtZTNiNy00NmU4LWJiMjYtZjk4MDIzMzhlMjFlXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Eternals"
+  },
+  "movie-spider-man-no-way-home": {
+    "src": "/images/catalog/titles/movie-spider-man-no-way-home.jpg",
+    "width": 1400,
+    "height": 2100,
+    "page": "https://www.imdb.com/title/tt10872600/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMmFiZGZjMmEtMTA0Ni00MzA2LTljMTYtZGI2MGJmZWYzZTQ2XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Spider-Man: No Way Home"
+  },
+  "movie-morbius": {
+    "src": "/images/catalog/titles/movie-morbius.jpg",
+    "width": 1350,
+    "height": 2000,
+    "page": "https://www.imdb.com/title/tt5108870/",
+    "image": "https://m.media-amazon.com/images/M/MV5BY2UzYzFiZWUtOGU5ZC00YTIxLWFlNGUtMGU1YmI4OWUzN2FmXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Morbius"
+  },
+  "movie-doctor-strange-in-the-multiverse-of-madness": {
+    "src": "/images/catalog/titles/movie-doctor-strange-in-the-multiverse-of-madness.jpg",
+    "width": 1688,
+    "height": 2500,
+    "page": "https://www.imdb.com/title/tt9419884/",
+    "image": "https://m.media-amazon.com/images/M/MV5BN2YxZGRjMzYtZjE1ZC00MDI0LThjZmQtZTZmMzVmMmQ2NzBmXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Doctor Strange in the Multiverse of Madness"
+  },
+  "movie-thor-love-and-thunder": {
+    "src": "/images/catalog/titles/movie-thor-love-and-thunder.jpg",
+    "width": 1688,
+    "height": 2500,
+    "page": "https://www.imdb.com/title/tt10648342/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZjRiMDhiZjQtNjk5Yi00ZDcwLTkyYTEtMDc1NjdmNjFhNGIzXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Thor: Love and Thunder"
+  },
+  "movie-ant-man-and-the-wasp-quantumania": {
+    "src": "/images/catalog/titles/movie-ant-man-and-the-wasp-quantumania.jpg",
+    "width": 810,
+    "height": 1200,
+    "page": "https://www.imdb.com/title/tt10954600/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMThkYWY5ZjQtYjJlMS00MDFmLWFkYzEtODEzZjg5YWFmMGY4XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Ant-Man and the Wasp: Quantumania"
+  },
+  "movie-guardians-of-the-galaxy-vol-3": {
+    "src": "/images/catalog/titles/movie-guardians-of-the-galaxy-vol-3.jpg",
+    "width": 886,
+    "height": 1312,
+    "page": "https://www.imdb.com/title/tt6791350/",
+    "image": "https://m.media-amazon.com/images/M/MV5BOTJhOTMxMmItZmE0Ny00MDc3LWEzOGEtOGFkMzY4MWYyZDQ0XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Guardians of the Galaxy Vol. 3"
+  },
+  "movie-spider-man-across-the-spider-verse": {
+    "src": "/images/catalog/titles/movie-spider-man-across-the-spider-verse.jpg",
+    "width": 1299,
+    "height": 1929,
+    "page": "https://www.imdb.com/title/tt9362722/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNThiZjA3MjItZGY5Ni00ZmJhLWEwN2EtOTBlYTA4Y2E0M2ZmXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Spider-Man: Across the Spider-Verse"
+  },
+  "movie-the-marvels": {
+    "src": "/images/catalog/titles/movie-the-marvels.jpg",
+    "width": 1688,
+    "height": 2500,
+    "page": "https://www.imdb.com/title/tt10676048/",
+    "image": "https://m.media-amazon.com/images/M/MV5BYzczOWM4MzItMWMyOS00ZDczLWIxMzctNzBmYTgzOTI1MzI3XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "The Marvels"
+  },
+  "movie-madame-web": {
+    "src": "/images/catalog/titles/movie-madame-web.jpg",
+    "width": 1400,
+    "height": 2075,
+    "page": "https://www.imdb.com/title/tt11057302/",
+    "image": "https://m.media-amazon.com/images/M/MV5BODViOTZiOTQtOTc4ZC00ZjUxLWEzMjItY2ExMmNlNDliNjE4XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Madame Web"
+  },
+  "movie-deadpool-and-wolverine": {
+    "src": "/images/catalog/titles/movie-deadpool-and-wolverine.jpg",
+    "width": 2025,
+    "height": 3000,
+    "page": "https://www.imdb.com/title/tt6263850/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZTk5ODY0MmQtMzA3Ni00NGY1LThiYzItZThiNjFiNDM4MTM3XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Deadpool & Wolverine"
+  },
+  "movie-kraven-the-hunter": {
+    "src": "/images/catalog/titles/movie-kraven-the-hunter.jpg",
+    "width": 2763,
+    "height": 4096,
+    "page": "https://www.imdb.com/title/tt8790086/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZDU0YTI5ODAtN2NmMS00YTg3LTgyNDItN2RmOWEzOTkzZjcyXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Kraven the Hunter"
+  },
+  "movie-thunderbolts": {
+    "src": "/images/catalog/titles/movie-thunderbolts.jpg",
+    "width": 1688,
+    "height": 2500,
+    "page": "https://www.imdb.com/title/tt20969586/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNDIzNGUwZmYtODM0Yy00NjA3LTgxOGUtOTY0ZGM5MjBkM2I3XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Thunderbolts*"
+  },
+  "movie-spider-man-brand-new-day": {
+    "src": "/images/catalog/titles/movie-spider-man-brand-new-day.jpg",
+    "width": 600,
+    "height": 889,
+    "page": "https://www.imdb.com/title/tt22084616/",
+    "image": "https://m.media-amazon.com/images/M/MV5BOWNjYWM3NWItOGE0ZS00MWRjLThiZWEtYjc4ZmNmMmU5ZTVmXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Spider-Man: Brand New Day"
+  },
+  "special-the-consultant": {
+    "src": "/images/catalog/titles/special-the-consultant.jpg",
+    "width": 678,
+    "height": 960,
+    "page": "https://www.imdb.com/title/tt2071614/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZDBhMDA2MDUtNzBiZC00ZGE2LTgxZWMtZWU2NDI1YzVlODk3XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "The Consultant"
+  },
+  "special-team-thor": {
+    "src": "/images/catalog/titles/special-team-thor.jpg",
+    "width": 780,
+    "height": 1170,
+    "page": "https://www.imdb.com/title/tt6016776/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNDZiNWVjZDMtOTNkOS00NzdiLTljMTEtOGM0NWExNGJjZjYzXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Team Thor"
+  },
+  "special-team-thor-part-2": {
+    "src": "/images/catalog/titles/special-team-thor-part-2.jpg",
+    "width": 718,
+    "height": 1024,
+    "page": "https://www.imdb.com/title/tt6599818/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZDVlZDNjNGUtOWI0ZS00YmJhLTg1YzEtOTE5MTk3YWJmYmRiXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Team Thor: Part 2"
+  },
+  "special-team-darryl": {
+    "src": "/images/catalog/titles/special-team-darryl.jpg",
+    "width": 780,
+    "height": 1170,
+    "page": "https://www.imdb.com/title/tt8023090/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMmI4MTgxYjEtZWNmMC00OWM2LTk3MzEtN2MzNmM1ODljODQ1XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Team Darryl"
+  },
+  "special-spider-ham-caught-in-a-ham": {
+    "src": "/images/catalog/titles/special-spider-ham-caught-in-a-ham.jpg",
+    "width": 2000,
+    "height": 3000,
+    "page": "https://www.imdb.com/title/tt9803682/",
+    "image": "https://m.media-amazon.com/images/M/MV5BM2IxMzk1NWEtNmZjNC00ZjBkLTk1ZDYtMmFmNjg5ZDAzMzYwXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Spider-Ham: Caught in a Ham"
+  },
+  "special-peter-s-to-do-list": {
+    "src": "/images/catalog/titles/special-peter-s-to-do-list.jpg",
+    "width": 1000,
+    "height": 1500,
+    "page": "https://www.imdb.com/title/tt11107678/",
+    "image": "https://m.media-amazon.com/images/M/MV5BY2MyMzFlYmMtYWEyZC00MjExLTk2ODItODEzZmQ1ZGUyNGQwXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Peter's To-Do List"
+  },
+  "special-werewolf-by-night": {
+    "src": "/images/catalog/titles/special-werewolf-by-night.jpg",
+    "width": 1688,
+    "height": 2500,
+    "page": "https://www.imdb.com/title/tt15318872/",
+    "image": "https://m.media-amazon.com/images/M/MV5BODUzMGFkYzgtYzhjNC00ZmFjLTg3ZTYtYWJkMWRjMzJmYTQ2XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Werewolf by Night"
+  },
+  "special-director-by-night": {
+    "src": "/images/catalog/titles/special-director-by-night.jpg",
+    "width": 1080,
+    "height": 1350,
+    "page": "https://www.imdb.com/title/tt23326936/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZjZiZmY0YmYtNDgwMi00ODRhLTgxNDUtZGIxMTE3YjY4N2MyXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Director by Night"
+  },
+  "special-the-guardians-of-the-galaxy-holiday-special": {
+    "src": "/images/catalog/titles/special-the-guardians-of-the-galaxy-holiday-special.jpg",
+    "width": 1688,
+    "height": 2500,
+    "page": "https://www.imdb.com/title/tt13623136/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZDA3MzdlYTQtMTUxNi00ZjJmLTkyOTYtNDkzYmIzYTJkZjMzXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "The Guardians of the Galaxy Holiday Special"
+  },
+  "special-the-spider-within-a-spider-verse-story": {
+    "src": "/images/catalog/titles/special-the-spider-within-a-spider-verse-story.jpg",
+    "width": 2000,
+    "height": 3000,
+    "page": "https://www.imdb.com/title/tt27369002/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMjgyNDhlZmItYWRlNi00Y2NmLWFmYTgtZWJkYWE3M2IyZmVkXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "The Spider Within: A Spider-Verse Story"
+  },
+  "special-the-punisher-one-last-kill": {
+    "src": "/images/catalog/titles/special-the-punisher-one-last-kill.jpg",
+    "width": 1086,
+    "height": 1609,
+    "page": "https://www.imdb.com/title/tt36042156/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZGJlZWJhYmYtNjcwOS00OGMxLWJhODMtMGQ5ODQ5MDE0OTFmXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "The Punisher: One Last Kill"
+  },
+  "series-mutant-x": {
+    "src": "/images/catalog/titles/series-mutant-x.jpg",
+    "width": 1175,
+    "height": 1763,
+    "page": "https://www.imdb.com/title/tt0283203/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNGVlYTlmNGItODAxMy00YzRkLTgyNjUtNmVmMDc5YzQ0MDkwXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Mutant X"
+  },
+  "series-blade-the-series": {
+    "src": "/images/catalog/titles/series-blade-the-series.jpg",
+    "width": 720,
+    "height": 1137,
+    "page": "https://www.imdb.com/title/tt0823333/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMGJkNzhhMzQtYWQ0MS00MTM0LWFiMzktNGQ2YTI0ZjIyYTM3XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Blade: The Series"
+  },
+  "series-powers": {
+    "src": "/images/catalog/titles/series-powers.jpg",
+    "width": 1442,
+    "height": 2048,
+    "page": "https://www.imdb.com/title/tt1851040/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMjI0OTk2OTQ1OF5BMl5BanBnXkFtZTgwMjE3ODc4ODE@._V1_QL75_UX400_.jpg",
+    "title": "Powers"
+  },
+  "series-legion": {
+    "src": "/images/catalog/titles/series-legion.jpg",
+    "width": 1125,
+    "height": 1687,
+    "page": "https://www.imdb.com/title/tt5114356/",
+    "image": "https://m.media-amazon.com/images/M/MV5BYmM4NDNlYzctNDgxYi00OWU5LTg4NTctOWE2NzMyMjgxY2QwXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Legion"
+  },
+  "series-the-gifted": {
+    "src": "/images/catalog/titles/series-the-gifted.jpg",
+    "width": 675,
+    "height": 1000,
+    "page": "https://www.imdb.com/title/tt4396630/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMjIxODM5MDUyMV5BMl5BanBnXkFtZTgwMjY4MjI1NjM@._V1_QL75_UX400_.jpg",
+    "title": "The Gifted"
+  },
+  "series-agents-of-shield-double-agent": {
+    "src": "/images/catalog/titles/series-agents-of-shield-double-agent.jpg",
+    "width": 395,
+    "height": 578,
+    "page": "https://www.imdb.com/title/tt4501242/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMzllNjJlZmMtZTc0Yy00N2M0LTlhZmItYmE1Y2U4OTQ1NzU1XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Agents of S.H.I.E.L.D.: Double Agent"
+  },
+  "series-agents-of-shield-academy": {
+    "src": "/images/catalog/titles/series-agents-of-shield-academy.jpg",
+    "width": 1920,
+    "height": 1080,
+    "page": "https://www.imdb.com/title/tt6243582/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNzU2NzQ5NmItYzE0Yy00NzFkLThmZjEtZWNkYWIwMGY0NzM2XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Marvel's Agents of S.H.I.E.L.D.: Academy"
+  },
+  "series-whih-newsfront": {
+    "src": "/images/catalog/titles/series-whih-newsfront.jpg",
+    "width": 500,
+    "height": 750,
+    "page": "https://www.imdb.com/title/tt5296048/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNjA5MTNkYWQtMTc3My00MDRhLTg1NDgtZmI1OWMwZjU0ZTY0XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "WHIH News Front"
+  },
+  "series-agents-of-shield-slingshot": {
+    "src": "/images/catalog/titles/series-agents-of-shield-slingshot.jpg",
+    "width": 1000,
+    "height": 1334,
+    "page": "https://www.imdb.com/title/tt6313900/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNTc4OGVkZmMtMjY3Mi00YmQwLTlmOTQtZGE5MTI4NWYzYmQ1XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Agents of S.H.I.E.L.D.: Slingshot"
+  },
+  "series-the-daily-bugle": {
+    "src": "/images/catalog/titles/series-the-daily-bugle.jpg",
+    "width": 640,
+    "height": 960,
+    "page": "https://www.imdb.com/title/tt15450042/",
+    "image": "https://m.media-amazon.com/images/M/MV5BYzJkMTQ1NjAtMDlkZi00YzM5LTljMmYtZDJkYmJmY2NiOTljXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "The Daily Bugle"
+  },
+  "series-modok": {
+    "src": "/images/catalog/titles/series-modok.jpg",
+    "width": 1200,
+    "height": 1778,
+    "page": "https://www.imdb.com/title/tt9811118/",
+    "image": "https://m.media-amazon.com/images/M/MV5BOWEwYWIwZmMtOGQ5YS00Njg0LTg1NzctZTVlMDYzZDc3MTk5XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "M.O.D.O.K."
+  },
+  "series-hit-monkey": {
+    "src": "/images/catalog/titles/series-hit-monkey.jpg",
+    "width": 810,
+    "height": 1200,
+    "page": "https://www.imdb.com/title/tt9811316/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMDE4YjhlMTktNTkzZC00MGU2LTgzY2ItNTY2YzZkMWVjZjMyXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Hit-Monkey"
+  },
+  "series-agents-of-shield": {
+    "src": "/images/catalog/titles/series-agents-of-shield.jpg",
+    "width": 648,
+    "height": 960,
+    "page": "https://www.imdb.com/title/tt2364582/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMTkwODYyMjgzOV5BMl5BanBnXkFtZTgwODAzMTE5MjE@._V1_QL75_UX400_.jpg",
+    "title": "Agents of S.H.I.E.L.D."
+  },
+  "series-cloak-and-dagger": {
+    "src": "/images/catalog/titles/series-cloak-and-dagger.jpg",
+    "width": 1015,
+    "height": 1500,
+    "page": "https://www.imdb.com/title/tt5614844/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNTU4NzU2OTc5NF5BMl5BanBnXkFtZTgwMDg3MzA0NzM@._V1_QL75_UX400_.jpg",
+    "title": "Cloak & Dagger"
+  },
+  "series-daredevil": {
+    "src": "/images/catalog/titles/series-daredevil.jpg",
+    "width": 1383,
+    "height": 2048,
+    "page": "https://www.imdb.com/title/tt3322312/",
+    "image": "https://m.media-amazon.com/images/M/MV5BODcwOTg2MDE3NF5BMl5BanBnXkFtZTgwNTUyNTY1NjM@._V1_QL75_UX400_.jpg",
+    "title": "Daredevil"
+  },
+  "series-hawkeye": {
+    "src": "/images/catalog/titles/series-hawkeye.jpg",
+    "width": 853,
+    "height": 1280,
+    "page": "https://www.imdb.com/title/tt10160804/",
+    "image": "https://m.media-amazon.com/images/M/MV5BOGU5ZDBlOTAtOTZmYS00MWE0LTg0NzktNDcxZGJhN2FhZmM2XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Hawkeye"
+  },
+  "series-helstorm": {
+    "src": "/images/catalog/titles/series-helstorm.jpg",
+    "width": 1284,
+    "height": 1900,
+    "page": "https://www.imdb.com/title/tt10266874/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMGYyZGQyMjgtNTdjNy00N2FjLTk5NGEtYzYwZWNkMWY5Y2UzXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Helstrom"
+  },
+  "series-inhumans": {
+    "src": "/images/catalog/titles/series-inhumans.jpg",
+    "width": 2700,
+    "height": 4000,
+    "page": "https://www.imdb.com/title/tt4154858/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNWIzN2QxNjYtYWIwNi00NDBkLWE1M2MtYmEwZjc3ZDlmMmM5XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Inhumans"
+  },
+  "series-jessica-jones": {
+    "src": "/images/catalog/titles/series-jessica-jones.jpg",
+    "width": 1500,
+    "height": 2222,
+    "page": "https://www.imdb.com/title/tt2357547/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMDhhY2VlMWItMjM3Yi00MDc1LTlmYjctNjMzNDIxZjc5NGEwXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Jessica Jones"
+  },
+  "series-loki": {
+    "src": "/images/catalog/titles/series-loki.jpg",
+    "width": 864,
+    "height": 1280,
+    "page": "https://www.imdb.com/title/tt9140554/",
+    "image": "https://m.media-amazon.com/images/M/MV5BYzA2YjM2ZWQtYTZhMS00OTI3LTlhYzQtZjBiZWZkMDdlNjA5XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Loki"
+  },
+  "series-luke-cage": {
+    "src": "/images/catalog/titles/series-luke-cage.jpg",
+    "width": 1442,
+    "height": 2048,
+    "page": "https://www.imdb.com/title/tt3322314/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMTcyMzc1MjI5MF5BMl5BanBnXkFtZTgwMzE4ODY2OTE@._V1_QL75_UX400_.jpg",
+    "title": "Luke Cage"
+  },
+  "series-marvel-studios-assembled": {
+    "src": "/images/catalog/titles/series-marvel-studios-assembled.jpg",
+    "width": 382,
+    "height": 566,
+    "page": "https://www.imdb.com/title/tt14094206/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNzU0ODgxNDUtMjhlYy00M2E3LTk3OGQtNjRhMzU5MTY4NWE2XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Marvel Studios: Assembled"
+  },
+  "series-marvel-studios-legends": {
+    "src": "/images/catalog/titles/series-marvel-studios-legends.jpg",
+    "width": 864,
+    "height": 1280,
+    "page": "https://www.imdb.com/title/tt13650480/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMzgzYjM4NTUtOTlhMS00MTJmLTkxZjgtYWY4NjI1ZWRiNGU4XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Marvel Studios: Legends"
+  },
+  "series-moon-knight": {
+    "src": "/images/catalog/titles/series-moon-knight.jpg",
+    "width": 1688,
+    "height": 2500,
+    "page": "https://www.imdb.com/title/tt10234724/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNDAzNmYwZjgtNDc3YS00ZDMyLTk0MjktMTg4MGNmNGU3MjlhXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Moon Knight"
+  },
+  "series-peggy-carter": {
+    "src": "/images/catalog/titles/series-peggy-carter.jpg",
+    "width": 600,
+    "height": 888,
+    "page": "https://www.imdb.com/title/tt3475734/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMzk0MzkxODMwOV5BMl5BanBnXkFtZTgwMjQzODE4NzE@._V1_QL75_UX400_.jpg",
+    "title": "Agent Carter"
+  },
+  "series-runaways": {
+    "src": "/images/catalog/titles/series-runaways.jpg",
+    "width": 1200,
+    "height": 1500,
+    "page": "https://www.imdb.com/title/tt1236246/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNDUwMDQxMjEtN2VlOS00YThiLWI1YTYtZTc4ZTllNzg5NTNiXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Runaways"
+  },
+  "series-the-falcon-and-the-winter-soldier": {
+    "src": "/images/catalog/titles/series-the-falcon-and-the-winter-soldier.jpg",
+    "width": 1688,
+    "height": 2500,
+    "page": "https://www.imdb.com/title/tt9208876/",
+    "image": "https://m.media-amazon.com/images/M/MV5BYmJkOGNlNmEtMmQyOS00YjZiLTgxM2EtNmEzNzUzNTU5ODYwXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "The Falcon and the Winter Soldier"
+  },
+  "series-the-punisher": {
+    "src": "/images/catalog/titles/series-the-punisher.jpg",
+    "width": 1262,
+    "height": 1885,
+    "page": "https://www.imdb.com/title/tt5675620/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZTI2NDllMjgtOWEyYi00Y2YxLThhYjQtNTQ0NTgwNDE1YmYzXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "The Punisher"
+  },
+  "series-wanda-vision": {
+    "src": "/images/catalog/titles/series-wanda-vision.jpg",
+    "width": 540,
+    "height": 810,
+    "page": "https://www.imdb.com/title/tt9140560/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZTMxMmM1ODItMTZiMS00NjI1LWEwODctMjQ4ZjY4ODliNDI0XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "WandaVision"
+  },
+  "series-what-if": {
+    "src": "/images/catalog/titles/series-what-if.jpg",
+    "width": 1688,
+    "height": 2500,
+    "page": "https://www.imdb.com/title/tt10168312/",
+    "image": "https://m.media-amazon.com/images/M/MV5BYWFiOTcwNzItMTg5Mi00ZTU4LThkZWYtYWNmZWQ1ODE5ZTVmXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "What If...?"
+  },
+  "series-ms-marvel": {
+    "src": "/images/catalog/titles/series-ms-marvel.jpg",
+    "width": 510,
+    "height": 755,
+    "page": "https://www.imdb.com/title/tt10857164/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNzlkNjBmOWUtOTgzZS00OWIzLThkNWEtZTg5MGY2ODAyYzZjXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Ms. Marvel"
+  },
+  "series-she-hulk-attorney-at-law": {
+    "src": "/images/catalog/titles/series-she-hulk-attorney-at-law.jpg",
+    "width": 1688,
+    "height": 2500,
+    "page": "https://www.imdb.com/title/tt10857160/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNjg4ZTQ1MjctNzEyMS00YWM2LTk1ZTQtNDU3ZDJjNjhhMDhkXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "She Hulk: Attorney at Law"
+  },
+  "series-i-am-groot": {
+    "src": "/images/catalog/titles/series-i-am-groot.jpg",
+    "width": 1688,
+    "height": 2500,
+    "page": "https://www.imdb.com/title/tt13623148/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMzBlODMyZGQtN2QzOS00MDAzLWFjOGQtMGRjN2JmZWM0NWJkXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "I Am Groot"
+  },
+  "series-secret-invasion": {
+    "src": "/images/catalog/titles/series-secret-invasion.jpg",
+    "width": 1688,
+    "height": 2500,
+    "page": "https://www.imdb.com/title/tt13157618/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNmYzYzA2NzMtOTVmMC00ZDY4LThlMDctZmUyN2NlMjQ2ODViXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Secret Invasion"
+  },
+  "series-echo": {
+    "src": "/images/catalog/titles/series-echo.jpg",
+    "width": 1688,
+    "height": 2500,
+    "page": "https://www.imdb.com/title/tt13966962/",
+    "image": "https://m.media-amazon.com/images/M/MV5BOGFiYzI1ZDctM2U1Zi00ZWI5LWFiMmQtNGU0NTU5MTg3OWM3XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Echo"
+  },
+  "series-your-friendly-neighborhood-spider-man": {
+    "src": "/images/catalog/titles/series-your-friendly-neighborhood-spider-man.jpg",
+    "width": 1145,
+    "height": 1526,
+    "page": "https://www.imdb.com/title/tt16027074/",
+    "image": "https://m.media-amazon.com/images/M/MV5BOTQxNTI2ZTMtZTYwZi00OTAxLTk0NTMtNTA3ZDM2ZDM5YmQ2XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Your Friendly Neighborhood Spider-Man"
+  },
+  "series-daredevil-born-again": {
+    "src": "/images/catalog/titles/series-daredevil-born-again.jpg",
+    "width": 1086,
+    "height": 1608,
+    "page": "https://www.imdb.com/title/tt18923754/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNDBkMWRhMzEtM2M0Ny00OGZhLThkZGMtMTY1NWUwZWNhODdiXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Daredevil: Born Again"
+  },
+  "series-ironheart": {
+    "src": "/images/catalog/titles/series-ironheart.jpg",
+    "width": 1086,
+    "height": 1608,
+    "page": "https://www.imdb.com/title/tt13623126/",
+    "image": "https://m.media-amazon.com/images/M/MV5BN2EzMGZhOTktYjVhZi00NmIwLWIxZDEtNWUxZTQyNjhkYWQ4XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Ironheart"
+  },
+  "series-eyes-of-wakanda": {
+    "src": "/images/catalog/titles/series-eyes-of-wakanda.jpg",
+    "width": 1086,
+    "height": 1610,
+    "page": "https://www.imdb.com/title/tt13968252/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZjhhOTE5ODgtNDFjOS00ZTdlLTgzYjAtNGU1NmM4YzkwYWMxXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Eyes of Wakanda"
+  },
+  "series-marvel-zombies": {
+    "src": "/images/catalog/titles/series-marvel-zombies.jpg",
+    "width": 1086,
+    "height": 1609,
+    "page": "https://www.imdb.com/title/tt16027014/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNGNkYjI3ZWUtN2MzMS00NDg5LWE5MmYtZGE4Zjc0OGVhODM4XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Marvel Zombies"
+  },
+  "series-wonder-man": {
+    "src": "/images/catalog/titles/series-wonder-man.jpg",
+    "width": 1086,
+    "height": 1609,
+    "page": "https://www.imdb.com/title/tt21066182/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMDk5YzQ3NjQtNzY3MC00NzM3LWE4NzYtZGRkNDQxYjdiZDkyXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Wonder Man"
+  },
+  "series-spider-noir": {
+    "src": "/images/catalog/titles/series-spider-noir.jpg",
+    "width": 2000,
+    "height": 3000,
+    "page": "https://www.imdb.com/title/tt30460310/",
+    "image": "https://m.media-amazon.com/images/M/MV5BYjU3NjEwNTItMzc1Mi00Y2QyLTljNDItOTQ4YjU4NjZjN2EyXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Spider-Noir"
+  },
+  "series-visionquest": {
+    "src": "/images/catalog/titles/series-visionquest.jpg",
+    "width": 1086,
+    "height": 1609,
+    "page": "https://www.imdb.com/title/tt23112594/",
+    "image": "https://m.media-amazon.com/images/M/MV5BY2FlNjIxMDktMGYyZi00NjY3LWI4YjctYTcxNzc2MDUwYjZmXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "VisionQuest"
+  },
+  "movie-dark-phoenix": {
+    "src": "/images/catalog/titles/movie-dark-phoenix.jpg",
+    "width": 620,
+    "height": 918,
+    "page": "https://www.imdb.com/title/tt6565702/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZjcwMDIyNjctMDVmNS00MzkyLTgxMDMtNTFmNTk0NDkyNzdjXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "X-Men: Dark Phoenix"
+  },
+  "special-a-funny-thing-happened-on-the-way-to-thor-s-hammer": {
+    "src": "/images/catalog/titles/special-a-funny-thing-happened-on-the-way-to-thor-s-hammer.jpg",
+    "width": 1080,
+    "height": 1620,
+    "page": "https://www.imdb.com/title/tt2011109/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNGQ4MmMxOTAtZDY5Yi00YjBmLThiMGEtYzc0MDA1YzI2NzI5XkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Marvel One-Shot: A Funny Thing Happened on the Way to Thor's Hammer"
+  },
+  "special-item-47": {
+    "src": "/images/catalog/titles/special-item-47.jpg",
+    "width": 1080,
+    "height": 1620,
+    "page": "https://www.imdb.com/title/tt2247732/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMTI2NDI2MzgtNTMzNi00MmEyLWE0ZDYtZmQ2NjJjMjUyYzMzXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Marvel One-Shot: Item 47"
+  },
+  "special-agent-carter": {
+    "src": "/images/catalog/titles/special-agent-carter.jpg",
+    "width": 1000,
+    "height": 1500,
+    "page": "https://www.imdb.com/title/tt3067038/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNzVmNmUyZTctM2VlNy00M2QzLWIwZmUtMTcxYjRhYjYzMGYxXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Marvel One-Shot: Agent Carter"
+  },
+  "special-all-hail-the-king": {
+    "src": "/images/catalog/titles/special-all-hail-the-king.jpg",
+    "width": 1280,
+    "height": 1969,
+    "page": "https://www.imdb.com/title/tt3438640/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNDBiYzBhMTktMTM1Mi00NGE1LTg3NTUtZTNhYzNmYmJkOGJkXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Marvel One-Shot: All Hail the King"
+  },
+  "special-no-good-deed": {
+    "src": "/images/catalog/titles/special-no-good-deed.jpg",
+    "width": 503,
+    "height": 716,
+    "page": "https://www.imdb.com/title/tt6612630/",
+    "image": "https://m.media-amazon.com/images/M/MV5BM2IzODI5YTQtNTQ0NS00Y2U5LTk4ZWMtOTI0ZDI4OWUxZjdhXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Deadpool: No Good Deed"
+  },
+  "special-deadpool-and-korg-react": {
+    "src": "/images/catalog/titles/special-deadpool-and-korg-react.jpg",
+    "width": 1284,
+    "height": 1945,
+    "page": "https://www.imdb.com/title/tt15041304/",
+    "image": "https://m.media-amazon.com/images/M/MV5BNmI3MDFhMGQtOGRhOS00ZGFhLWJlN2UtMjMxYjBmNThkM2NjXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Deadpool's Maximum Reactions: Deadpool and Korg"
+  },
+  "movie-the-incredible-hulk": {
+    "src": "/images/catalog/titles/movie-the-incredible-hulk.jpg",
+    "width": 1382,
+    "height": 2048,
+    "page": "https://www.imdb.com/title/tt0800080/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMTUyNzk3MjA1OF5BMl5BanBnXkFtZTcwMTE1Njg2MQ@@._V1_QL75_UX400_.jpg",
+    "title": "The Incredible Hulk"
+  },
+  "movie-the-amazing-spider-man": {
+    "src": "/images/catalog/titles/movie-the-amazing-spider-man.jpg",
+    "width": 1381,
+    "height": 2048,
+    "page": "https://www.imdb.com/title/tt0948470/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMjMyOTM4MDMxNV5BMl5BanBnXkFtZTcwNjIyNzExOA@@._V1_QL75_UX400_.jpg",
+    "title": "The Amazing Spider-Man"
+  },
+  "series-iron-fist": {
+    "src": "/images/catalog/titles/series-iron-fist.jpg",
+    "width": 1382,
+    "height": 2048,
+    "page": "https://www.imdb.com/title/tt3322310/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMjI5Mjg1NDcyOV5BMl5BanBnXkFtZTgwMjAxOTQ5MTI@._V1_QL75_UX400_.jpg",
+    "title": "Iron Fist"
+  },
+  "series-the-defenders": {
+    "src": "/images/catalog/titles/series-the-defenders.jpg",
+    "width": 1011,
+    "height": 1500,
+    "page": "https://www.imdb.com/title/tt4230076/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMTUwMjA5NTg4MF5BMl5BanBnXkFtZTgwODUyODkwMzI@._V1_QL75_UX400_.jpg",
+    "title": "The Defenders"
+  },
+  "series-agatha-all-along": {
+    "src": "/images/catalog/titles/series-agatha-all-along.jpg",
+    "width": 1080,
+    "height": 1350,
+    "page": "https://www.imdb.com/title/tt15571732/",
+    "image": "https://m.media-amazon.com/images/M/MV5BMDcyZTNjOTEtNzc5Yy00Y2UzLThkMWYtNTY4YmM4OWI5OTMzXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
+    "title": "Agatha All Along"
+  }
+}

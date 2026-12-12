@@ -508,9 +508,9 @@
     "semantic_hash": "fe284d600257aa57e1cf0134866ae88f"
   },
   "web/src/app/catalog/catalog-client.tsx": {
-    "mtime": 1795688115.4983568,
-    "seen": 1795688300.2852879,
-    "ast_hash": "1d06ddb1c4ecb52c4ef9128e6f878dad",
+    "mtime": 1797081308.9283206,
+    "seen": 1797081318.7760582,
+    "ast_hash": "b7ddcad7d26733b61cc45ac5201e0554",
     "semantic_hash": ""
   },
   "web/src/app/catalog/page.tsx": {
@@ -562,9 +562,9 @@
     "semantic_hash": "1a546b74be1278d2da033be3fd1ce6f3"
   },
   "web/src/lib/catalog/dashboard.ts": {
-    "mtime": 1795687204.814979,
-    "seen": 1795687361.477139,
-    "ast_hash": "7739a78437431b88087c0a0965e5f669",
+    "mtime": 1797080767.6246188,
+    "seen": 1797081191.8154821,
+    "ast_hash": "3a863e5c0cbea8ef55ad039c3d8b335c",
     "semantic_hash": ""
   },
   "web/src/lib/progress/local-progress.ts": {
@@ -904,15 +904,15 @@
     "semantic_hash": ""
   },
   "web/src/lib/catalog/title-filter-groups.test.mjs": {
-    "mtime": 1793568826.4112463,
-    "seen": 1793568852.6718972,
-    "ast_hash": "e2113d462d54fbb7b0f36c0fe20ef205",
+    "mtime": 1797081237.9858866,
+    "seen": 1797081318.7767098,
+    "ast_hash": "1832bcad3a18b3411c214d2a0cbf04aa",
     "semantic_hash": ""
   },
   "web/src/lib/catalog/title-filter-groups.ts": {
-    "mtime": 1793568810.4361749,
-    "seen": 1793568852.6718981,
-    "ast_hash": "d3e5a8c23cacc5b91410b58439097a8b",
+    "mtime": 1797081187.7632236,
+    "seen": 1797081191.815609,
+    "ast_hash": "d461f4778e02226310fb34a7e92a72bc",
     "semantic_hash": ""
   },
   "web/src/lib/auth/password-reset.test.mjs": {
@@ -934,21 +934,21 @@
     "semantic_hash": ""
   },
   "web/src/lib/catalog/catalog-artwork.test.mjs": {
-    "mtime": 1794779704.5503433,
-    "seen": 1794779833.860014,
-    "ast_hash": "24675dca6203bfb5932c7d9b65b746ef",
+    "mtime": 1797081187.7628262,
+    "seen": 1797081191.815426,
+    "ast_hash": "dfe3fe28a460abdcd99f765994b2af4b",
     "semantic_hash": ""
   },
   "web/src/lib/catalog/catalog-artwork.ts": {
-    "mtime": 1796918711.497433,
-    "seen": 1796918718.490465,
-    "ast_hash": "16fb246ce8e3535fa67c34c1b8477f86",
+    "mtime": 1797080933.2453184,
+    "seen": 1797081191.815427,
+    "ast_hash": "4f04bdc91816397ff41b72b36e15c6ae",
     "semantic_hash": ""
   },
   "web/public/images/catalog/README.md": {
-    "mtime": 1793558188.0635338,
-    "seen": 1793558355.95536,
-    "ast_hash": "15bf927e70f2cc15a7a197ec550a32d4",
+    "mtime": 1797081187.7636368,
+    "seen": 1797081191.816756,
+    "ast_hash": "a5d8d3d99140499da8ee609a3efe71dc",
     "semantic_hash": ""
   },
   "web/public/images/catalog/avengers-core-dark.jpg": {
@@ -1315,6 +1315,864 @@
     "mtime": 1795687335.8679204,
     "seen": 1795687361.476554,
     "ast_hash": "058a845959fc141746caf1f07dd9ca8b",
+    "semantic_hash": ""
+  },
+  "web/src/lib/catalog/catalog-display.ts": {
+    "mtime": 1797080767.608689,
+    "seen": 1797081191.815428,
+    "ast_hash": "a90c44f591889cdc7674047cb13b0c54",
+    "semantic_hash": ""
+  },
+  "web/src/lib/catalog/catalog-posters.json": {
+    "mtime": 1797081268.508398,
+    "seen": 1797081318.776588,
+    "ast_hash": "c938518083966edec1c073bd6b3e8d14",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-ant-man-and-the-wasp-quantumania.jpg": {
+    "mtime": 1797081053.137711,
+    "seen": 1797081191.817798,
+    "ast_hash": "7c0b7c5c3e5937176e290410f8145999",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-ant-man-and-the-wasp.jpg": {
+    "mtime": 1797081047.8543196,
+    "seen": 1797081191.8177989,
+    "ast_hash": "c86c28876ec8d7b78be9a7b3aea9b0f7",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-ant-man.jpg": {
+    "mtime": 1797081044.6064582,
+    "seen": 1797081191.8177989,
+    "ast_hash": "d350eba745e254d0eacd02e12a2547c2",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-avengers-age-of-ultron.jpg": {
+    "mtime": 1797081044.8378458,
+    "seen": 1797081191.8178,
+    "ast_hash": "598601172fd43df771d15f724368bff7",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-avengers-endgame.jpg": {
+    "mtime": 1797081048.9129047,
+    "seen": 1797081191.817801,
+    "ast_hash": "e8e3e8fc27f9ea55a81146512ddc1a96",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-avengers-infinity-war.jpg": {
+    "mtime": 1797081047.291952,
+    "seen": 1797081191.817801,
+    "ast_hash": "5b9dc484e5b17d5d76448e87a6f3ab14",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-black-panther-wakanda-forever.jpg": {
+    "mtime": 1797080947.4554558,
+    "seen": 1797081191.817802,
+    "ast_hash": "252d0697ce600aec5ab8866ac967356a",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-black-panther.jpg": {
+    "mtime": 1797080834.5619686,
+    "seen": 1797081191.817803,
+    "ast_hash": "66edbf600cafd20d03a7e2030417b62c",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-black-widow.jpg": {
+    "mtime": 1797081050.3251193,
+    "seen": 1797081191.817804,
+    "ast_hash": "5122b620daa089706e3aabed904fb81e",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-blade-ii.jpg": {
+    "mtime": 1797080915.788174,
+    "seen": 1797081191.817804,
+    "ast_hash": "5f826cf9776b85d0d74f24ccb1457fd6",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-blade-trinity.jpg": {
+    "mtime": 1797080917.0753067,
+    "seen": 1797081191.817805,
+    "ast_hash": "9d0351747e2848cee3ec14ef029c6cfe",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-blade.jpg": {
+    "mtime": 1797080826.2566288,
+    "seen": 1797081191.817806,
+    "ast_hash": "1e3cd7785e069c8097e7e98629d4531d",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-captain-america-brave-new-world.jpg": {
+    "mtime": 1797080952.8127604,
+    "seen": 1797081191.817806,
+    "ast_hash": "cd70695ea5c8ecde638b3fb970220863",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-captain-america-civil-war.jpg": {
+    "mtime": 1797080833.2964828,
+    "seen": 1797081191.8178072,
+    "ast_hash": "d382bc10dbacc44ce864530c107969de",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-captain-america-the-first-avenger.jpg": {
+    "mtime": 1797081041.9928625,
+    "seen": 1797081191.817808,
+    "ast_hash": "c66671aa9c30e5c9f38a4c427b771686",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-captain-america-the-winter-soldier.jpg": {
+    "mtime": 1797080928.1397355,
+    "seen": 1797081191.8178089,
+    "ast_hash": "95ea4c7ff009845fded85a0ac500ad05",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-captain-marvel.jpg": {
+    "mtime": 1797081049.3660963,
+    "seen": 1797081191.8178098,
+    "ast_hash": "fd5ca9b8514b7096214199af89561247",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-daredevil-2003.jpg": {
+    "mtime": 1797080826.0958004,
+    "seen": 1797081191.8178098,
+    "ast_hash": "27eae8bf1908912474a792a2ac89e6f8",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-dark-phoenix.jpg": {
+    "mtime": 1797081107.6907403,
+    "seen": 1797081191.817811,
+    "ast_hash": "e332b9724ed914d12fbe3314a3995cf0",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-deadpool-2.jpg": {
+    "mtime": 1797081047.326523,
+    "seen": 1797081191.817811,
+    "ast_hash": "292a4c5a16f7ca1c029c0355f359d593",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-deadpool-and-wolverine.jpg": {
+    "mtime": 1797081055.0287523,
+    "seen": 1797081191.817812,
+    "ast_hash": "339bd46eebb4e776b6e4f968b79b85ba",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-deadpool.jpg": {
+    "mtime": 1797081045.6084673,
+    "seen": 1797081191.817813,
+    "ast_hash": "49bef8557d779c193df17883e192938c",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-doctor-strange-in-the-multiverse-of-madness.jpg": {
+    "mtime": 1797081052.1661928,
+    "seen": 1797081191.817813,
+    "ast_hash": "2c2ea924709e44a5d4deefc0067e31c6",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-doctor-strange.jpg": {
+    "mtime": 1797081045.7856307,
+    "seen": 1797081191.817814,
+    "ast_hash": "b26949efb50adf686e41f0c72ac68501",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-elektra.jpg": {
+    "mtime": 1797080917.4996583,
+    "seen": 1797081191.817815,
+    "ast_hash": "04f6e0f8f966e5e6af1bf09e95bb7140",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-eternals.jpg": {
+    "mtime": 1797081051.312086,
+    "seen": 1797081191.817815,
+    "ast_hash": "ff5f60e177926b92a853a18ccef2175d",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-fantastic-four-2005.jpg": {
+    "mtime": 1797081040.1804762,
+    "seen": 1797081191.817816,
+    "ast_hash": "c780b09be28d65f28839bd148aa72430",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-fantastic-four-2015.jpg": {
+    "mtime": 1797081044.9382539,
+    "seen": 1797081191.817817,
+    "ast_hash": "81fcb347cc485527e9d6b6344c1f5ee5",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-fantastic-four-rise-of-the-silver-surfer.jpg": {
+    "mtime": 1797081041.0662327,
+    "seen": 1797081191.817817,
+    "ast_hash": "2d51f3d454e52ecae43682e1b1778576",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-ghost-rider-spirit-of-vengeance.jpg": {
+    "mtime": 1797081042.965772,
+    "seen": 1797081191.8178182,
+    "ast_hash": "34a68e025096afe8a960a1b21f713fbe",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-ghost-rider.jpg": {
+    "mtime": 1797081040.215233,
+    "seen": 1797081191.8178189,
+    "ast_hash": "0f54f51440142f9d56c21f686c311753",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-guardians-of-the-galaxy-vol-2.jpg": {
+    "mtime": 1797081046.526623,
+    "seen": 1797081191.8178189,
+    "ast_hash": "2c1faa2bc06982a01d29946a1e1ef973",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-guardians-of-the-galaxy-vol-3.jpg": {
+    "mtime": 1797081053.2553856,
+    "seen": 1797081191.8178198,
+    "ast_hash": "9effc06d9289d56baa1f7eb8615dc264",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-guardians-of-the-galaxy.jpg": {
+    "mtime": 1797081044.194833,
+    "seen": 1797081191.817821,
+    "ast_hash": "23cda50df60bd6615be88b2af045ea78",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-hulk-2003.jpg": {
+    "mtime": 1797080826.9956052,
+    "seen": 1797081191.817821,
+    "ast_hash": "c01504c32b1d12184c839348ddaac86b",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-iron-man-2.jpg": {
+    "mtime": 1797080922.9588184,
+    "seen": 1797081191.817822,
+    "ast_hash": "e0fc0376bc6ebcf5801188ca4260493c",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-iron-man-3.jpg": {
+    "mtime": 1797081042.7585158,
+    "seen": 1797081191.817823,
+    "ast_hash": "9fe0bd85ec7f2b08957833c78cf90981",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-iron-man.jpg": {
+    "mtime": 1797081040.9032705,
+    "seen": 1797081191.817823,
+    "ast_hash": "7420bc15419480cbdd36c762d09d653e",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-kraven-the-hunter.jpg": {
+    "mtime": 1797081055.2527773,
+    "seen": 1797081191.817824,
+    "ast_hash": "826662685b0420b25a89d6d695a6d18e",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-logan.jpg": {
+    "mtime": 1797080934.1144707,
+    "seen": 1797081191.817825,
+    "ast_hash": "26af0389671f7dad2dc6aea62d882231",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-madame-web.jpg": {
+    "mtime": 1797081054.425584,
+    "seen": 1797081191.817825,
+    "ast_hash": "65174567554627c62a8e261eefd8ad03",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-marvel-s-the-avengers.jpg": {
+    "mtime": 1797080924.8292203,
+    "seen": 1797081191.817826,
+    "ast_hash": "8befa9747e689e1ab94ee2c96ebe629b",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-morbius.jpg": {
+    "mtime": 1797081052.0690074,
+    "seen": 1797081191.817827,
+    "ast_hash": "7604fae8ca82e61fc50e1082598fd157",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-punisher-war-zone.jpg": {
+    "mtime": 1797081041.6388662,
+    "seen": 1797081191.817827,
+    "ast_hash": "49cafd377f354f235957f20047d8d757",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-shang-chi-and-the-legend-of-the-ten-rings.jpg": {
+    "mtime": 1797081050.5942447,
+    "seen": 1797081191.8178282,
+    "ast_hash": "8731b0328e66ee6cca20eb2e5eab7e51",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-spider-man-2.jpg": {
+    "mtime": 1797080915.4275827,
+    "seen": 1797081191.8178282,
+    "ast_hash": "dd37a86d770fd55e5581ca72d8e0c612",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-spider-man-2002.jpg": {
+    "mtime": 1797080826.1354449,
+    "seen": 1797081191.8178291,
+    "ast_hash": "6b9f3e64e27cf37e479ee7b811de3f09",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-spider-man-3.jpg": {
+    "mtime": 1797080919.5466783,
+    "seen": 1797081191.8178298,
+    "ast_hash": "2dc1db7cc4095ef960f85f32411ff3ac",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-spider-man-across-the-spider-verse.jpg": {
+    "mtime": 1797081053.982554,
+    "seen": 1797081191.8178298,
+    "ast_hash": "af6a33b605765fcf608857002c36e617",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-spider-man-brand-new-day.jpg": {
+    "mtime": 1797081055.5353723,
+    "seen": 1797081191.8178308,
+    "ast_hash": "71afccf73dc8202612e4c7004f300151",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-spider-man-far-from-home.jpg": {
+    "mtime": 1797081049.5278373,
+    "seen": 1797081191.817832,
+    "ast_hash": "b511707f967b27c02d1ebe5f5aa80433",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-spider-man-homecoming.jpg": {
+    "mtime": 1797081046.471475,
+    "seen": 1797081191.817832,
+    "ast_hash": "68bb4a237980c8b915d5d9bd77323a12",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-spider-man-into-the-spider-verse.jpg": {
+    "mtime": 1797081048.1077187,
+    "seen": 1797081191.817833,
+    "ast_hash": "cae8ba7a73a7818222b21548f59cf3fd",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-spider-man-no-way-home.jpg": {
+    "mtime": 1797081052.2879112,
+    "seen": 1797081191.817834,
+    "ast_hash": "3831d801dfb75e00613f3016c9885d4b",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-the-amazing-spider-man-2.jpg": {
+    "mtime": 1797080832.145394,
+    "seen": 1797081191.817834,
+    "ast_hash": "8300f6de0697654b68f7577c3940f085",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-the-amazing-spider-man.jpg": {
+    "mtime": 1797081267.5363498,
+    "seen": 1797081318.78044,
+    "ast_hash": "a041bc0d80d82d608fb673d76c7f0501",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-the-fantastic-four-first-steps.jpg": {
+    "mtime": 1797080954.0403402,
+    "seen": 1797081191.817836,
+    "ast_hash": "1c7ad28b50fed071a1a8842d15624ac3",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-the-marvels.jpg": {
+    "mtime": 1797081054.3830185,
+    "seen": 1797081191.817837,
+    "ast_hash": "4be1dd4ca9e3af02d652389d181386b7",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-the-new-mutants.jpg": {
+    "mtime": 1797081049.873032,
+    "seen": 1797081191.8178382,
+    "ast_hash": "512921938537eb8188bc8dea6dff2216",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-the-punisher-2004.jpg": {
+    "mtime": 1797080826.8521707,
+    "seen": 1797081191.8178382,
+    "ast_hash": "0ec0fb761af78fa2d7cea64689a4ac73",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-the-wolverine.jpg": {
+    "mtime": 1797081043.3235161,
+    "seen": 1797081191.8178391,
+    "ast_hash": "2d8ad912058f483748e37f78ef9ed6dd",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-thor-love-and-thunder.jpg": {
+    "mtime": 1797081053.4287772,
+    "seen": 1797081191.81784,
+    "ast_hash": "7a67f8a5153ba5fed7841c6a7c7b4c15",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-thor-ragnarok.jpg": {
+    "mtime": 1797081046.8578873,
+    "seen": 1797081191.81784,
+    "ast_hash": "46ee89fdb22b7c2325cd306cbddaa7db",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-thor-the-dark-world.jpg": {
+    "mtime": 1797081043.5266218,
+    "seen": 1797081191.8178408,
+    "ast_hash": "a34c05b6b76bf33f0addf97721c574b2",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-thor.jpg": {
+    "mtime": 1797080923.8391576,
+    "seen": 1797081191.817842,
+    "ast_hash": "ccc0d33dd829bae0859e71386417a2ca",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-thunderbolts.jpg": {
+    "mtime": 1797081055.4479172,
+    "seen": 1797081191.817842,
+    "ast_hash": "9352e8d206b3e1dbfedbfe9f0027b272",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-venom-let-there-be-carnage.jpg": {
+    "mtime": 1797081050.766555,
+    "seen": 1797081191.817843,
+    "ast_hash": "8eeb0ef969e664e2ab85d601b465b221",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-venom-the-last-dance.jpg": {
+    "mtime": 1797080951.8288867,
+    "seen": 1797081191.817844,
+    "ast_hash": "8747a16e19780dac48183057043fb266",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-venom.jpg": {
+    "mtime": 1797081048.2991347,
+    "seen": 1797081191.817844,
+    "ast_hash": "ea7d4b4f01cc5cbfe4d404199c8de59b",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-x-men-apocalypse.jpg": {
+    "mtime": 1797081045.6879246,
+    "seen": 1797081191.817845,
+    "ast_hash": "05fd4cd4bafbda9e8ddf90e03e6a8223",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-x-men-days-of-future-past.jpg": {
+    "mtime": 1797081043.7573528,
+    "seen": 1797081191.817845,
+    "ast_hash": "10b941f7253ca6ffb825c39db2b67733",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-x-men-first-class.jpg": {
+    "mtime": 1797080830.1463773,
+    "seen": 1797081191.817846,
+    "ast_hash": "0f514266bbe7a622518329ac9da1efb1",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-x-men-origins-wolverine.jpg": {
+    "mtime": 1797081041.768453,
+    "seen": 1797081191.817847,
+    "ast_hash": "cdb755c49f493314ea820e3ef44884d3",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-x-men-the-last-stand.jpg": {
+    "mtime": 1797081040.2673435,
+    "seen": 1797081191.817847,
+    "ast_hash": "6e5eb88449a1b650f90ab2830e9cd3d2",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-x-men.jpg": {
+    "mtime": 1797080826.3385265,
+    "seen": 1797081191.817848,
+    "ast_hash": "9f2574e15f2f2c430ef2a2b5b1829f63",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-x2.jpg": {
+    "mtime": 1797080826.9201586,
+    "seen": 1797081191.8178492,
+    "ast_hash": "56c6dae75c7787123e73b7387ca3c909",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-agatha-all-along.jpg": {
+    "mtime": 1797081268.4876373,
+    "seen": 1797081318.7809558,
+    "ast_hash": "c7de03361faf949e9ab4d6aa898286a9",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-agents-of-shield-academy.jpg": {
+    "mtime": 1797081065.5788736,
+    "seen": 1797081191.81785,
+    "ast_hash": "175f7b1b30caa1d72fb713a62285e8cc",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-agents-of-shield-double-agent.jpg": {
+    "mtime": 1797081065.140344,
+    "seen": 1797081191.8178508,
+    "ast_hash": "38bf09dec99782229b99961959790f85",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-agents-of-shield-slingshot.jpg": {
+    "mtime": 1797081066.3343081,
+    "seen": 1797081191.8178508,
+    "ast_hash": "8e92c4f4dec754d4a93001ebd4de9ddc",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-agents-of-shield.jpg": {
+    "mtime": 1797081067.798541,
+    "seen": 1797081191.817852,
+    "ast_hash": "777beff6b67eeb3976d8092b0bc78bc4",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-blade-the-series.jpg": {
+    "mtime": 1797081063.678611,
+    "seen": 1797081191.817853,
+    "ast_hash": "76c22d69048f00bfc40bcc6b3554193b",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-cloak-and-dagger.jpg": {
+    "mtime": 1797081067.8072174,
+    "seen": 1797081191.817853,
+    "ast_hash": "7e00673c026a5f556d7c2fc6cf4dfb03",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-daredevil-born-again.jpg": {
+    "mtime": 1797081075.7205167,
+    "seen": 1797081191.817854,
+    "ast_hash": "d76ce8bcf060443c0fc5b909e37d45ae",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-daredevil.jpg": {
+    "mtime": 1797081068.5386739,
+    "seen": 1797081191.817855,
+    "ast_hash": "b5c33ef39a318f0f8fc381046de7a058",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-echo.jpg": {
+    "mtime": 1797081075.0054858,
+    "seen": 1797081191.817855,
+    "ast_hash": "6cd2be13ec1cc25c4058d5a005712800",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-eyes-of-wakanda.jpg": {
+    "mtime": 1797081076.3569994,
+    "seen": 1797081191.817856,
+    "ast_hash": "cc9c2ba41aa6021cc6ad107b47bb05e3",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-hawkeye.jpg": {
+    "mtime": 1797081068.9214203,
+    "seen": 1797081191.817857,
+    "ast_hash": "85d9731a7fa064f9525e9d1d33f13576",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-helstorm.jpg": {
+    "mtime": 1797081068.738102,
+    "seen": 1797081191.817857,
+    "ast_hash": "58814377fdb09e96d55c0d18f11a43a6",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-hit-monkey.jpg": {
+    "mtime": 1797081067.6577055,
+    "seen": 1797081191.817858,
+    "ast_hash": "8caf23f120a546033437f880ce7a50b4",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-i-am-groot.jpg": {
+    "mtime": 1797081074.6317585,
+    "seen": 1797081191.817858,
+    "ast_hash": "160364a95b51f38145992728d00db5f1",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-inhumans.jpg": {
+    "mtime": 1797081069.5406086,
+    "seen": 1797081191.8178592,
+    "ast_hash": "988a5d226bb6a3f59e1e7118d586f51b",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-ironheart.jpg": {
+    "mtime": 1797081075.8289495,
+    "seen": 1797081191.817861,
+    "ast_hash": "d23907cb44aceb14bf6b56b0dc4e9c8a",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-jessica-jones.jpg": {
+    "mtime": 1797081069.5407298,
+    "seen": 1797081191.817861,
+    "ast_hash": "5f3db70c1a0a24d02566f9d06d57c59e",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-legion.jpg": {
+    "mtime": 1797081064.2758558,
+    "seen": 1797081191.8178618,
+    "ast_hash": "9eb5b4891bdd815d8b66437f782877d6",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-loki.jpg": {
+    "mtime": 1797081069.7430077,
+    "seen": 1797081191.8178618,
+    "ast_hash": "255b1d59ca23283b1664efaf85d6e26e",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-luke-cage.jpg": {
+    "mtime": 1797081070.4885023,
+    "seen": 1797081191.817863,
+    "ast_hash": "619cb2f9845d34dd15fc5660edb0741f",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-marvel-studios-assembled.jpg": {
+    "mtime": 1797081071.059393,
+    "seen": 1797081191.817864,
+    "ast_hash": "d37a0d980ad1bd0ed613b0adb597e582",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-marvel-studios-legends.jpg": {
+    "mtime": 1797081071.1758842,
+    "seen": 1797081191.817865,
+    "ast_hash": "c0138d2c8fa66983ab1a8f4db8de7dcd",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-marvel-zombies.jpg": {
+    "mtime": 1797081076.5575912,
+    "seen": 1797081191.817865,
+    "ast_hash": "b648ec1688a224dd4ce46325bf1a8b24",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-modok.jpg": {
+    "mtime": 1797081066.9144936,
+    "seen": 1797081191.817866,
+    "ast_hash": "3448e3b52b71c687b17feff04d9a6871",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-moon-knight.jpg": {
+    "mtime": 1797081071.4834354,
+    "seen": 1797081191.817867,
+    "ast_hash": "ce4943f5bed42ef5bcbf579f31858530",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-ms-marvel.jpg": {
+    "mtime": 1797081073.7989135,
+    "seen": 1797081191.817868,
+    "ast_hash": "12bb815790e2d889f55e7e33089ca5c4",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-mutant-x.jpg": {
+    "mtime": 1797081062.9862168,
+    "seen": 1797081191.817868,
+    "ast_hash": "ed42402610b9c6230248b8df004284ce",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-peggy-carter.jpg": {
+    "mtime": 1797081071.586842,
+    "seen": 1797081191.817869,
+    "ast_hash": "88549d8ecef93bd157c5ecc971a9485d",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-powers.jpg": {
+    "mtime": 1797081063.725388,
+    "seen": 1797081191.8178701,
+    "ast_hash": "7fc83a6e72ada82602b0ba98e350c505",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-runaways.jpg": {
+    "mtime": 1797081072.1099365,
+    "seen": 1797081191.8178701,
+    "ast_hash": "3d0c14e969737a8b96832113da268bd1",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-secret-invasion.jpg": {
+    "mtime": 1797081074.8895679,
+    "seen": 1797081191.817871,
+    "ast_hash": "8fdbd872ce476696f8820a798883c911",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-she-hulk-attorney-at-law.jpg": {
+    "mtime": 1797081074.1180947,
+    "seen": 1797081191.817871,
+    "ast_hash": "aae2410501093a14c1c80605395a7f9e",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-spider-noir.jpg": {
+    "mtime": 1797081077.1567526,
+    "seen": 1797081191.8178718,
+    "ast_hash": "de27a7a6a3310a1527244a1313d7785a",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-the-daily-bugle.jpg": {
+    "mtime": 1797081066.87818,
+    "seen": 1797081191.817873,
+    "ast_hash": "26d8c4e10a28197aa282d8b2d5805b82",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-the-defenders.jpg": {
+    "mtime": 1797081268.506022,
+    "seen": 1797081318.781823,
+    "ast_hash": "18fd402e27582e046d0fa28976aed96c",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-the-falcon-and-the-winter-soldier.jpg": {
+    "mtime": 1797081072.7680829,
+    "seen": 1797081191.817874,
+    "ast_hash": "bd0d7593da155204527ed02de99b3bbd",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-the-gifted.jpg": {
+    "mtime": 1797081064.6260238,
+    "seen": 1797081191.817875,
+    "ast_hash": "3d16ca9cae6c8124219df8345636c467",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-the-punisher.jpg": {
+    "mtime": 1797081072.6084986,
+    "seen": 1797081191.817875,
+    "ast_hash": "d1a490ff2971a2b049c0b1eb580d2df6",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-visionquest.jpg": {
+    "mtime": 1797081077.875651,
+    "seen": 1797081191.8178759,
+    "ast_hash": "eff5543dae15db827f81a54acbb89baf",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-wanda-vision.jpg": {
+    "mtime": 1797081072.9691632,
+    "seen": 1797081191.817877,
+    "ast_hash": "4d48512ee9b3cda79ed95f176e72d6ea",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-what-if.jpg": {
+    "mtime": 1797081073.9680586,
+    "seen": 1797081191.817877,
+    "ast_hash": "899afd30f18c500b97290d31cca42b0f",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-whih-newsfront.jpg": {
+    "mtime": 1797081065.8364918,
+    "seen": 1797081191.817878,
+    "ast_hash": "52f756a2642c718e32be28a469eea17d",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-wonder-man.jpg": {
+    "mtime": 1797081076.7278588,
+    "seen": 1797081191.817881,
+    "ast_hash": "f6c9f826398d41ca22911cc4c5529367",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-your-friendly-neighborhood-spider-man.jpg": {
+    "mtime": 1797081075.5294316,
+    "seen": 1797081191.817882,
+    "ast_hash": "c217952fa4034edfc4f712e5ea8c979c",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/special-a-funny-thing-happened-on-the-way-to-thor-s-hammer.jpg": {
+    "mtime": 1797081107.0347407,
+    "seen": 1797081191.8178828,
+    "ast_hash": "6d7784095d3b416d82813c25fd38df45",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/special-agent-carter.jpg": {
+    "mtime": 1797081107.6285172,
+    "seen": 1797081191.8178828,
+    "ast_hash": "6893d0455a059813caa09d0ffd07123d",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/special-all-hail-the-king.jpg": {
+    "mtime": 1797081107.664222,
+    "seen": 1797081191.817884,
+    "ast_hash": "a0a4ed92d43108d63031a4b8cc70b257",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/special-deadpool-and-korg-react.jpg": {
+    "mtime": 1797081152.7532613,
+    "seen": 1797081191.817884,
+    "ast_hash": "2e8098bffc23c682f4ebaf29b23fa283",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/special-director-by-night.jpg": {
+    "mtime": 1797081061.4182663,
+    "seen": 1797081191.817885,
+    "ast_hash": "e90c026c42d16a414cd537c810371856",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/special-item-47.jpg": {
+    "mtime": 1797081107.0347383,
+    "seen": 1797081191.8178859,
+    "ast_hash": "8ffb457128c199454a323f65305e5881",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/special-no-good-deed.jpg": {
+    "mtime": 1797081152.8529165,
+    "seen": 1797081191.8178859,
+    "ast_hash": "ddaebb606242cd8e9b92257e4cf35097",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/special-peter-s-to-do-list.jpg": {
+    "mtime": 1797081060.1677024,
+    "seen": 1797081191.817887,
+    "ast_hash": "3fd42f2f6795c1653081d03b56d4e037",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/special-spider-ham-caught-in-a-ham.jpg": {
+    "mtime": 1797081059.3962529,
+    "seen": 1797081191.817888,
+    "ast_hash": "86cdc04a207abdbbe27fe6c6b8e8a000",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/special-team-darryl.jpg": {
+    "mtime": 1797081059.1741107,
+    "seen": 1797081191.817888,
+    "ast_hash": "bbd410e32ee3fc662b79eb9ee50fb83d",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/special-team-thor-part-2.jpg": {
+    "mtime": 1797081058.4858587,
+    "seen": 1797081191.817889,
+    "ast_hash": "cac71197d40194a0f38a1e20f1ff577a",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/special-team-thor.jpg": {
+    "mtime": 1797081057.7406437,
+    "seen": 1797081191.81789,
+    "ast_hash": "5fb4f01db861202e0a4e0c0551cef830",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/special-the-consultant.jpg": {
+    "mtime": 1797081056.736375,
+    "seen": 1797081191.81789,
+    "ast_hash": "2fd28622c0414b6131dead7a0537e70d",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/special-the-guardians-of-the-galaxy-holiday-special.jpg": {
+    "mtime": 1797081061.600517,
+    "seen": 1797081191.8178911,
+    "ast_hash": "1d3fda93299158f678e1312b739d832a",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/special-the-punisher-dirty-laundry.jpg": {
+    "mtime": 1797080956.430159,
+    "seen": 1797081191.817892,
+    "ast_hash": "9df00626d18e20f011ba741b4a42c9cb",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/special-the-punisher-one-last-kill.jpg": {
+    "mtime": 1797081062.3723848,
+    "seen": 1797081191.817892,
+    "ast_hash": "a693c800c0ad490fe5dd999d58ba5b77",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/special-the-spider-within-a-spider-verse-story.jpg": {
+    "mtime": 1797081062.1752126,
+    "seen": 1797081191.817893,
+    "ast_hash": "1d3c355f1e46a4ba79304dfca3389c49",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/special-werewolf-by-night.jpg": {
+    "mtime": 1797081060.87533,
+    "seen": 1797081191.817893,
+    "ast_hash": "4cc8410c0255fbcf439d9f910bdbe2d4",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/movie-the-incredible-hulk.jpg": {
+    "mtime": 1797081267.6596227,
+    "seen": 1797081318.780467,
+    "ast_hash": "a826b06e143c08aa3bb2edb7fb56e3eb",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-iron-fist.jpg": {
+    "mtime": 1797081267.756148,
+    "seen": 1797081318.7813382,
+    "ast_hash": "d2166859e183a2b8f054c198ca58a80d",
     "semantic_hash": ""
   },
   "backend/package-lock.json": {

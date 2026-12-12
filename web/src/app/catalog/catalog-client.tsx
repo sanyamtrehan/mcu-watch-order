@@ -10,6 +10,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SoundToggle } from "@/components/sound-toggle";
 import { WatchUndoToast } from "@/components/watch-undo-toast";
 import type { DashboardUnit, TitleRelationship } from "@/lib/catalog/dashboard";
+import { catalogEpisodeHeading } from "@/lib/catalog/catalog-display";
 import { catalogArtworkForTitle } from "@/lib/catalog/catalog-artwork";
 import { groupAdjacentEpisodeRuns, type EpisodeRun } from "@/lib/catalog/episode-runs";
 import { buildSeasonFilterOptions } from "@/lib/catalog/season-filter-options";
@@ -348,7 +349,7 @@ function EpisodeRunSummary({ run, watchedIds, selectedIds, expanded, onSelect, o
     <button className={styles.inspectRunButton} type="button" onClick={() => onInspect(first.titleId)} aria-label={`Inspect ${first.title}`}><Info size={17} /></button>
     <button className={styles.episodeRunToggle} type="button" aria-expanded={expanded} onClick={onToggle}>
       <span className={styles.episodeRunRef}><small>Release block</small><strong>#{String(first.position).padStart(3, "0")}-{String(last.position).padStart(3, "0")}</strong></span>
-      <span className={styles.episodeRunTitle}><small>{archive.mediaCode} / {archive.mediaLabel}</small><strong>{first.title}</strong><span>S{season} / E{firstEpisode}-E{lastEpisode} / {run.units.length} episodes / {formatRuntime(run.units.reduce((sum, unit) => sum + unit.runtimeMinutes, 0))}</span></span>
+      <CatalogPoster titleId={first.titleId} className={styles.runPoster} /><span className={styles.episodeRunTitle}><small>{archive.mediaCode} / {archive.mediaLabel}</small><strong>{first.title}</strong><span>S{season} / E{firstEpisode}-E{lastEpisode} / {run.units.length} episodes / {formatRuntime(run.units.reduce((sum, unit) => sum + unit.runtimeMinutes, 0))}</span></span>
       <span className={styles.episodeRunProgress}><strong>{watchedCount}/{run.units.length}</strong><small>{nextUnit ? `Next E${String(nextUnit.episodeNumber).padStart(2, "0")}` : "Viewed"}</small></span>
       {run.visibleUnits.length < run.units.length && <span className={styles.episodeRunMatches}>{run.visibleUnits.length} matching</span>}
       <span className={styles.episodeRunCommand}>{expanded ? "Collapse" : "Expand"}<ChevronDown className={expanded ? styles.episodeRunChevronOpen : undefined} size={18} /></span>
@@ -360,34 +361,27 @@ function CatalogCard({ unit, collection, watched, selected, saving, onSelect, on
   const meta = UNIT_META[unit.unitKind];
   const archiveRef = String(unit.position).padStart(3, "0");
   const isEpisode = unit.unitKind === "episode";
-  const season = String(unit.seasonNumber).padStart(2, "0");
-  const episode = String(unit.episodeNumber).padStart(2, "0");
-  const artwork = catalogArtworkForTitle(unit.title);
   const archive = catalogMetadata(unit.titleId);
   const className = [watched ? styles.watchedCard : styles.card, selected ? styles.selectedCard : ""].filter(Boolean).join(" ");
 
-  return <article id={`catalog-unit-${unit.id}`} className={className} tabIndex={0} data-selected={selected} data-artwork={artwork ?? undefined} onClick={() => onSelect(unit.id)} onKeyDown={(event) => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onSelect(unit.id); } }}>
-    {artwork && <span className={styles.cardArtwork} aria-hidden="true" />}
-    <div className={styles.cardTerminal} aria-hidden="true"><span>{`STARK_DB // ${meta.code}_NODE_${archiveRef}`}</span><b><i /> {watched ? "LOGGED" : "LINK ACTIVE"}</b></div>
+  return <article id={`catalog-unit-${unit.id}`} className={className} tabIndex={0} data-selected={selected} onClick={() => onSelect(unit.id)} onKeyDown={(event) => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onSelect(unit.id); } }}>
+    <CatalogPoster titleId={unit.titleId} className={styles.cardPoster} />
     <header className={styles.cardHeader}><div className={styles.cardIndex}><span>Archive ref</span><strong>{archiveRef}</strong></div><label className={styles.cardSelector} onClick={(event) => event.stopPropagation()}><input type="checkbox" checked={selected} onChange={() => onSelect(unit.id)} aria-label={`Select ${unit.title} ${unitLabel(unit)}`} /><span>{selected ? "Selected" : "Select"}</span></label></header>
-    <div className={styles.cardRecord}><p>{isEpisode ? "Series title" : meta.label}</p><button className={styles.inspectTitle} type="button" onClick={(event) => { event.stopPropagation(); onInspect(unit.titleId); }}><h2>{unit.title}</h2><Info size={15} /></button>{isEpisode && unit.episodeTitle && <p className={styles.episodeTitle}>{unit.episodeTitle}</p>}<div className={styles.identityBadges}><span className={styles.collectionBadge}>{archive.collectionLabel}</span><span className={styles.mediaBadge}>{archive.mediaCode} / {archive.mediaLabel}</span></div>{isEpisode ? <div className={styles.episodeRoute} aria-label={`Season ${unit.seasonNumber}, episode ${unit.episodeNumber}`}><span><small>Season</small><strong>S{season}</strong></span><i aria-hidden="true">{"//"}</i><span><small>Episode</small><strong>E{episode}</strong></span></div> : <div className={styles.collectionRoute}><small>Title group</small><strong>{collection}</strong></div>}</div>
+    <div className={styles.cardRecord}><p>{isEpisode ? "Episode" : meta.label}</p><button className={styles.inspectTitle} type="button" onClick={(event) => { event.stopPropagation(); onInspect(unit.titleId); }}><h2>{isEpisode ? catalogEpisodeHeading(unit) : unit.title}</h2><Info size={15} /></button>{isEpisode && <p className={styles.seriesSubtitle}>{unit.title}</p>}<div className={styles.identityBadges}><span className={styles.collectionBadge}>{archive.collectionLabel}</span><span className={styles.mediaBadge}>{archive.mediaCode} / {archive.mediaLabel}</span></div>{!isEpisode && collection !== unit.title && <div className={styles.collectionRoute}><small>Title group</small><strong>{collection}</strong></div>}</div>
     <dl className={styles.cardTelemetry}><div><dt>Released</dt><dd><time dateTime={unit.releaseDate}>{formatFullDate(unit.releaseDate)}</time></dd></div><div><dt>Runtime</dt><dd>{formatRuntime(unit.runtimeMinutes)}</dd></div><div><dt>Watch order</dt><dd>#{archiveRef}</dd></div></dl>
     <footer className={styles.cardCommand}><span className={watched ? styles.statusWatched : styles.statusUnwatched}><i /> {watched ? "Log complete" : "Awaiting input"}</span><WatchButton unit={unit} watched={watched} disabled={saving} onChange={onChange} /></footer>
   </article>;
 }
 
 function CatalogRow({ unit, collection, watched, selected, saving, onSelect, onInspect, onChange }: { unit: DashboardUnit; collection: string; watched: boolean; selected: boolean; saving: boolean; onSelect: (unitId: string) => void; onInspect: (titleId: string) => void; onChange: (unit: DashboardUnit, watched: boolean) => void }) {
-  const artwork = catalogArtworkForTitle(unit.title);
-  const className = [watched ? styles.watchedRow : "", selected ? styles.selectedRow : "", artwork ? styles.artworkRow : ""].filter(Boolean).join(" ");
+  const className = [watched ? styles.watchedRow : "", selected ? styles.selectedRow : ""].filter(Boolean).join(" ");
   const meta = UNIT_META[unit.unitKind];
   const isEpisode = unit.unitKind === "episode";
-  const season = String(unit.seasonNumber).padStart(2, "0");
-  const episode = String(unit.episodeNumber).padStart(2, "0");
   const archive = catalogMetadata(unit.titleId);
-  return <tr role="row" id={`catalog-unit-${unit.id}`} className={className || undefined} tabIndex={0} aria-selected={selected} data-artwork={artwork ?? undefined} onClick={() => onSelect(unit.id)} onKeyDown={(event) => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onSelect(unit.id); } }}>
+  return <tr role="row" id={`catalog-unit-${unit.id}`} className={className || undefined} tabIndex={0} aria-selected={selected} onClick={() => onSelect(unit.id)} onKeyDown={(event) => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onSelect(unit.id); } }}>
     <td role="cell" className={styles.selectCell}><label className={styles.rowSelector} onClick={(event) => event.stopPropagation()}><input type="checkbox" checked={selected} onChange={() => onSelect(unit.id)} aria-label={`Select ${unit.title} ${unitLabel(unit)}`} /><span>Select</span></label></td>
     <td role="cell" className={styles.recordCell}><strong>{String(unit.position).padStart(3, "0")}</strong><span>ARC/{meta.code}-{String(unit.position).padStart(3, "0")}</span></td>
-    <td role="cell" className={styles.titleCell}><button className={styles.inspectTitle} type="button" onClick={(event) => { event.stopPropagation(); onInspect(unit.titleId); }}><strong>{unit.title}</strong><Info size={14} /></button>{isEpisode && unit.episodeTitle && <p className={styles.episodeTitle}>{unit.episodeTitle}</p>}{isEpisode ? <div className={styles.episodeInline} aria-label={`Season ${unit.seasonNumber}, episode ${unit.episodeNumber}`}><span><small>Season</small><b>S{season}</b></span><i aria-hidden="true" /><span><small>Episode</small><b>E{episode}</b></span></div> : <div className={styles.rowMeta}><span>{unit.titleKind} title</span>{collection !== unit.title && <span>{collection} collection</span>}</div>}<div className={styles.identityBadges}><span className={styles.collectionBadge}>{archive.collectionLabel}</span><span className={styles.mediaBadge}>{archive.mediaCode} / {archive.mediaLabel}</span></div></td>
+    <td role="cell" className={styles.titleCell}><div className={styles.rowIdentity}><CatalogPoster titleId={unit.titleId} className={styles.rowPoster} /><div className={styles.rowTitleText}><button className={styles.inspectTitle} type="button" onClick={(event) => { event.stopPropagation(); onInspect(unit.titleId); }}><strong>{isEpisode ? catalogEpisodeHeading(unit) : unit.title}</strong><Info size={14} /></button>{isEpisode && <p className={styles.seriesSubtitle}>{unit.title}</p>}{!isEpisode && collection !== unit.title && <div className={styles.rowMeta}><span>{collection} collection</span></div>}<div className={styles.identityBadges}><span className={styles.collectionBadge}>{archive.collectionLabel}</span><span className={styles.mediaBadge}>{archive.mediaCode} / {archive.mediaLabel}</span></div></div></div></td>
     <td role="cell" className={styles.classCell}><strong>{meta.label}</strong><span>{formatRuntime(unit.runtimeMinutes)}</span></td>
     <td role="cell" className={styles.releaseCell}><time dateTime={unit.releaseDate}>{formatFullDate(unit.releaseDate)}</time><span>UTC / public release</span></td>
     <td role="cell" className={styles.progressCell}><span className={watched ? styles.statusWatched : styles.statusUnwatched}><i /> {watched ? "Viewed" : "Pending"}</span><small>{watched ? "Log complete" : "Awaiting input"}</small></td>
@@ -407,6 +401,7 @@ function TitleDrawer({ units, relationships, watchedIds, saving, onClose, onShow
   return <div className={styles.drawerBackdrop} onMouseDown={onClose}>
     <aside className={styles.titleDrawer} role="dialog" aria-modal="true" aria-labelledby="title-drawer-heading" onMouseDown={(event) => event.stopPropagation()}>
       <header><div><p>Archive title record</p><h2 id="title-drawer-heading">{first.title}</h2><div className={styles.identityBadges}><span className={styles.collectionBadge}>{metadata.collectionLabel}</span><span className={styles.mediaBadge}>{metadata.mediaCode} / {metadata.mediaLabel}</span></div></div><button type="button" onClick={onClose} aria-label="Close title details" autoFocus><X size={19} /></button></header>
+      <CatalogPoster titleId={first.titleId} className={styles.drawerPoster} />
       <section className={styles.drawerProgress}><div><span>Progress</span><strong>{watchedCount}<small> / {units.length}</small></strong></div><div className={styles.drawerProgressBar}><i style={{ width: `${Math.round(watchedCount / units.length * 100)}%` }} /></div><p>{allWatched ? "Title complete" : `${units.length - watchedCount} watch units remain`}</p></section>
       <dl className={styles.drawerFacts}><div><dt>First release</dt><dd>{formatFullDate(units[0].releaseDate)}</dd></div><div><dt>Latest release</dt><dd>{formatFullDate(units.at(-1)!.releaseDate)}</dd></div><div><dt>Format</dt><dd>{metadata.mediaLabel}</dd></div><div><dt>Total runtime</dt><dd>{formatRuntime(totalRuntime)}</dd></div></dl>
       <div className={styles.drawerActions}><button type="button" onClick={() => onShowRemaining(first.titleId)} disabled={allWatched}><Play size={15} /> Show remaining</button><button type="button" onClick={() => onChange(units.map((unit) => unit.id), !allWatched)} disabled={saving}>{allWatched ? <RotateCcw size={15} /> : <Check size={15} />} {allWatched ? "Mark title unwatched" : "Mark title watched"}</button></div>
@@ -453,3 +448,11 @@ function formatRuntime(minutes: number) { const hours = Math.floor(minutes / 60)
 function subscribe(onChange: () => void) { window.addEventListener("storage", onChange); window.addEventListener(LOCAL_PROGRESS_EVENT, onChange); return () => { window.removeEventListener("storage", onChange); window.removeEventListener(LOCAL_PROGRESS_EVENT, onChange); }; }
 function snapshot() { return window.localStorage.getItem(LOCAL_PROGRESS_KEY) ?? ""; }
 function serverSnapshot() { return ""; }
+
+function CatalogPoster({ titleId, className }: { titleId: string; className: string }) {
+  const poster = catalogArtworkForTitle(titleId);
+  const [failed, setFailed] = useState(false);
+  return <div className={className} aria-hidden="true">{poster && !failed
+    ? <Image src={poster.src} alt="" fill sizes="(max-width: 600px) 160px, 280px" style={{ objectFit: "contain" }} onError={() => setFailed(true)} />
+    : <span className={styles.posterFallback}>MARVEL<span>Artwork unavailable</span></span>}</div>;
+}

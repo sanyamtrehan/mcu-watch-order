@@ -1,3 +1,4 @@
+import { catalogDisplayTitle } from "@/lib/catalog/catalog-display";
 import { createClient } from "@/lib/supabase/server";
 import { collectPages } from "@/lib/supabase/pagination";
 
@@ -55,7 +56,7 @@ export async function getReleaseOrderCatalog(): Promise<ReleaseOrderCatalog> {
   ]);
 
   const unitsById = new Map(unitRows.map((unit) => [unit.id, unit]));
-  const titlesById = new Map(titleRows.map((title) => [title.id, title]));
+  const titlesById = new Map(titleRows.map((title) => [title.id, { ...title, title: catalogDisplayTitle(title.id, title.title) }]));
   const episodesById = new Map(episodeRows.map((episode) => [episode.id, episode]));
   const seasonsById = new Map(seasonRows.map((season) => [season.id, season]));
 

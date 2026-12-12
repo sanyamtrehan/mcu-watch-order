@@ -3,7 +3,7 @@ type CatalogRelationship = { fromTitleId: string; toTitleId: string; type: strin
 export type TitleFilterGroup = { id: string; title: string };
 
 function genericCollectionTitle(title: string) {
-  return title.split(":", 1)[0].replace(/^Marvel(?: Studios)?['’]s The /i, "").trim();
+  return title.split(":", 1)[0].replace(/\s*\(\d{4}\)$/, "").replace(/^Marvel(?: Studios)?['’]s The /i, "").trim();
 }
 
 export function buildMovieTitleFilterGroups(titles: CatalogTitle[], relationships: CatalogRelationship[]) {

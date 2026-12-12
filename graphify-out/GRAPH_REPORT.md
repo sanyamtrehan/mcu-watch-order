@@ -1,17 +1,17 @@
-# Graph Report - mcu-watch-order  (2026-12-10)
+# Graph Report - mcu-watch-order  (2026-12-12)
 
 ## Corpus Check
-- 171 files · ~108,813 words
+- 173 files · ~111,061 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 28 file(s) not represented in the graph (top: (none) 9, .css 7, .scss 6)
 
 ## Summary
-- 1517 nodes · 2150 edges · 134 communities (106 shown, 28 thin omitted)
+- 1525 nodes · 2170 edges · 136 communities (108 shown, 28 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 33 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6eaacb6f`
+- Built from commit: `8781fdde`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -145,7 +145,9 @@
 - @types/passport-jwt@^3.0.6
 - typescript@^4.3.5
 - @typescript-eslint/eslint-plugin@^5.0.0
-- FilterMenu
+- catalog-artwork.test.mjs
+- frontend/src/main.ts
+- @angular/compiler@~13.3.0
 
 ## God Nodes (most connected - your core abstractions)
 1. `CatalogClient()` - 48 edges
@@ -174,11 +176,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (134 total, 28 thin omitted)
+## Communities (136 total, 28 thin omitted)
 
 ### Community 0 - "catalog-client.tsx"
-Cohesion: 0.12
-Nodes (23): Account, CatalogCard(), CatalogRow(), EpisodeRunSummary(), FilterOption, formatFullDate(), formatRuntime(), PendingUndo (+15 more)
+Cohesion: 0.10
+Nodes (28): Account, CatalogCard(), CatalogPoster(), CatalogRow(), EpisodeRunSummary(), FilterOption, formatFullDate(), formatRuntime() (+20 more)
 
 ### Community 1 - "frontend/package.json"
 Cohesion: 0.10
@@ -197,16 +199,16 @@ Cohesion: 0.08
 Nodes (24): dependencies, bcryptjs@^2.4.3, dotenv@^16.0.0, @nestjs/common@^8.0.0, @nestjs/core@^8.0.0, @nestjs/jwt@^8.0.0, @nestjs/platform-express@^8.0.0, @nestjs/swagger@^5.2.1 (+16 more)
 
 ### Community 5 - "app/app.module.ts"
-Cohesion: 0.22
-Nodes (7): AppComponent, AppRoutingModule, routes, AuthGuard, @angular/core, @angular/forms, @angular/router
+Cohesion: 0.27
+Nodes (6): @angular/common@~13.3.0, AppComponent, @angular/common, @angular/core, @angular/forms, @angular/router
 
 ### Community 6 - "CookieTokenService"
-Cohesion: 0.12
-Nodes (3): TokenInterceptor, NavBarComponent, CookieTokenService
+Cohesion: 0.11
+Nodes (4): AuthGuard, TokenInterceptor, NavBarComponent, CookieTokenService
 
 ### Community 7 - "dependencies"
-Cohesion: 0.09
-Nodes (22): dependencies, @angular/animations@~13.3.0, @angular/compiler@~13.3.0, @angular/core@~13.3.0, @angular/flex-layout@^13.0.0-beta.38, @angular/forms@~13.3.0, @angular/platform-browser@~13.3.0, @angular/router@~13.3.0 (+14 more)
+Cohesion: 0.10
+Nodes (20): dependencies, @angular/animations@~13.3.0, @angular/core@~13.3.0, @angular/flex-layout@^13.0.0-beta.38, @angular/forms@~13.3.0, @angular/platform-browser@~13.3.0, @angular/router@~13.3.0, ngx-cookie-service@^13.1.2 (+12 more)
 
 ### Community 8 - "MainComponent"
 Cohesion: 0.20
@@ -229,7 +231,7 @@ Cohesion: 0.11
 Nodes (18): compilerOptions, allowSyntheticDefaultImports, baseUrl, declaration, emitDecoratorMetadata, experimentalDecorators, forceConsistentCasingInFileNames, incremental (+10 more)
 
 ### Community 13 - "SignInComponent"
-Cohesion: 0.15
+Cohesion: 0.16
 Nodes (4): Login, Register, AuthService, SignInComponent
 
 ### Community 14 - "compilerOptions"
@@ -245,8 +247,8 @@ Cohesion: 0.17
 Nodes (5): AppController, AppModule, AppService, McuModule, @nestjs/common
 
 ### Community 17 - "CatalogClient"
-Cohesion: 0.11
-Nodes (24): CatalogClient(), changeCollection(), changeKind(), changeSeason(), changeStatus(), changeTitle(), changeView(), clearFilters() (+16 more)
+Cohesion: 0.14
+Nodes (19): CatalogClient(), changeCollection(), changeKind(), changeSeason(), changeStatus(), changeTitle(), changeView(), clearFilters() (+11 more)
 
 ### Community 18 - "mcu/mcu.service.ts"
 Cohesion: 0.13
@@ -269,8 +271,8 @@ Cohesion: 0.26
 Nodes (12): options, assets, index, inlineStyleLanguage, karmaConfig, main, outputPath, polyfills (+4 more)
 
 ### Community 23 - "frontend/src/main.ts"
-Cohesion: 0.18
-Nodes (6): @angular/platform-browser-dynamic@~13.3.0, zone.js@~0.11.4, AppModule, environment, @angular/platform-browser-dynamic, zone.js
+Cohesion: 0.29
+Nodes (4): @angular/platform-browser-dynamic@~13.3.0, zone.js@~0.11.4, @angular/platform-browser-dynamic, zone.js
 
 ### Community 24 - "brandkit/SKILL.md"
 Cohesion: 0.05
@@ -315,6 +317,10 @@ Nodes (34): 10. DEVICE MOCKUP FRAME RULE, 11. ONBOARDING FLOW RULE, 12. FIRST SC
 ### Community 35 - "development"
 Cohesion: 0.25
 Nodes (8): development, browserTarget, buildOptimizer, extractLicenses, namedChunks, optimization, sourceMap, vendorChunk
+
+### Community 36 - "TempComponent"
+Cohesion: 0.23
+Nodes (4): AppRoutingModule, routes, Data, TempComponent
 
 ### Community 37 - "angular.json"
 Cohesion: 0.33
@@ -425,8 +431,8 @@ Cohesion: 0.20
 Nodes (9): Anonymous-First Tracking, Canonical Catalog, Catalog And Progress Model, Dashboard Contract, Data Pipeline, Delivery Order, Goal, Ordering Rules (+1 more)
 
 ### Community 69 - "angular-material.module.ts"
-Cohesion: 0.20
-Nodes (8): @angular/cdk@^13.3.1, @angular/common@~13.3.0, @angular/material@^13.3.1, AngularMaterialModule, materialModules, @angular/cdk, @angular/common, @angular/material
+Cohesion: 0.25
+Nodes (6): @angular/cdk@^13.3.1, @angular/material@^13.3.1, AngularMaterialModule, materialModules, @angular/cdk, @angular/material
 
 ### Community 70 - "11. COMPONENT EXECUTION GUIDELINES"
 Cohesion: 0.22
@@ -577,8 +583,8 @@ Cohesion: 0.20
 Nodes (9): DashboardUnit, EpisodeRow, OrderingRow, RelationRow, ReleaseOrderCatalog, SeasonRow, TitleRelationship, TitleRow (+1 more)
 
 ### Community 110 - "local-progress.ts"
-Cohesion: 0.16
-Nodes (10): exportProgress(), buildSeasonFilterOptions(), SeasonUnit, EMPTY_PROGRESS, LOCAL_PROGRESS_EVENT, LOCAL_PROGRESS_KEY, LocalProgress, parseLocalProgress() (+2 more)
+Cohesion: 0.24
+Nodes (8): exportProgress(), EMPTY_PROGRESS, LOCAL_PROGRESS_EVENT, LOCAL_PROGRESS_KEY, LocalProgress, parseLocalProgress(), readLocalProgress(), serializeProgressBackup()
 
 ### Community 111 - "import-catalog-seed.js"
 Cohesion: 0.25
@@ -589,8 +595,8 @@ Cohesion: 0.25
 Nodes (3): byId, episodes, require
 
 ### Community 117 - "episode-runs.test.mjs"
-Cohesion: 0.33
-Nodes (4): EpisodeRun, EpisodeRunUnit, groupAdjacentEpisodeRuns(), episode()
+Cohesion: 0.20
+Nodes (6): EpisodeRun, EpisodeRunUnit, groupAdjacentEpisodeRuns(), episode(), buildSeasonFilterOptions(), SeasonUnit
 
 ### Community 120 - "chooseShow"
 Cohesion: 0.29
@@ -600,24 +606,28 @@ Nodes (7): chooseShow(), normalize(), positiveInteger(), readImdbRuntimes(), sim
 Cohesion: 0.38
 Nodes (5): buildMovieTitleFilterGroups(), CatalogRelationship, CatalogTitle, genericCollectionTitle(), TitleFilterGroup
 
+### Community 133 - "catalog-artwork.test.mjs"
+Cohesion: 0.24
+Nodes (6): CatalogPoster, catalog, titles, catalogDisplayTitle(), catalogEpisodeHeading(), TITLE_NAMES
+
 ## Knowledge Gaps
 - **1 isolated node(s):** `./tsconfig.json`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 862 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 865 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **28 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `CatalogClient()` connect `CatalogClient` to `catalog-client.tsx`, `FilterMenu`, `login/page.tsx`, `history-client.tsx`, `local-dashboard.tsx`, `local-progress.ts`, `catalog-metadata.ts`, `createClient`, `episode-runs.test.mjs`, `title-filter-groups.ts`, `sound-toggle.tsx`?**
-  _High betweenness centrality (0.009) - this node is a cross-community bridge._
+- **Why does `CatalogClient()` connect `CatalogClient` to `catalog-client.tsx`, `login/page.tsx`, `history-client.tsx`, `local-dashboard.tsx`, `local-progress.ts`, `catalog-metadata.ts`, `createClient`, `episode-runs.test.mjs`, `title-filter-groups.ts`, `sound-toggle.tsx`?**
+  _High betweenness centrality (0.008) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `CatalogClient()` (e.g. with `serverSnapshot()` and `snapshot()`) actually correct?**
   _`CatalogClient()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `./tsconfig.json` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `catalog-client.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.1168091168091168 - nodes in this community are weakly interconnected._
-- **Why does `next` connect `next` to `catalog-client.tsx`, `web/package.json`, `login/page.tsx`, `local-dashboard.tsx`, `createClient`?**
-  _High betweenness centrality (0.009) - this node is a cross-community bridge._
+  _Cohesion score 0.10344827586206896 - nodes in this community are weakly interconnected._
+- **Why does `typeorm` connect `mcu/mcu.service.ts` to `auth/auth.service.ts`, `dependencies`, `mcu/mcu.service.ts`, `backend/package.json`, `import-catalog-seed.ts`?**
+  _High betweenness centrality (0.007) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `LocalDashboard()` (e.g. with `historySnapshot()` and `serverSnapshot()`) actually correct?**
   _`LocalDashboard()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **Should `frontend/package.json` be split into smaller, more focused modules?**

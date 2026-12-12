@@ -42,7 +42,7 @@ test("uses a generic franchise label instead of the first movie subtitle", () =>
 test("groups multiverse crossovers and spin-offs into one filter collection", () => {
   const groups = buildMovieTitleFilterGroups([
     { id: "mcu-spider-man", title: "Spider-Man: Homecoming", kind: "movie" },
-    { id: "raimi-spider-man", title: "Spider-Man", kind: "movie" },
+    { id: "raimi-spider-man", title: "Spider-Man (2002)", kind: "movie" },
     { id: "amazing-spider-man", title: "The Amazing Spider-Man", kind: "movie" },
     { id: "x-men", title: "X-Men", kind: "movie" },
     { id: "x-men-first-class", title: "X-Men: First Class", kind: "movie" },
@@ -60,5 +60,5 @@ test("groups multiverse crossovers and spin-offs into one filter collection", ()
   assert.equal(groups.get("mcu-spider-man").title, "Spider-Man");
   assert.equal(groups.get("x-men-first-class"), groups.get("x-men"));
   assert.equal(groups.get("elektra"), groups.get("daredevil"));
-  assert.equal(groups.get("elektra").title, "Daredevil (2003)");
+  assert.equal(groups.get("elektra").title, "Daredevil");
 });
