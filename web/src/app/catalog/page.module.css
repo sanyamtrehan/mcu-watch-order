@@ -358,3 +358,42 @@
   .librarySelect { opacity: 0; transition: opacity .2s ease; }
   .libraryCard:hover .librarySelect, .libraryCard:focus-within .librarySelect, .libraryCard[data-selected="true"] .librarySelect { opacity: 1; }
 }
+
+.catalogSearch { align-items: center; background: #050d1c; border: 1px solid rgb(132 185 255 / .3); border-radius: 10px; display: flex; gap: .6rem; grid-column: 1 / -1; min-width: 0; padding: .35rem .4rem .35rem .8rem; }
+.catalogSearch > svg { color: #a9bfd4; flex-shrink: 0; }
+.catalogSearch:focus-within { border-color: var(--cyan); box-shadow: 0 0 0 2px rgb(36 215 255 / .12); }
+.searchLabel { clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+.catalogSearch input { background: transparent; border: 0; color: #f0f6ff; flex: 1; font: inherit; font-size: .875rem; min-height: 44px; min-width: 0; outline: 0; width: 100%; }
+.catalogSearch input::placeholder { color: #9aafc5; }
+.catalogSearch button { align-items: center; border-radius: 7px; cursor: pointer; display: flex; flex-shrink: 0; font: inherit; font-size: .8rem; justify-content: center; min-height: 44px; }
+.clearSearch { background: transparent; border: 0; color: #a9bfd4; width: 44px; }
+.submitSearch { background: rgb(36 215 255 / .12); border: 1px solid rgb(36 215 255 / .4); color: var(--cyan); padding: .5rem 1rem; }
+.catalogShortcuts { align-items: center; display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; padding: .4rem 0; position: relative; z-index: 21; }
+.catalogShortcuts > div { align-items: center; display: flex; flex-wrap: wrap; gap: .5rem; }
+.catalogShortcuts button, .dataMenu summary { align-items: center; border-radius: 7px; cursor: pointer; display: inline-flex; font: inherit; font-size: .75rem; gap: .4rem; justify-content: center; min-height: 44px; padding: .5rem .75rem; }
+.catalogShortcuts button:disabled { cursor: default; opacity: .5; }
+.catalogShortcuts .clearButton[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); }
+.dataMenu { position: relative; }
+.dataMenu summary { background: rgb(132 185 255 / .05); border: 1px solid rgb(132 185 255 / .22); color: #d7e5f2; list-style: none; }
+.dataMenu summary::-webkit-details-marker { display: none; }
+.dataMenu[open] summary { border-color: var(--cyan); }
+.dataMenu > div { background: #0b172a; border: 1px solid rgb(132 185 255 / .3); border-radius: 9px; box-shadow: 0 16px 40px rgb(0 0 0 / .45); display: grid; min-width: 12rem; padding: .35rem; position: absolute; right: 0; top: calc(100% + .4rem); z-index: 40; }
+.dataMenu button { background: transparent; border: 0; color: #d7e5f2; justify-content: flex-start; text-align: left; width: 100%; }
+.dataMenu button:hover { background: rgb(36 215 255 / .1); color: var(--cyan); }
+.bulkBar { margin-top: .5rem; }
+.bulkBar button { min-height: 44px; }
+.catalogSearch button:focus-visible, .catalogShortcuts :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+@media (min-width: 1101px) {
+  .filterGroup { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
+}
+@media (max-width: 760px) {
+  .catalogSearch { gap: .25rem; padding-left: .5rem; }
+  .catalogSearch input { font-size: 1rem; }
+  .submitSearch { padding-inline: .65rem; }
+  .catalogShortcuts { align-items: stretch; gap: .5rem; }
+  .catalogShortcuts > div { flex: 1 1 100%; }
+  .catalogShortcuts > div:first-child button { flex: 1; }
+  .catalogShortcuts > div:last-child { justify-content: space-between; }
+  .catalogShortcuts > div:last-child > button { flex: 1; }
+  .dataMenu { flex: 0 0 auto; }
+}

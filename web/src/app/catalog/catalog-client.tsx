@@ -2,7 +2,7 @@
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useGSAP } from "@gsap/react";
-import { Check, ChevronDown, Download, ExternalLink, Info, LayoutGrid, List, Play, RotateCcw, Search, SlidersHorizontal, Upload, X } from "lucide-react";
+import { Check, ChevronDown, Download, ExternalLink, Info, LayoutGrid, List, MoreHorizontal, Play, RotateCcw, Search, SlidersHorizontal, Upload, X } from "lucide-react";
 import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import gsap from "gsap";
@@ -10,6 +10,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SoundToggle } from "@/components/sound-toggle";
 import { WatchUndoToast } from "@/components/watch-undo-toast";
 import type { DashboardUnit, TitleRelationship } from "@/lib/catalog/dashboard";
+import { matchesCatalogSearch } from "@/lib/catalog/catalog-search";
 import { groupCatalogTitles } from "@/lib/catalog/catalog-grid";
 import { catalogEpisodeHeading } from "@/lib/catalog/catalog-display";
 import { catalogArtworkForTitle } from "@/lib/catalog/catalog-artwork";
@@ -63,6 +64,7 @@ function titleFilterOption(unit: DashboardUnit, movieGroups: Map<string, TitleFi
 export function CatalogClient({ units, relationships, account, initialRemoteWatchedUnitIds }: Props) {
   const shell = useRef<HTMLElement>(null);
   const heroChimed = useRef(false);
+  const dataMenu = useRef<HTMLDetailsElement>(null);
   const importInput = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const pathname = usePathname();
@@ -74,6 +76,7 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
   const collectionFilter = isCollectionFilter(searchParams.get("collection")) ? searchParams.get("collection")! : "all";
   const titleFilter = searchParams.get("title") ?? "all";
   const seasonFilter = searchParams.get("season") ?? "all";
+  const searchQuery = searchParams.get("q")?.trim() ?? "";
   const [remoteWatched, setRemoteWatched] = useState(() => new Set(initialRemoteWatchedUnitIds));
   const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
   const [runExpansion, setRunExpansion] = useState<Record<string, boolean>>({});
@@ -89,14 +92,14 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
   const movieGroups = useMemo(() => buildMovieTitleFilterGroups([...new Map(units.map((unit) => [unit.titleId, { id: unit.titleId, title: unit.title, kind: unit.titleKind }])).values()], relationships), [units, relationships]);
   const catalogRuns = useMemo(() => groupAdjacentEpisodeRuns(units), [units]);
   const titles = [...new Map(units.filter((unit) => (kindFilter === "all" || unit.unitKind === kindFilter) && (collectionFilter === "all" || catalogMetadata(unit.titleId).collectionId === collectionFilter)).map((unit) => { const option = titleFilterOption(unit, movieGroups); return [option.id, option]; })).values()].sort((a, b) => a.title.localeCompare(b.title));
-  const visibleUnits = units.filter((unit) => (statusFilter === "all" || (statusFilter === "watched") === watchedIds.has(unit.id)) && (kindFilter === "all" || unit.unitKind === kindFilter) && (collectionFilter === "all" || catalogMetadata(unit.titleId).collectionId === collectionFilter) && (titleFilter === "all" || titleFilterOption(unit, movieGroups).id === titleFilter) && (seasonFilter === "all" || unit.seasonId === seasonFilter));
+  const visibleUnits = units.filter((unit) => (statusFilter === "all" || (statusFilter === "watched") === watchedIds.has(unit.id)) && (kindFilter === "all" || unit.unitKind === kindFilter) && (collectionFilter === "all" || catalogMetadata(unit.titleId).collectionId === collectionFilter) && (titleFilter === "all" || titleFilterOption(unit, movieGroups).id === titleFilter) && (seasonFilter === "all" || unit.seasonId === seasonFilter) && matchesCatalogSearch(unit, searchQuery));
   const visibleRuns = groupAdjacentEpisodeRuns(visibleUnits).map((run) => ({ ...run, visibleUnits: run.units }));
   const gridTitles = groupCatalogTitles(units, new Set(visibleUnits.map((unit) => unit.id)));
   const nextUnwatchedUnit = units.find((unit) => !watchedIds.has(unit.id));
   const resumeRun = nextUnwatchedUnit ? catalogRuns.find((run) => run.units.some((unit) => unit.id === nextUnwatchedUnit.id)) : undefined;
   const resumeRunId = resumeRun && isEpisodeRun(resumeRun) ? resumeRun.id : null;
   const allVisibleSelected = visibleUnits.length > 0 && visibleUnits.every((unit) => selectedIds.has(unit.id));
-  const activeFilterCount = [statusFilter !== "all", kindFilter !== "all", collectionFilter !== "all", titleFilter !== "all", seasonFilter !== "all"].filter(Boolean).length;
+  const activeFilterCount = [statusFilter !== "all", kindFilter !== "all", collectionFilter !== "all", titleFilter !== "all", seasonFilter !== "all", searchQuery !== ""].filter(Boolean).length;
   const titleOptions = [{ value: "all", label: "All titles" }, ...titles.map((title) => ({ value: title.id, label: title.title, meta: title.kind }))];
   const seasonOptions = [{ value: "all", label: "All seasons" }, ...buildSeasonFilterOptions(units.filter((unit) => titleFilterOption(unit, movieGroups).id === titleFilter))];
   const resumeTitleUnit = units.find((unit) => !watchedIds.has(unit.id) && units.some((candidate) => candidate.titleId === unit.titleId && watchedIds.has(candidate.id)));
@@ -220,7 +223,7 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
   function replaceQuery(changes: QueryChanges) {
     const params = new URLSearchParams(searchParams.toString());
     for (const [key, value] of Object.entries(changes)) {
-      if (value === "all" || (key === "view" && value === "table")) params.delete(key);
+      if (value === "" || value === "all" || (key === "view" && value === "table")) params.delete(key);
       else params.set(key, value);
     }
     router.replace(params.size ? `${pathname}?${params}` : pathname, { scroll: false });
@@ -234,7 +237,7 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
   function changeView(value: ViewMode) { replaceQuery({ view: value }); }
 
   function clearFilters() {
-    replaceQuery({ status: "all", type: "all", collection: "all", title: "all", season: "all" });
+    replaceQuery({ status: "all", type: "all", collection: "all", title: "all", season: "all", q: "" });
   }
 
   function focusUnit(unit: DashboardUnit | undefined) {
@@ -278,7 +281,7 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
     const unit = units.find((entry) => entry.titleId === titleId);
     if (!unit) return;
     const option = titleFilterOption(unit, movieGroups);
-    replaceQuery({ status: "unwatched", title: option.id, season: "all" });
+    replaceQuery({ status: "unwatched", title: option.id, season: "all", q: "" });
     setActiveTitleId(null);
   }
 
@@ -286,10 +289,14 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
     <header className={styles.nav}><a href="/dashboard" className={styles.wordmark}>MCU <span>Watch Order</span></a><nav><a href="/dashboard">Dashboard</a><a href="/catalog" aria-current="page">Catalog</a><a href="/history">History</a></nav><div className={styles.navActions}><SoundToggle className={styles.soundButton} /><a className={styles.syncLink} href={account ? "/dashboard" : "/login"}>{account ? account.email : "Sync"}</a></div></header>
     <section className={styles.catalogHero} data-catalog-hero><Image className={styles.characterBackdrop} src="/images/iron-man-avengers.jpg" alt="Iron Man from The Avengers" fill priority sizes="100vw" /><div><p>J.A.R.V.I.S. ARCHIVE / FULL INVENTORY</p><h1>Every unit.<br /><span>On record.</span></h1><div className={styles.marvelMark}><Image src="/images/avengers-promo.webp" alt="Marvel Studios The Avengers" width={320} height={180} priority /></div></div><div className={styles.heroCount}><span>Archive integrity</span><strong>{units.length}</strong><small>indexed watch units</small></div><i /></section>
     <section className={styles.content}>
-      <div className={styles.heading} data-catalog-workspace><div><p>Release order controls</p><h2>Filter the archive.</h2></div><span>{visibleUnits.length} of {units.length} entries</span></div>
+      <div className={styles.heading} data-catalog-workspace><div><p>Release order controls</p><h2>Find your next watch.</h2></div><span aria-live="polite">{visibleUnits.length} of {units.length} entries</span></div>
       <div className={styles.stickyControls}>
         <section className={styles.toolbar} aria-label="Catalog controls">
           <header className={styles.filterHeader}><div><SlidersHorizontal size={18} /><span>Catalog query</span><strong>Refine release order</strong></div><p><b>{activeFilterCount}</b> {activeFilterCount === 1 ? "filter" : "filters"} active</p></header>
+          <form className={styles.catalogSearch} role="search" aria-label="Search catalog" onSubmit={(event) => { event.preventDefault(); const query = new FormData(event.currentTarget).get("q"); replaceQuery({ q: typeof query === "string" ? query.trim() : "" }); }}>
+            <Search size={19} aria-hidden="true" /><label className={styles.searchLabel} htmlFor="catalog-search">Search films, series, and episodes</label><input key={searchQuery} id="catalog-search" name="q" type="search" defaultValue={searchQuery} placeholder="Search films, series, or episode names" />
+            {searchQuery && <button type="button" className={styles.clearSearch} aria-label="Clear catalog search" onClick={() => replaceQuery({ q: "" })}><X size={17} /></button>}<button className={styles.submitSearch} type="submit">Search</button>
+          </form>
           <div className={styles.filterGroup}>
             <FilterMenu label="Status" value={statusFilter} options={STATUS_OPTIONS} onChange={(value) => changeStatus(value as StatusFilter)} />
             <FilterMenu label="Type" value={kindFilter} options={TYPE_OPTIONS} onChange={changeKind} />
@@ -299,7 +306,14 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
           </div>
           <div className={styles.toolbarActions}><button className={styles.resetFilters} type="button" onClick={clearFilters} disabled={activeFilterCount === 0}><RotateCcw size={15} /> Clear filters</button><div className={styles.viewSwitch} aria-label="Catalog layout"><button type="button" aria-pressed={viewMode === "table"} onClick={() => changeView("table")} title="Table view"><List size={17} /></button><button type="button" aria-pressed={viewMode === "cards"} onClick={() => changeView("cards")} title="Card grid view"><LayoutGrid size={17} /></button></div></div>
         </section>
-        <section className={styles.bulkBar} aria-label="Catalog shortcuts and bulk watch controls"><div><strong>{selectedIds.size} selected</strong><span>Select entries, then update them together.</span></div><div><button className={styles.resumeButton} type="button" onClick={() => focusUnit(nextUnwatchedUnit)} disabled={!nextUnwatchedUnit}><Play size={15} /> {nextUnwatchedUnit ? `Continue #${String(nextUnwatchedUnit.position).padStart(3, "0")}` : "Archive complete"}</button>{resumeTitleUnit && resumeTitleUnit.id !== nextUnwatchedUnit?.id && <button className={styles.resumeButton} type="button" onClick={() => focusUnit(resumeTitleUnit)}><Play size={15} /> Resume {resumeTitleUnit.title}</button>}<button className={styles.clearButton} type="button" aria-pressed={statusFilter === "unwatched"} onClick={() => changeStatus(statusFilter === "unwatched" ? "all" : "unwatched")}>Remaining only</button><button className={styles.clearButton} type="button" onClick={toggleVisibleSelection} disabled={visibleUnits.length === 0}>{allVisibleSelected ? "Clear visible" : "Select visible"}</button>{selectedIds.size > 0 && <button className={styles.clearButton} type="button" onClick={() => setSelectedIds(new Set())}>Clear all</button>}<button className={styles.bulkUndoButton} type="button" onClick={() => void updateSelected(false)} disabled={selectedIds.size === 0 || saving}><RotateCcw size={16} /> {saving ? "Saving" : "Mark selected unwatched"}</button><button className={styles.bulkButton} type="button" onClick={() => void updateSelected(true)} disabled={selectedIds.size === 0 || saving}><Check size={16} /> {saving ? "Saving" : "Mark selected watched"}</button><button className={styles.dataButton} type="button" onClick={exportProgress}><Download size={15} /> Export</button><button className={styles.dataButton} type="button" onClick={() => importInput.current?.click()}><Upload size={15} /> Restore</button><input ref={importInput} className={styles.hiddenInput} type="file" accept="application/json,.json" onChange={(event) => void importProgress(event.target.files?.[0])} /></div></section>
+        <section className={styles.catalogShortcuts} aria-label="Catalog shortcuts">
+          <div><button className={styles.resumeButton} type="button" onClick={() => focusUnit(nextUnwatchedUnit)} disabled={!nextUnwatchedUnit}><Play size={15} /> {nextUnwatchedUnit ? `Continue #${String(nextUnwatchedUnit.position).padStart(3, "0")}` : "Archive complete"}</button>{resumeTitleUnit && resumeTitleUnit.id !== nextUnwatchedUnit?.id && <button className={styles.resumeButton} type="button" onClick={() => focusUnit(resumeTitleUnit)}><Play size={15} /> Resume {resumeTitleUnit.title}</button>}<button className={styles.clearButton} type="button" aria-pressed={statusFilter === "unwatched"} onClick={() => changeStatus(statusFilter === "unwatched" ? "all" : "unwatched")}>Remaining only</button></div>
+          <div><button className={styles.clearButton} type="button" onClick={toggleVisibleSelection} disabled={visibleUnits.length === 0}>{allVisibleSelected ? "Clear visible" : "Select visible"}</button><details ref={dataMenu} className={styles.dataMenu} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false; }} onKeyDown={(event) => { if (event.key === "Escape") { event.currentTarget.open = false; event.currentTarget.querySelector("summary")?.focus(); } }}>
+            <summary><MoreHorizontal size={18} /> More</summary><div><button type="button" onClick={() => { exportProgress(); if (dataMenu.current) dataMenu.current.open = false; }}><Download size={16} /> Export progress</button><button type="button" onClick={() => { importInput.current?.click(); if (dataMenu.current) dataMenu.current.open = false; }}><Upload size={16} /> Restore progress</button></div>
+          </details></div>
+        </section>
+        {selectedIds.size > 0 && <section className={styles.bulkBar} aria-label="Bulk watch controls"><div><strong role="status">{selectedIds.size} selected</strong><button className={styles.clearButton} type="button" onClick={() => setSelectedIds(new Set())}>Clear selection</button></div><div><button className={styles.bulkUndoButton} type="button" onClick={() => void updateSelected(false)} disabled={saving}><RotateCcw size={16} /> {saving ? "Saving" : "Mark unwatched"}</button><button className={styles.bulkButton} type="button" onClick={() => void updateSelected(true)} disabled={saving}><Check size={16} /> {saving ? "Saving" : "Mark watched"}</button></div></section>}
+        <input ref={importInput} className={styles.hiddenInput} type="file" accept="application/json,.json" onChange={(event) => void importProgress(event.target.files?.[0])} />
       </div>
       {progressError && <p className={styles.progressError} role="alert">Unable to update progress: {progressError}</p>}
       {progressNotice && <p className={styles.progressNotice} role="status">{progressNotice}</p>}
@@ -310,20 +324,21 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
             const unit = run.visibleUnits[0];
             return <CatalogRow key={unit.id} unit={unit} collection={titleFilterOption(unit, movieGroups).title} watched={watchedIds.has(unit.id)} selected={selectedIds.has(unit.id)} saving={saving} onSelect={toggleSelection} onInspect={setActiveTitleId} onChange={(item, watched) => void saveWatched([item.id], watched)} />;
           }
-          const expandedByDefault = run.id === resumeRunId;
+          const expandedByDefault = run.id === resumeRunId || Boolean(searchQuery);
           const expanded = runExpansion[run.id] ?? expandedByDefault;
           return <Fragment key={run.id}><tr role="row" id={`catalog-run-${run.id}`} className={styles.episodeRunRow}><td role="cell" colSpan={7}><EpisodeRunSummary run={run} watchedIds={watchedIds} selectedIds={selectedIds} expanded={expanded} onSelect={toggleRunSelection} onInspect={setActiveTitleId} onToggle={() => toggleRun(run.id, expandedByDefault)} /></td></tr>{expanded && run.visibleUnits.map((unit) => <CatalogRow key={unit.id} unit={unit} collection={titleFilterOption(unit, movieGroups).title} watched={watchedIds.has(unit.id)} selected={selectedIds.has(unit.id)} saving={saving} onSelect={toggleSelection} onInspect={setActiveTitleId} onChange={(item, watched) => void saveWatched([item.id], watched)} />)}</Fragment>;
-        })}</tbody></table>
+        })}</tbody></table>{visibleUnits.length === 0 && <p className={styles.libraryEmpty} role="status">No entries match these filters. <button type="button" onClick={clearFilters}>Clear filters</button></p>}
       </div> : <>
         <div className={styles.libraryHeading}><span>{gridTitles.length} {gridTitles.length === 1 ? "title" : "titles"}</span><span>By first release · Open a series for episodes</span></div>
         <div className={styles.cardGrid} data-catalog-workspace>{gridTitles.length === 0 && <p className={styles.libraryEmpty} role="status">No titles match these filters. <button type="button" onClick={clearFilters}>Clear filters</button></p>}{gridTitles.map((group) => {
           const first = group.units[0];
           if (first.titleKind !== "series") return <CatalogCard key={group.titleId} unit={first} watched={watchedIds.has(first.id)} selected={selectedIds.has(first.id)} saving={saving} onSelect={toggleSelection} onInspect={setActiveTitleId} onChange={(unit, watched) => void saveWatched([unit.id], watched)} />;
-          const expanded = runExpansion[group.titleId] ?? false;
+          const expandedByDefault = Boolean(searchQuery) && !matchesCatalogSearch({ title: first.title }, searchQuery);
+          const expanded = runExpansion[group.titleId] ?? expandedByDefault;
           return <Fragment key={group.titleId}>
-            <CatalogSeriesCard units={group.units} visibleUnits={group.visibleUnits} watchedIds={watchedIds} selectedIds={selectedIds} expanded={expanded} onSelect={toggleRunSelection} onInspect={setActiveTitleId} onToggle={() => toggleRun(group.titleId, false)} />
+            <CatalogSeriesCard units={group.units} visibleUnits={group.visibleUnits} watchedIds={watchedIds} selectedIds={selectedIds} expanded={expanded} onSelect={toggleRunSelection} onInspect={setActiveTitleId} onToggle={() => toggleRun(group.titleId, expandedByDefault)} />
             {expanded && <section id={`catalog-episodes-${group.titleId}`} className={styles.gridEpisodes} aria-label={`${first.title} episodes`}>
-              <header><div><p>Episode list</p><h3>{first.title}</h3><span>{group.visibleUnits.length} {group.visibleUnits.length === 1 ? "episode" : "episodes"}{group.visibleUnits.length !== group.units.length ? " matching filters" : ""}</span></div><button type="button" onClick={() => { toggleRun(group.titleId, false); document.querySelector<HTMLButtonElement>(`#catalog-title-${group.titleId} button[aria-expanded]`)?.focus(); }} aria-label={`Close ${first.title} episodes`}><X size={20} /></button></header>
+              <header><div><p>Episode list</p><h3>{first.title}</h3><span>{group.visibleUnits.length} {group.visibleUnits.length === 1 ? "episode" : "episodes"}{group.visibleUnits.length !== group.units.length ? " matching filters" : ""}</span></div><button type="button" onClick={() => { toggleRun(group.titleId, expandedByDefault); document.querySelector<HTMLButtonElement>(`#catalog-title-${group.titleId} button[aria-expanded]`)?.focus(); }} aria-label={`Close ${first.title} episodes`}><X size={20} /></button></header>
               <ol>{group.visibleUnits.map((unit) => <li key={unit.id} id={`catalog-unit-${unit.id}`} tabIndex={-1}>
                 <label className={styles.episodeSelect}><input type="checkbox" checked={selectedIds.has(unit.id)} onChange={() => toggleSelection(unit.id)} aria-label={`Select ${unit.title} ${unitLabel(unit)}`} /></label>
                 <div className={styles.gridEpisodeTitle}><strong>{catalogEpisodeHeading(unit)}</strong><span>{formatFullDate(unit.releaseDate)} · {formatRuntime(unit.runtimeMinutes)}</span></div>

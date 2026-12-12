@@ -1,17 +1,17 @@
 # Graph Report - mcu-watch-order  (2026-12-12)
 
 ## Corpus Check
-- 175 files · ~111,507 words
+- 177 files · ~111,851 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 28 file(s) not represented in the graph (top: (none) 9, .css 7, .scss 6)
 
 ## Summary
-- 1530 nodes · 2181 edges · 133 communities (105 shown, 28 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 33 edges (avg confidence: 0.85)
+- 1536 nodes · 2192 edges · 132 communities (104 shown, 28 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 32 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `48dbd814`
+- Built from commit: `881d7a75`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -124,15 +124,14 @@
 - mcu/mcu.service.ts
 - bcryptjs
 - local-progress.ts
-- import-catalog-seed.js
+- writeLocalProgress
 - seed/README.md
 - data/README.md
 - web/AGENTS.md
-- episode-titles.test.mjs
-- episode-runs.test.mjs
+- title-filter-groups.ts
+- catalog-search.ts
 - dotenv@^16.0.0
 - catalog/README.md
-- chooseShow
 - ref_node_assert
 - passport@^0.5.2
 - pg@^8.23.0
@@ -147,7 +146,7 @@
 - catalog-artwork.test.mjs
 
 ## God Nodes (most connected - your core abstractions)
-1. `CatalogClient()` - 55 edges
+1. `CatalogClient()` - 56 edges
 2. `CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE` - 39 edges
 3. `CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION` - 39 edges
 4. `LocalDashboard()` - 28 edges
@@ -173,11 +172,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (133 total, 28 thin omitted)
+## Communities (132 total, 28 thin omitted)
 
 ### Community 0 - "catalog-client.tsx"
-Cohesion: 0.13
-Nodes (22): Account, CatalogCard(), CatalogPoster(), CatalogRow(), CatalogSeriesCard(), EpisodeRunSummary(), FilterOption, formatFullDate() (+14 more)
+Cohesion: 0.11
+Nodes (16): Account, FilterMenu(), FilterOption, PendingUndo, Props, QueryChanges, STATUS_OPTIONS, StatusFilter (+8 more)
 
 ### Community 1 - "frontend/package.json"
 Cohesion: 0.10
@@ -241,7 +240,7 @@ Nodes (19): dependencies, dotenv@^18.0.4, pg@^8.23.0, devDependencies, supabase@
 
 ### Community 17 - "CatalogClient"
 Cohesion: 0.10
-Nodes (23): CatalogClient(), changeCollection(), changeKind(), changeSeason(), changeStatus(), changeTitle(), changeView(), clearFilters() (+15 more)
+Nodes (29): CatalogCard(), CatalogClient(), changeCollection(), changeKind(), changeSeason(), changeStatus(), changeTitle(), changeView() (+21 more)
 
 ### Community 18 - "mcu/mcu.service.ts"
 Cohesion: 0.13
@@ -284,16 +283,16 @@ Cohesion: 0.06
 Nodes (34): 10. IMAGE-FIRST CODEX WEBSITE WORKFLOW, 11. WHEN TO TRIGGER IMAGE GENERATION FIRST, 13. WEBSITE REFERENCE RULE, 15. RESPONSIVE FIRST-VIEW RULE, 16. ANTI-NESTED-BOX RULE, 17. REDUCE MICRO-UI CLUTTER RULE, 18. SECTION IMAGE GENERATION RULE, 19. WEBSITE IMAGE SYSTEM RULE (+26 more)
 
 ### Community 29 - "scripts/validate-catalog-seed.js"
-Cohesion: 0.20
-Nodes (7): episodes, relationKeys, relationTypes, seasons, titleIds, titles, watchUnits
+Cohesion: 0.12
+Nodes (10): byId, episodes, require, episodes, relationKeys, relationTypes, seasons, titleIds (+2 more)
 
 ### Community 30 - "frontend"
 Cohesion: 0.20
 Nodes (10): prefix, projectType, root, schematics, sourceRoot, frontend, strict, style (+2 more)
 
 ### Community 31 - "fetch-catalog-runtimes.mjs"
-Cohesion: 0.07
-Nodes (16): cachePath, catalog, catalogPath, episodeCandidates, getJson(), imdbBasicsPath, imdbEpisodesPath, imdbSeriesIds (+8 more)
+Cohesion: 0.05
+Nodes (29): cachePath, catalog, catalogPath, chooseShow(), episodeCandidates, getJson(), imdbBasicsPath, imdbEpisodesPath (+21 more)
 
 ### Community 32 - "auth/auth.service.ts"
 Cohesion: 0.22
@@ -340,8 +339,8 @@ Cohesion: 0.11
 Nodes (18): 1. Define the Atmosphere, 2. Map the Color Palette, 3. Establish Typography Rules, 4. Define the Hero Section, 5. Describe Component Stylings, 6. Define Layout Principles, 7. Define Responsive Rules, 8. Encode Motion Philosophy (+10 more)
 
 ### Community 45 - "local-dashboard.tsx"
-Cohesion: 0.13
-Nodes (26): Account, AccountPanel(), CommandNav(), formatActivityTime(), formatDate(), historySnapshot(), label(), LocalDashboard() (+18 more)
+Cohesion: 0.16
+Nodes (21): Account, AccountPanel(), CommandNav(), formatActivityTime(), formatDate(), historySnapshot(), label(), LocalDashboard() (+13 more)
 
 ### Community 46 - "Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier)"
 Cohesion: 0.11
@@ -356,7 +355,7 @@ Cohesion: 0.10
 Nodes (19): author, name, interface, description, extensions, com.openai, brandColor, composerIcon (+11 more)
 
 ### Community 49 - "dashboard.ts"
-Cohesion: 0.16
+Cohesion: 0.15
 Nodes (16): CatalogPage(), dynamic, DashboardPage(), dynamic, DashboardUnit, EpisodeRow, getReleaseOrderCatalog(), OrderingRow (+8 more)
 
 ### Community 50 - "SKILL: Industrial Brutalism & Tactical Telemetry UI"
@@ -556,11 +555,11 @@ Cohesion: 0.50
 Nodes (3): Activate Supabase Auth, ChatGPT MCP setup, Connect ChatGPT
 
 ### Community 105 - "login/page.tsx"
-Cohesion: 0.32
+Cohesion: 0.38
 Nodes (6): LoginPage(), handleSubmit(), Mode, validatePasswordReset(), safeRedirectPath(), createClient()
 
 ### Community 107 - "history-client.tsx"
-Cohesion: 0.20
+Cohesion: 0.19
 Nodes (14): formatTimestamp(), HistoryClient(), Props, serverSnapshot(), snapshot(), subscribe(), unitLabel(), dynamic (+6 more)
 
 ### Community 108 - "mcu/mcu.service.ts"
@@ -571,48 +570,44 @@ Nodes (10): AppModule, AuthModule, ENVIRONMENT, Exceptions, Data, PasswordServic
 Cohesion: 0.21
 Nodes (10): exportProgress(), importProgress(), EMPTY_PROGRESS, LOCAL_PROGRESS_EVENT, LOCAL_PROGRESS_KEY, LocalProgress, parseLocalProgress(), parseProgressBackup() (+2 more)
 
-### Community 111 - "import-catalog-seed.js"
-Cohesion: 0.25
-Nodes (6): bulkUpsert(), catalog, { Client }, fs, importCatalog(), path
-
-### Community 116 - "episode-titles.test.mjs"
-Cohesion: 0.25
-Nodes (3): byId, episodes, require
-
-### Community 117 - "episode-runs.test.mjs"
-Cohesion: 0.33
-Nodes (4): EpisodeRun, EpisodeRunUnit, groupAdjacentEpisodeRuns(), episode()
-
-### Community 120 - "chooseShow"
+### Community 111 - "writeLocalProgress"
 Cohesion: 0.29
-Nodes (7): chooseShow(), normalize(), positiveInteger(), readImdbRuntimes(), similarity(), strictNormalize(), yearDistance()
+Nodes (8): saveWatched(), undoLastAction(), updateSelected(), mergeProgress(), setWatched(), undoLastAction(), writeLocalProgress(), appendLocalWatchHistory()
+
+### Community 116 - "title-filter-groups.ts"
+Cohesion: 0.38
+Nodes (5): buildMovieTitleFilterGroups(), CatalogRelationship, CatalogTitle, genericCollectionTitle(), TitleFilterGroup
+
+### Community 117 - "catalog-search.ts"
+Cohesion: 0.47
+Nodes (4): matchesCatalogSearch(), normalize(), SearchableUnit, episode
 
 ### Community 121 - "ref_node_assert"
-Cohesion: 0.15
-Nodes (9): CatalogGridUnit, groupCatalogTitles(), buildSeasonFilterOptions(), SeasonUnit, buildMovieTitleFilterGroups(), CatalogRelationship, CatalogTitle, genericCollectionTitle() (+1 more)
+Cohesion: 0.18
+Nodes (4): CatalogGridUnit, groupCatalogTitles(), buildSeasonFilterOptions(), SeasonUnit
 
 ### Community 133 - "catalog-artwork.test.mjs"
-Cohesion: 0.24
+Cohesion: 0.21
 Nodes (7): catalogArtworkForTitle(), CatalogPoster, catalog, titles, catalogDisplayTitle(), catalogEpisodeHeading(), TITLE_NAMES
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `./tsconfig.json`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 866 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 869 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **28 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `CatalogClient()` connect `CatalogClient` to `catalog-client.tsx`, `catalog-artwork.test.mjs`, `login/page.tsx`, `local-dashboard.tsx`, `local-progress.ts`, `catalog-metadata.ts`, `dashboard.ts`, `episode-runs.test.mjs`, `ref_node_assert`, `sound-toggle.tsx`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+- **Why does `CatalogClient()` connect `CatalogClient` to `catalog-client.tsx`, `catalog-artwork.test.mjs`, `login/page.tsx`, `local-dashboard.tsx`, `local-progress.ts`, `writeLocalProgress`, `catalog-metadata.ts`, `dashboard.ts`, `title-filter-groups.ts`, `catalog-search.ts`, `ref_node_assert`, `sound-toggle.tsx`?**
+  _High betweenness centrality (0.009) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `CatalogClient()` (e.g. with `serverSnapshot()` and `snapshot()`) actually correct?**
   _`CatalogClient()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `./tsconfig.json` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `catalog-client.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.13043478260869565 - nodes in this community are weakly interconnected._
-- **Why does `typeorm` connect `mcu/mcu.service.ts` to `auth/auth.service.ts`, `dependencies`, `mcu/mcu.service.ts`, `backend/package.json`, `import-catalog-seed.ts`?**
-  _High betweenness centrality (0.006) - this node is a cross-community bridge._
+  _Cohesion score 0.11052631578947368 - nodes in this community are weakly interconnected._
+- **Why does `CommandNav()` connect `local-dashboard.tsx` to `sound-toggle.tsx`, `Dashboard Delivery Phases`?**
+  _High betweenness centrality (0.008) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `LocalDashboard()` (e.g. with `historySnapshot()` and `serverSnapshot()`) actually correct?**
   _`LocalDashboard()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **Should `frontend/package.json` be split into smaller, more focused modules?**
