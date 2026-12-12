@@ -10,6 +10,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SoundToggle } from "@/components/sound-toggle";
 import { WatchUndoToast } from "@/components/watch-undo-toast";
 import type { DashboardUnit, TitleRelationship } from "@/lib/catalog/dashboard";
+import { groupCatalogTitles } from "@/lib/catalog/catalog-grid";
 import { catalogEpisodeHeading } from "@/lib/catalog/catalog-display";
 import { catalogArtworkForTitle } from "@/lib/catalog/catalog-artwork";
 import { groupAdjacentEpisodeRuns, type EpisodeRun } from "@/lib/catalog/episode-runs";
@@ -90,6 +91,7 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
   const titles = [...new Map(units.filter((unit) => (kindFilter === "all" || unit.unitKind === kindFilter) && (collectionFilter === "all" || catalogMetadata(unit.titleId).collectionId === collectionFilter)).map((unit) => { const option = titleFilterOption(unit, movieGroups); return [option.id, option]; })).values()].sort((a, b) => a.title.localeCompare(b.title));
   const visibleUnits = units.filter((unit) => (statusFilter === "all" || (statusFilter === "watched") === watchedIds.has(unit.id)) && (kindFilter === "all" || unit.unitKind === kindFilter) && (collectionFilter === "all" || catalogMetadata(unit.titleId).collectionId === collectionFilter) && (titleFilter === "all" || titleFilterOption(unit, movieGroups).id === titleFilter) && (seasonFilter === "all" || unit.seasonId === seasonFilter));
   const visibleRuns = groupAdjacentEpisodeRuns(visibleUnits).map((run) => ({ ...run, visibleUnits: run.units }));
+  const gridTitles = groupCatalogTitles(units, new Set(visibleUnits.map((unit) => unit.id)));
   const nextUnwatchedUnit = units.find((unit) => !watchedIds.has(unit.id));
   const resumeRun = nextUnwatchedUnit ? catalogRuns.find((run) => run.units.some((unit) => unit.id === nextUnwatchedUnit.id)) : undefined;
   const resumeRunId = resumeRun && isEpisodeRun(resumeRun) ? resumeRun.id : null;
@@ -239,7 +241,7 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
     if (!unit) return;
     clearFilters();
     const run = catalogRuns.find((candidate) => candidate.units.some((entry) => entry.id === unit.id));
-    if (run && isEpisodeRun(run)) setRunExpansion((current) => ({ ...current, [run.id]: true }));
+    if (unit.titleKind === "series") setRunExpansion((current) => ({ ...current, ...(run ? { [run.id]: true } : {}), [unit.titleId]: true }));
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const target = document.getElementById(`catalog-unit-${unit.id}`);
       target?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -312,15 +314,25 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
           const expanded = runExpansion[run.id] ?? expandedByDefault;
           return <Fragment key={run.id}><tr role="row" id={`catalog-run-${run.id}`} className={styles.episodeRunRow}><td role="cell" colSpan={7}><EpisodeRunSummary run={run} watchedIds={watchedIds} selectedIds={selectedIds} expanded={expanded} onSelect={toggleRunSelection} onInspect={setActiveTitleId} onToggle={() => toggleRun(run.id, expandedByDefault)} /></td></tr>{expanded && run.visibleUnits.map((unit) => <CatalogRow key={unit.id} unit={unit} collection={titleFilterOption(unit, movieGroups).title} watched={watchedIds.has(unit.id)} selected={selectedIds.has(unit.id)} saving={saving} onSelect={toggleSelection} onInspect={setActiveTitleId} onChange={(item, watched) => void saveWatched([item.id], watched)} />)}</Fragment>;
         })}</tbody></table>
-      </div> : <div className={styles.cardGrid} data-catalog-workspace>{visibleRuns.map((run) => {
-        if (!isEpisodeRun(run)) {
-          const unit = run.visibleUnits[0];
-          return <CatalogCard key={unit.id} unit={unit} collection={titleFilterOption(unit, movieGroups).title} watched={watchedIds.has(unit.id)} selected={selectedIds.has(unit.id)} saving={saving} onSelect={toggleSelection} onInspect={setActiveTitleId} onChange={(item, watched) => void saveWatched([item.id], watched)} />;
-        }
-        const expandedByDefault = run.id === resumeRunId;
-        const expanded = runExpansion[run.id] ?? expandedByDefault;
-        return <section key={run.id} id={`catalog-run-${run.id}`} className={styles.episodeRunCardGroup}><EpisodeRunSummary run={run} watchedIds={watchedIds} selectedIds={selectedIds} expanded={expanded} onSelect={toggleRunSelection} onInspect={setActiveTitleId} onToggle={() => toggleRun(run.id, expandedByDefault)} />{expanded && <div className={styles.episodeRunCards}>{run.visibleUnits.map((unit) => <CatalogCard key={unit.id} unit={unit} collection={titleFilterOption(unit, movieGroups).title} watched={watchedIds.has(unit.id)} selected={selectedIds.has(unit.id)} saving={saving} onSelect={toggleSelection} onInspect={setActiveTitleId} onChange={(item, watched) => void saveWatched([item.id], watched)} />)}</div>}</section>;
-      })}</div>}
+      </div> : <>
+        <div className={styles.libraryHeading}><span>{gridTitles.length} {gridTitles.length === 1 ? "title" : "titles"}</span><span>By first release · Open a series for episodes</span></div>
+        <div className={styles.cardGrid} data-catalog-workspace>{gridTitles.length === 0 && <p className={styles.libraryEmpty} role="status">No titles match these filters. <button type="button" onClick={clearFilters}>Clear filters</button></p>}{gridTitles.map((group) => {
+          const first = group.units[0];
+          if (first.titleKind !== "series") return <CatalogCard key={group.titleId} unit={first} watched={watchedIds.has(first.id)} selected={selectedIds.has(first.id)} saving={saving} onSelect={toggleSelection} onInspect={setActiveTitleId} onChange={(unit, watched) => void saveWatched([unit.id], watched)} />;
+          const expanded = runExpansion[group.titleId] ?? false;
+          return <Fragment key={group.titleId}>
+            <CatalogSeriesCard units={group.units} visibleUnits={group.visibleUnits} watchedIds={watchedIds} selectedIds={selectedIds} expanded={expanded} onSelect={toggleRunSelection} onInspect={setActiveTitleId} onToggle={() => toggleRun(group.titleId, false)} />
+            {expanded && <section id={`catalog-episodes-${group.titleId}`} className={styles.gridEpisodes} aria-label={`${first.title} episodes`}>
+              <header><div><p>Episode list</p><h3>{first.title}</h3><span>{group.visibleUnits.length} {group.visibleUnits.length === 1 ? "episode" : "episodes"}{group.visibleUnits.length !== group.units.length ? " matching filters" : ""}</span></div><button type="button" onClick={() => { toggleRun(group.titleId, false); document.querySelector<HTMLButtonElement>(`#catalog-title-${group.titleId} button[aria-expanded]`)?.focus(); }} aria-label={`Close ${first.title} episodes`}><X size={20} /></button></header>
+              <ol>{group.visibleUnits.map((unit) => <li key={unit.id} id={`catalog-unit-${unit.id}`} tabIndex={-1}>
+                <label className={styles.episodeSelect}><input type="checkbox" checked={selectedIds.has(unit.id)} onChange={() => toggleSelection(unit.id)} aria-label={`Select ${unit.title} ${unitLabel(unit)}`} /></label>
+                <div className={styles.gridEpisodeTitle}><strong>{catalogEpisodeHeading(unit)}</strong><span>{formatFullDate(unit.releaseDate)} · {formatRuntime(unit.runtimeMinutes)}</span></div>
+                <WatchButton unit={unit} watched={watchedIds.has(unit.id)} disabled={saving} onChange={(item, watched) => void saveWatched([item.id], watched)} />
+              </li>)}</ol>
+            </section>}
+          </Fragment>;
+        })}</div>
+      </>}
       <p className={styles.sourceCredit}>Episode titles: <a href="https://www.tvmaze.com" target="_blank" rel="noreferrer">TVmaze</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA</a>); Legends: <a href="https://thetvdb.com/series/marvel-studios-legends/allseasons/official" target="_blank" rel="noreferrer">TheTVDB</a>.</p>
     </section>
     {activeTitleId && activeTitleUnits[0] && <TitleDrawer units={activeTitleUnits} relationships={activeRelations} watchedIds={watchedIds} saving={saving} onClose={() => setActiveTitleId(null)} onShowRemaining={showTitleRemaining} onChange={(ids, watched) => void saveWatched(ids, watched)} />}
@@ -357,19 +369,40 @@ function EpisodeRunSummary({ run, watchedIds, selectedIds, expanded, onSelect, o
   </div>;
 }
 
-function CatalogCard({ unit, collection, watched, selected, saving, onSelect, onInspect, onChange }: { unit: DashboardUnit; collection: string; watched: boolean; selected: boolean; saving: boolean; onSelect: (unitId: string) => void; onInspect: (titleId: string) => void; onChange: (unit: DashboardUnit, watched: boolean) => void }) {
-  const meta = UNIT_META[unit.unitKind];
-  const archiveRef = String(unit.position).padStart(3, "0");
-  const isEpisode = unit.unitKind === "episode";
-  const archive = catalogMetadata(unit.titleId);
-  const className = [watched ? styles.watchedCard : styles.card, selected ? styles.selectedCard : ""].filter(Boolean).join(" ");
+function CatalogCard({ unit, watched, selected, saving, onSelect, onInspect, onChange }: { unit: DashboardUnit; watched: boolean; selected: boolean; saving: boolean; onSelect: (unitId: string) => void; onInspect: (titleId: string) => void; onChange: (unit: DashboardUnit, watched: boolean) => void }) {
+  return <article id={`catalog-unit-${unit.id}`} className={styles.libraryCard} tabIndex={-1} data-selected={selected} data-watched={watched}>
+    <div className={styles.libraryPosterFrame}>
+      <button className={styles.libraryPosterButton} type="button" onClick={() => onInspect(unit.titleId)} aria-label={`View ${unit.title} details`}><CatalogPoster titleId={unit.titleId} className={styles.libraryPoster} /></button>
+      <label className={styles.librarySelect}><input type="checkbox" checked={selected} onChange={() => onSelect(unit.id)} aria-label={`Select ${unit.title}`} /></label>
+    </div>
+    <div className={styles.libraryInfo}>
+      <p className={styles.libraryEyebrow}>#{String(unit.position).padStart(3, "0")} · {unit.unitKind === "movie" ? "Film" : "Special"}</p>
+      <h3><button type="button" onClick={() => onInspect(unit.titleId)}>{unit.title}</button></h3>
+      <p className={styles.libraryMetadata}>{unit.releaseDate.slice(0, 4)}<span aria-hidden="true"> · </span>{formatRuntime(unit.runtimeMinutes)}</p>
+    </div>
+    <button type="button" className={styles.libraryAction} data-watched={watched} disabled={saving} aria-label={`${watched ? "Mark unwatched" : "Mark watched"}: ${unit.title}`} onClick={() => onChange(unit, !watched)}>{watched ? <Check size={16} /> : <span className={styles.unwatchedCircle} aria-hidden="true" />}{watched ? "Watched" : "Mark watched"}</button>
+  </article>;
+}
 
-  return <article id={`catalog-unit-${unit.id}`} className={className} tabIndex={0} data-selected={selected} onClick={() => onSelect(unit.id)} onKeyDown={(event) => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onSelect(unit.id); } }}>
-    <CatalogPoster titleId={unit.titleId} className={styles.cardPoster} />
-    <header className={styles.cardHeader}><div className={styles.cardIndex}><span>Archive ref</span><strong>{archiveRef}</strong></div><label className={styles.cardSelector} onClick={(event) => event.stopPropagation()}><input type="checkbox" checked={selected} onChange={() => onSelect(unit.id)} aria-label={`Select ${unit.title} ${unitLabel(unit)}`} /><span>{selected ? "Selected" : "Select"}</span></label></header>
-    <div className={styles.cardRecord}><p>{isEpisode ? "Episode" : meta.label}</p><button className={styles.inspectTitle} type="button" onClick={(event) => { event.stopPropagation(); onInspect(unit.titleId); }}><h2>{isEpisode ? catalogEpisodeHeading(unit) : unit.title}</h2><Info size={15} /></button>{isEpisode && <p className={styles.seriesSubtitle}>{unit.title}</p>}<div className={styles.identityBadges}><span className={styles.collectionBadge}>{archive.collectionLabel}</span><span className={styles.mediaBadge}>{archive.mediaCode} / {archive.mediaLabel}</span></div>{!isEpisode && collection !== unit.title && <div className={styles.collectionRoute}><small>Title group</small><strong>{collection}</strong></div>}</div>
-    <dl className={styles.cardTelemetry}><div><dt>Released</dt><dd><time dateTime={unit.releaseDate}>{formatFullDate(unit.releaseDate)}</time></dd></div><div><dt>Runtime</dt><dd>{formatRuntime(unit.runtimeMinutes)}</dd></div><div><dt>Watch order</dt><dd>#{archiveRef}</dd></div></dl>
-    <footer className={styles.cardCommand}><span className={watched ? styles.statusWatched : styles.statusUnwatched}><i /> {watched ? "Log complete" : "Awaiting input"}</span><WatchButton unit={unit} watched={watched} disabled={saving} onChange={onChange} /></footer>
+function CatalogSeriesCard({ units, visibleUnits, watchedIds, selectedIds, expanded, onSelect, onInspect, onToggle }: { units: DashboardUnit[]; visibleUnits: DashboardUnit[]; watchedIds: Set<string>; selectedIds: Set<string>; expanded: boolean; onSelect: (unitIds: string[]) => void; onInspect: (titleId: string) => void; onToggle: () => void }) {
+  const first = units[0];
+  const watchedCount = units.filter((unit) => watchedIds.has(unit.id)).length;
+  const selectedCount = visibleUnits.filter((unit) => selectedIds.has(unit.id)).length;
+  const seasonCount = new Set(units.map((unit) => unit.seasonId)).size;
+  const startYear = first.releaseDate.slice(0, 4);
+  const endYear = units.at(-1)!.releaseDate.slice(0, 4);
+  return <article id={`catalog-title-${first.titleId}`} className={styles.libraryCard} data-selected={selectedCount > 0} data-watched={watchedCount === units.length}>
+    <div className={styles.libraryPosterFrame}>
+      <button className={styles.libraryPosterButton} type="button" onClick={() => onInspect(first.titleId)} aria-label={`View ${first.title} details`}><CatalogPoster titleId={first.titleId} className={styles.libraryPoster} /></button>
+      <label className={styles.librarySelect}><input type="checkbox" checked={selectedCount === visibleUnits.length} ref={(node) => { if (node) node.indeterminate = selectedCount > 0 && selectedCount < visibleUnits.length; }} onChange={() => onSelect(visibleUnits.map((unit) => unit.id))} aria-label={`Select ${visibleUnits.length} visible ${first.title} episodes`} /></label>
+    </div>
+    <div className={styles.libraryInfo}>
+      <p className={styles.libraryEyebrow}>#{String(first.position).padStart(3, "0")} · Series</p>
+      <h3><button type="button" onClick={() => onInspect(first.titleId)}>{first.title}</button></h3>
+      <p className={styles.libraryMetadata}>{startYear}{endYear !== startYear ? `–${endYear}` : ""} · {seasonCount} {seasonCount === 1 ? "season" : "seasons"}</p>
+      <div className={styles.libraryProgress}><span>{watchedCount === units.length && <Check size={13} />}{watchedCount}/{units.length} watched</span><div role="progressbar" aria-label={`${first.title} watch progress`} aria-valuemin={0} aria-valuemax={units.length} aria-valuenow={watchedCount}><i style={{ width: `${watchedCount / units.length * 100}%` }} /></div></div>
+    </div>
+    <button type="button" className={styles.libraryAction} aria-label={`${expanded ? "Hide" : "Show"} ${first.title} episodes`} aria-expanded={expanded} aria-controls={`catalog-episodes-${first.titleId}`} onClick={onToggle}>{expanded ? "Hide episodes" : "Show episodes"}<ChevronDown className={expanded ? styles.episodeRunChevronOpen : undefined} size={16} /></button>
   </article>;
 }
 

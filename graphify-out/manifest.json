@@ -496,9 +496,9 @@
     "semantic_hash": "154177f65fdb13f40bd06e8a890eacc6"
   },
   "web/package.json": {
-    "mtime": 1794680483.130251,
-    "seen": 1794680963.775098,
-    "ast_hash": "e35ba2c3e5af5cf81a9219a95214f6e2",
+    "mtime": 1797092535.9568694,
+    "seen": 1797092714.930161,
+    "ast_hash": "d202b0c6b1ad7423235024fc008a38c9",
     "semantic_hash": ""
   },
   "web/src/app/auth/signout/route.ts": {
@@ -508,9 +508,9 @@
     "semantic_hash": "fe284d600257aa57e1cf0134866ae88f"
   },
   "web/src/app/catalog/catalog-client.tsx": {
-    "mtime": 1797081308.9283206,
-    "seen": 1797081318.7760582,
-    "ast_hash": "b7ddcad7d26733b61cc45ac5201e0554",
+    "mtime": 1797092757.0050068,
+    "seen": 1797092761.563605,
+    "ast_hash": "98d0012dff07573215a6d4654c23b8aa",
     "semantic_hash": ""
   },
   "web/src/app/catalog/page.tsx": {
@@ -2173,6 +2173,18 @@
     "mtime": 1797081267.756148,
     "seen": 1797081318.7813382,
     "ast_hash": "d2166859e183a2b8f054c198ca58a80d",
+    "semantic_hash": ""
+  },
+  "web/src/lib/catalog/catalog-grid.test.mjs": {
+    "mtime": 1797092535.9032395,
+    "seen": 1797092714.931059,
+    "ast_hash": "9ad9bb6e4649babc102fff81d1efefb5",
+    "semantic_hash": ""
+  },
+  "web/src/lib/catalog/catalog-grid.ts": {
+    "mtime": 1797092535.9014378,
+    "seen": 1797092714.93106,
+    "ast_hash": "182e8a7f3d44b0d2ede2d6ea931f597e",
     "semantic_hash": ""
   },
   "backend/package-lock.json": {
