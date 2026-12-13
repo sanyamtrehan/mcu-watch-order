@@ -230,9 +230,9 @@
     "semantic_hash": "bca7bfe87c64c692d467acbb9df6e926"
   },
   "data/mcu-release-catalog.json": {
-    "mtime": 1796918711.4969652,
-    "seen": 1796918718.4891431,
-    "ast_hash": "44121f88b15ccc7d8ff73d31f420feb6",
+    "mtime": 1797178627.934797,
+    "seen": 1797178646.701301,
+    "ast_hash": "6f2917bf0f7de01451d921d2e5d45cfb",
     "semantic_hash": ""
   },
   "frontend/.vscode/extensions.json": {
@@ -730,9 +730,9 @@
     "semantic_hash": ""
   },
   "data/README.md": {
-    "mtime": 1796918711.4975705,
-    "seen": 1796918718.491213,
-    "ast_hash": "a48707fadf25d213fd9a1010a58a6475",
+    "mtime": 1797178627.9355612,
+    "seen": 1797178646.703684,
+    "ast_hash": "89155602e2d38380cc889975eccce807",
     "semantic_hash": ""
   },
   "docs/ASSET_SOURCES.md": {
@@ -1180,9 +1180,9 @@
     "semantic_hash": ""
   },
   "web/src/lib/catalog/catalog-metadata.ts": {
-    "mtime": 1796918711.497284,
-    "seen": 1796918718.490486,
-    "ast_hash": "77d9fc8b66993d93a94a307207fc6801",
+    "mtime": 1797178627.9352582,
+    "seen": 1797178646.7028239,
+    "ast_hash": "d117701dff18d5d9eb0246c021a47a9a",
     "semantic_hash": ""
   },
   "web/src/lib/progress/local-progress.test.mjs": {
@@ -1324,9 +1324,9 @@
     "semantic_hash": ""
   },
   "web/src/lib/catalog/catalog-posters.json": {
-    "mtime": 1797081268.508398,
-    "seen": 1797081318.776588,
-    "ast_hash": "c938518083966edec1c073bd6b3e8d14",
+    "mtime": 1797178643.6854563,
+    "seen": 1797178646.702825,
+    "ast_hash": "9dad198ba0d2b8b1d6f731b6101a5818",
     "semantic_hash": ""
   },
   "web/public/images/catalog/titles/movie-ant-man-and-the-wasp-quantumania.jpg": {
@@ -2197,6 +2197,12 @@
     "mtime": 1797095508.6756303,
     "seen": 1797095644.027427,
     "ast_hash": "44b81ffaa7905951dffca538c39f7323",
+    "semantic_hash": ""
+  },
+  "web/public/images/catalog/titles/series-x-men-97.jpg": {
+    "mtime": 1797178644.2518961,
+    "seen": 1797178646.707754,
+    "ast_hash": "820dc508f61b90297acfef5badfb67f9",
     "semantic_hash": ""
   },
   "backend/package-lock.json": {

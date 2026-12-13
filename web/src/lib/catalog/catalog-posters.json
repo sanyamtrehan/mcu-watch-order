@@ -1126,5 +1126,13 @@
     "page": "https://www.imdb.com/title/tt15571732/",
     "image": "https://m.media-amazon.com/images/M/MV5BMDcyZTNjOTEtNzc5Yy00Y2UzLThkMWYtNTY4YmM4OWI5OTMzXkEyXkFqcGc@._V1_QL75_UX400_.jpg",
     "title": "Agatha All Along"
+  },
+  "series-x-men-97": {
+    "src": "/images/catalog/titles/series-x-men-97.jpg",
+    "width": 2000,
+    "height": 3000,
+    "page": "https://www.imdb.com/title/tt16026746/",
+    "image": "https://static.tvmaze.com/uploads/images/original_untouched/630/1576859.jpg",
+    "title": "X-Men '97"
   }
 }

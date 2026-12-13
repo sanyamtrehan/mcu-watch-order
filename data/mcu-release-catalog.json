@@ -34,7 +34,8 @@
       "https://en.wikipedia.org/wiki/Daredevil:_Born_Again_season_2",
       "https://en.wikipedia.org/wiki/VisionQuest",
       "https://en.wikipedia.org/wiki/Marvel_Zombies_(TV_series)",
-      "https://en.wikipedia.org/wiki/Eyes_of_Wakanda"
+      "https://en.wikipedia.org/wiki/Eyes_of_Wakanda",
+      "https://en.wikipedia.org/wiki/X-Men_%2797"
     ],
     "notes": "Release dates are cross-checked against Wikipedia and the Marvel Cinematic Universe Wiki. The release catalog includes MCU titles through Phase Five and released Phase Six titles through VisionQuest, plus the live-action Marvel realities connected through the MCU multiverse and selected legacy films and shorts: Raimi Spider-Man, Amazing Spider-Man, Sony Spider-Man Universe including the live-action Spider-Noir series and released animated Spider-Verse films and shorts, Fox X-Men, Fantastic Four, Blade, Ghost Rider, Hulk, Punisher, and Daredevil/Elektra. Existing stable IDs are preserved so catalog refreshes do not detach watch progress.",
     "completeMcuPhase": 5,
@@ -134,7 +135,8 @@
         "series-spider-noir": "https://www.tvmaze.com/shows/77003/spider-noir",
         "series-visionquest": "https://www.tvmaze.com/shows/64950/visionquest",
         "series-marvel-zombies": "https://www.tvmaze.com/shows/58949/marvel-zombies",
-        "series-eyes-of-wakanda": "https://www.tvmaze.com/shows/73415/eyes-of-wakanda"
+        "series-eyes-of-wakanda": "https://www.tvmaze.com/shows/73415/eyes-of-wakanda",
+        "series-x-men-97": "https://www.tvmaze.com/shows/58951/x-men-97"
       },
       "notes": "TVmaze titles matched by series, season, episode and release date. Existing combined Agents of S.H.I.E.L.D. entries retain both part titles. Blade combines the two pilot parts; Assembled episodes 15–23 map to TVmaze season 2; Daily Bugle season 2 episodes 14–19 map to TVmaze season 4. Existing IDs, numbering and release dates are preserved."
     }
@@ -8502,6 +8504,176 @@
         }
       ],
       "id": "series-visionquest"
+    },
+    {
+      "title": "X-Men '97",
+      "seasons": [
+        {
+          "number": 1,
+          "episodes": [
+            {
+              "number": "1",
+              "releaseDate": "2024-03-20",
+              "id": "series-x-men-97-season-1-episode-1",
+              "watchUnitId": "watch-series-x-men-97-season-1-episode-1",
+              "runtimeMinutes": 32,
+              "title": "To Me, My X-Men"
+            },
+            {
+              "number": "2",
+              "releaseDate": "2024-03-20",
+              "id": "series-x-men-97-season-1-episode-2",
+              "watchUnitId": "watch-series-x-men-97-season-1-episode-2",
+              "runtimeMinutes": 32,
+              "title": "Mutant Liberation Begins"
+            },
+            {
+              "number": "3",
+              "releaseDate": "2024-03-27",
+              "id": "series-x-men-97-season-1-episode-3",
+              "watchUnitId": "watch-series-x-men-97-season-1-episode-3",
+              "runtimeMinutes": 32,
+              "title": "Fire Made Flesh"
+            },
+            {
+              "number": "4",
+              "releaseDate": "2024-04-03",
+              "id": "series-x-men-97-season-1-episode-4",
+              "watchUnitId": "watch-series-x-men-97-season-1-episode-4",
+              "runtimeMinutes": 29,
+              "title": "Motendo / Lifedeath - Part 1"
+            },
+            {
+              "number": "5",
+              "releaseDate": "2024-04-10",
+              "id": "series-x-men-97-season-1-episode-5",
+              "watchUnitId": "watch-series-x-men-97-season-1-episode-5",
+              "runtimeMinutes": 36,
+              "title": "Remember It"
+            },
+            {
+              "number": "6",
+              "releaseDate": "2024-04-17",
+              "id": "series-x-men-97-season-1-episode-6",
+              "watchUnitId": "watch-series-x-men-97-season-1-episode-6",
+              "runtimeMinutes": 33,
+              "title": "Lifedeath - Part 2"
+            },
+            {
+              "number": "7",
+              "releaseDate": "2024-04-24",
+              "id": "series-x-men-97-season-1-episode-7",
+              "watchUnitId": "watch-series-x-men-97-season-1-episode-7",
+              "runtimeMinutes": 34,
+              "title": "Bright Eyes"
+            },
+            {
+              "number": "8",
+              "releaseDate": "2024-05-01",
+              "id": "series-x-men-97-season-1-episode-8",
+              "watchUnitId": "watch-series-x-men-97-season-1-episode-8",
+              "runtimeMinutes": 34,
+              "title": "Tolerance is Extinction - Part 1"
+            },
+            {
+              "number": "9",
+              "releaseDate": "2024-05-08",
+              "id": "series-x-men-97-season-1-episode-9",
+              "watchUnitId": "watch-series-x-men-97-season-1-episode-9",
+              "runtimeMinutes": 31,
+              "title": "Tolerance is Extinction - Part 2"
+            },
+            {
+              "number": "10",
+              "releaseDate": "2024-05-15",
+              "id": "series-x-men-97-season-1-episode-10",
+              "watchUnitId": "watch-series-x-men-97-season-1-episode-10",
+              "runtimeMinutes": 42,
+              "title": "Tolerance is Extinction - Part 3"
+            }
+          ],
+          "id": "series-x-men-97-season-1"
+        },
+        {
+          "number": 2,
+          "episodes": [
+            {
+              "number": "1",
+              "releaseDate": "2026-07-01",
+              "id": "series-x-men-97-season-2-episode-1",
+              "watchUnitId": "watch-series-x-men-97-season-2-episode-1",
+              "runtimeMinutes": 33,
+              "title": "Days of Past Future"
+            },
+            {
+              "number": "2",
+              "releaseDate": "2026-07-01",
+              "id": "series-x-men-97-season-2-episode-2",
+              "watchUnitId": "watch-series-x-men-97-season-2-episode-2",
+              "runtimeMinutes": 29,
+              "title": "A Force to be Reckoned With"
+            },
+            {
+              "number": "3",
+              "releaseDate": "2026-07-01",
+              "id": "series-x-men-97-season-2-episode-3",
+              "watchUnitId": "watch-series-x-men-97-season-2-episode-3",
+              "runtimeMinutes": 29,
+              "title": "Rise of Apocalypse – Part 1"
+            },
+            {
+              "number": "4",
+              "releaseDate": "2026-07-08",
+              "id": "series-x-men-97-season-2-episode-4",
+              "watchUnitId": "watch-series-x-men-97-season-2-episode-4",
+              "runtimeMinutes": 35,
+              "title": "Rise of Apocalypse – Part 2"
+            },
+            {
+              "number": "5",
+              "releaseDate": "2026-07-15",
+              "id": "series-x-men-97-season-2-episode-5",
+              "watchUnitId": "watch-series-x-men-97-season-2-episode-5",
+              "runtimeMinutes": 31,
+              "title": "Weapon X, Lies, and DVDs"
+            },
+            {
+              "number": "6",
+              "releaseDate": "2026-07-22",
+              "id": "series-x-men-97-season-2-episode-6",
+              "watchUnitId": "watch-series-x-men-97-season-2-episode-6",
+              "runtimeMinutes": 33,
+              "title": "Danger.exe"
+            },
+            {
+              "number": "7",
+              "releaseDate": "2026-07-29",
+              "id": "series-x-men-97-season-2-episode-7",
+              "watchUnitId": "watch-series-x-men-97-season-2-episode-7",
+              "runtimeMinutes": 30,
+              "title": "Strange Land, Savage Heart"
+            },
+            {
+              "number": "8",
+              "releaseDate": "2026-08-05",
+              "id": "series-x-men-97-season-2-episode-8",
+              "watchUnitId": "watch-series-x-men-97-season-2-episode-8",
+              "runtimeMinutes": 34,
+              "title": "The Dead Man's Hand"
+            },
+            {
+              "number": "9",
+              "releaseDate": "2026-08-12",
+              "id": "series-x-men-97-season-2-episode-9",
+              "watchUnitId": "watch-series-x-men-97-season-2-episode-9",
+              "runtimeMinutes": 32,
+              "title": "Survival of the Fittest"
+            }
+          ],
+          "id": "series-x-men-97-season-2"
+        }
+      ],
+      "id": "series-x-men-97"
     }
   ],
   "titleRelations": [

@@ -1,11 +1,11 @@
 # MCU Release Catalog Seed
 
 `mcu-release-catalog.json` is the normalized catalog snapshot used by the
-Next.js/Supabase application. It contains 963 release-order entries:
+Next.js/Supabase application. It contains 982 release-order entries:
 
 - 77 movies
 - 18 specials and one-shots
-- 46 series with 868 episodes
+- 47 series with 887 episodes
 
 Each title, season, episode, and watchable item has a stable ID. Movies and
 specials have one watch unit; every TV episode has one watch unit. This lets
@@ -63,3 +63,7 @@ names and runtimes (31, 31, 30 and 29 minutes) are sourced from
 [TVmaze](https://www.tvmaze.com/shows/73415/eyes-of-wakanda/episodeguide).
 MCU phase releases are included even when animated; animation alone is not a
 reason to exclude them.
+
+X-Men '97 is explicitly included with seasons 1 and 2 (19 episodes), excluding
+its predecessor, X-Men: The Animated Series. Episode metadata is sourced from
+[TVmaze](https://www.tvmaze.com/shows/58951/x-men-97/episodeguide).
