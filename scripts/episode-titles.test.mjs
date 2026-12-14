@@ -31,3 +31,14 @@ test('seed validation accepts unknown titles and rejects missing, blank or non-s
     if (title !== null) assert.match(result.stderr, /Invalid episode title/);
   }
 });
+
+test('Legends season 3 includes both releases with separate progress IDs', () => {
+  const prefix = 'series-marvel-studios-legends-season-3-episode-';
+  for (const [number, title, date] of [[1, 'War Dogs', '2025-07-29'], [2, 'Apocalypse', '2026-06-24']]) {
+    const episode = byId.get(prefix + number);
+    assert.equal(episode.title, title);
+    assert.equal(episode.releaseDate, date);
+    assert.equal(episode.runtimeMinutes, 4);
+    assert.equal(episode.watchUnitId, 'watch-' + prefix + number);
+  }
+});

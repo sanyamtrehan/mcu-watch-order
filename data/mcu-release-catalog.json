@@ -35,7 +35,8 @@
       "https://en.wikipedia.org/wiki/VisionQuest",
       "https://en.wikipedia.org/wiki/Marvel_Zombies_(TV_series)",
       "https://en.wikipedia.org/wiki/Eyes_of_Wakanda",
-      "https://en.wikipedia.org/wiki/X-Men_%2797"
+      "https://en.wikipedia.org/wiki/X-Men_%2797",
+      "https://en.wikipedia.org/wiki/Marvel_Studios:_Legends"
     ],
     "notes": "Release dates are cross-checked against Wikipedia and the Marvel Cinematic Universe Wiki. The release catalog includes MCU titles through Phase Five and released Phase Six titles through VisionQuest, plus the live-action Marvel realities connected through the MCU multiverse and selected legacy films and shorts: Raimi Spider-Man, Amazing Spider-Man, Sony Spider-Man Universe including the live-action Spider-Noir series and released animated Spider-Verse films and shorts, Fox X-Men, Fantastic Four, Blade, Ghost Rider, Hulk, Punisher, and Daredevil/Elektra. Existing stable IDs are preserved so catalog refreshes do not detach watch progress.",
     "completeMcuPhase": 5,
@@ -6253,6 +6254,28 @@
             }
           ],
           "id": "series-marvel-studios-legends-season-2"
+        },
+        {
+          "number": 3,
+          "episodes": [
+            {
+              "number": "1",
+              "releaseDate": "2025-07-29",
+              "id": "series-marvel-studios-legends-season-3-episode-1",
+              "watchUnitId": "watch-series-marvel-studios-legends-season-3-episode-1",
+              "runtimeMinutes": 4,
+              "title": "War Dogs"
+            },
+            {
+              "number": "2",
+              "releaseDate": "2026-06-24",
+              "id": "series-marvel-studios-legends-season-3-episode-2",
+              "watchUnitId": "watch-series-marvel-studios-legends-season-3-episode-2",
+              "runtimeMinutes": 4,
+              "title": "Apocalypse"
+            }
+          ],
+          "id": "series-marvel-studios-legends-season-3"
         }
       ],
       "id": "series-marvel-studios-legends"
