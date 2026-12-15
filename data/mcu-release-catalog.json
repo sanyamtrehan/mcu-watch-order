@@ -36,7 +36,9 @@
       "https://en.wikipedia.org/wiki/Marvel_Zombies_(TV_series)",
       "https://en.wikipedia.org/wiki/Eyes_of_Wakanda",
       "https://en.wikipedia.org/wiki/X-Men_%2797",
-      "https://en.wikipedia.org/wiki/Marvel_Studios:_Legends"
+      "https://en.wikipedia.org/wiki/Marvel_Studios:_Legends",
+      "https://movies.disney.com/avengers-doomsday",
+      "https://www.rottentomatoes.com/m/avengers_doomsday"
     ],
     "notes": "Release dates are cross-checked against Wikipedia and the Marvel Cinematic Universe Wiki. The release catalog includes MCU titles through Phase Five and released Phase Six titles through VisionQuest, plus the live-action Marvel realities connected through the MCU multiverse and selected legacy films and shorts: Raimi Spider-Man, Amazing Spider-Man, Sony Spider-Man Universe including the live-action Spider-Noir series and released animated Spider-Verse films and shorts, Fox X-Men, Fantastic Four, Blade, Ghost Rider, Hulk, Punisher, and Daredevil/Elektra. Existing stable IDs are preserved so catalog refreshes do not detach watch progress.",
     "completeMcuPhase": 5,
@@ -48,7 +50,8 @@
       "Spider-Man: Brand New Day",
       "VisionQuest",
       "Marvel Zombies",
-      "Eyes of Wakanda"
+      "Eyes of Wakanda",
+      "Avengers: Doomsday"
     ],
     "runtime": {
       "lastReviewed": "2026-11-16",
@@ -681,6 +684,13 @@
       "id": "movie-spider-man-brand-new-day",
       "watchUnitId": "watch-movie-spider-man-brand-new-day",
       "runtimeMinutes": 145
+    },
+    {
+      "title": "Avengers: Doomsday",
+      "releaseDate": "2026-12-18",
+      "id": "movie-avengers-doomsday",
+      "watchUnitId": "watch-movie-avengers-doomsday",
+      "runtimeMinutes": 150
     }
   ],
   "specials": [
@@ -8999,6 +9009,11 @@
       "fromTitleId": "series-eyes-of-wakanda",
       "toTitleId": "movie-black-panther",
       "type": "spin-off"
+    },
+    {
+      "fromTitleId": "movie-avengers-doomsday",
+      "toTitleId": "movie-avengers-endgame",
+      "type": "sequel"
     }
   ],
   "orderingDefinitions": [

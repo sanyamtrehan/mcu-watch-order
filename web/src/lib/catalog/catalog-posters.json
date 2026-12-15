@@ -1134,5 +1134,13 @@
     "page": "https://www.imdb.com/title/tt16026746/",
     "image": "https://static.tvmaze.com/uploads/images/original_untouched/630/1576859.jpg",
     "title": "X-Men '97"
+  },
+  "movie-avengers-doomsday": {
+    "src": "/images/catalog/titles/movie-avengers-doomsday.jpg",
+    "width": 540,
+    "height": 810,
+    "page": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
+    "image": "https://lumiere-a.akamaihd.net/v1/images/p_disneymovies_avengers_doomsday_final_poster_6418ce17.jpeg",
+    "title": "Avengers: Doomsday"
   }
 }

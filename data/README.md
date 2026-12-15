@@ -1,9 +1,9 @@
 # MCU Release Catalog Seed
 
 `mcu-release-catalog.json` is the normalized catalog snapshot used by the
-Next.js/Supabase application. It contains 984 release-order entries:
+Next.js/Supabase application. It contains 985 release-order entries:
 
-- 77 movies
+- 78 movies
 - 18 specials and one-shots
 - 47 series with 889 episodes
 
@@ -70,3 +70,7 @@ reason to exclude them.
 X-Men '97 is explicitly included with seasons 1 and 2 (19 episodes), excluding
 its predecessor, X-Men: The Animated Series. Episode metadata is sourced from
 [TVmaze](https://www.tvmaze.com/shows/58951/x-men-97/episodeguide).
+
+Avengers: Doomsday is included ahead of its December 18, 2026 release.
+Release date: https://movies.disney.com/avengers-doomsday
+Runtime (150 minutes): https://www.rottentomatoes.com/m/avengers_doomsday
