@@ -1,11 +1,11 @@
 # MCU Release Catalog Seed
 
 `mcu-release-catalog.json` is the normalized catalog snapshot used by the
-Next.js/Supabase application. It contains 982 release-order entries:
+Next.js/Supabase application. It contains 984 release-order entries:
 
 - 77 movies
 - 18 specials and one-shots
-- 47 series with 887 episodes
+- 47 series with 889 episodes
 
 Each title, season, episode, and watchable item has a stable ID. Movies and
 specials have one watch unit; every TV episode has one watch unit. This lets
@@ -21,7 +21,10 @@ are preserved, including combined episodes.
 Titles are attributed to [TVmaze](https://www.tvmaze.com) under
 [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/), with
 [TheTVDB](https://thetvdb.com/series/marvel-studios-legends/allseasons/official)
-used for Legends. Per-series source links and numbering adjustments are recorded
+used for Legends runtimes and season 1–2 titles. Season 3 uses the
+[Wikipedia episode list](https://en.wikipedia.org/wiki/Marvel_Studios:_Legends)
+for titles and dates, including July 29 for “War Dogs” (also listed as
+“Wakanda’s War Dogs”). Per-series source links and numbering adjustments are recorded
 in `source.episodeTitles` in the seed. The app reads stored titles; browsing the
 catalog does not make requests to these providers.
 
