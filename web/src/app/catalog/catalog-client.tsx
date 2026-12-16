@@ -2,7 +2,7 @@
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useGSAP } from "@gsap/react";
-import { Check, ChevronDown, Download, ExternalLink, Info, LayoutGrid, List, MoreHorizontal, Play, RotateCcw, Search, SlidersHorizontal, Upload, X } from "lucide-react";
+import { Check, ChevronDown, Download, ExternalLink, Info, LayoutGrid, List, MoreHorizontal, Play, RefreshCw, RotateCcw, Search, SlidersHorizontal, Upload, X } from "lucide-react";
 import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import gsap from "gsap";
@@ -22,6 +22,7 @@ import { playScrollChime } from "@/lib/ui/scroll-chime";
 import { LOCAL_PROGRESS_EVENT, LOCAL_PROGRESS_KEY, parseLocalProgress, parseProgressBackup, serializeProgressBackup, writeLocalProgress } from "@/lib/progress/local-progress";
 import { appendLocalWatchHistory } from "@/lib/progress/watch-history";
 import { createClient as createBrowserClient } from "@/lib/supabase/client";
+import { collectPages } from "@/lib/supabase/pagination";
 import styles from "./page.module.css";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -81,6 +82,8 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
   const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
   const [runExpansion, setRunExpansion] = useState<Record<string, boolean>>({});
   const [saving, setSaving] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const progressBusy = useRef(false);
   const [progressError, setProgressError] = useState<string | null>(null);
   const [progressNotice, setProgressNotice] = useState<string | null>(null);
   const [pendingUndo, setPendingUndo] = useState<PendingUndo | null>(null);
@@ -120,7 +123,37 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
     ScrollTrigger.create({ trigger: "[data-catalog-hero]", start: "bottom 24%", onLeave: () => { if (!heroChimed.current) { heroChimed.current = true; playScrollChime(); } } });
   }, { scope: shell });
 
+  async function refreshProgress() {
+    if (!account || saving || progressBusy.current) return;
+    progressBusy.current = true;
+    setRefreshing(true);
+    setSaving(true);
+    setProgressError(null);
+    setProgressNotice(null);
+    try {
+      const supabase = createBrowserClient();
+      const progress = await collectPages<{ watch_unit_id: string }>((from, to) => supabase.from("watch_progress").select("watch_unit_id").eq("user_id", account.id).eq("status", "watched").order("watch_unit_id").range(from, to));
+      const next = new Set(progress.map((row) => row.watch_unit_id));
+      // Keep device-only progress available for merging, but remove stale cloud copies.
+      try {
+        writeLocalProgress(new Set([...localWatched].filter((id) => !remoteWatched.has(id) || next.has(id))));
+        setRemoteWatched(next);
+        setPendingUndo(null);
+        setProgressNotice("Progress refreshed.");
+      } catch {
+        setProgressError("Unable to update this device’s saved progress. Try refreshing again.");
+      }
+    } catch (error) {
+      setProgressError(error instanceof Error ? error.message : "Unable to refresh progress. Try again.");
+    } finally {
+      progressBusy.current = false;
+      setRefreshing(false);
+      setSaving(false);
+    }
+  }
+
   async function saveWatched(unitIds: string[], watched: boolean, offerUndo = true) {
+    if (progressBusy.current) return false;
     const changedIds = [...new Set(unitIds)].filter((unitId) => watchedIds.has(unitId) !== watched);
     if (changedIds.length === 0) return true;
     setSaving(true);
@@ -304,7 +337,7 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
             <FilterMenu label="Title" value={titleFilter} options={titleOptions} searchable onChange={changeTitle} />
             {seasonOptions.length > 1 && <FilterMenu label="Season" value={seasonFilter} options={seasonOptions} onChange={changeSeason} />}
           </div>
-          <div className={styles.toolbarActions}><button className={styles.resetFilters} type="button" onClick={clearFilters} disabled={activeFilterCount === 0}><RotateCcw size={15} /> Clear filters</button><div className={styles.viewSwitch} aria-label="Catalog layout"><button type="button" aria-pressed={viewMode === "table"} onClick={() => changeView("table")} title="Table view"><List size={17} /></button><button type="button" aria-pressed={viewMode === "cards"} onClick={() => changeView("cards")} title="Card grid view"><LayoutGrid size={17} /></button></div></div>
+          <div className={styles.toolbarActions}>{account && <button className={styles.resetFilters} type="button" onClick={() => void refreshProgress()} disabled={saving} aria-busy={refreshing} title="Fetch the latest watched progress"><RefreshCw size={15} aria-hidden="true" /> {refreshing ? "Refreshing…" : "Refresh"}</button>}<button className={styles.resetFilters} type="button" onClick={clearFilters} disabled={activeFilterCount === 0}><RotateCcw size={15} /> Clear filters</button><div className={styles.viewSwitch} aria-label="Catalog layout"><button type="button" aria-pressed={viewMode === "table"} onClick={() => changeView("table")} title="Table view"><List size={17} /></button><button type="button" aria-pressed={viewMode === "cards"} onClick={() => changeView("cards")} title="Card grid view"><LayoutGrid size={17} /></button></div></div>
         </section>
         <section className={styles.catalogShortcuts} aria-label="Catalog shortcuts">
           <div><button className={styles.resumeButton} type="button" onClick={() => focusUnit(nextUnwatchedUnit)} disabled={!nextUnwatchedUnit}><Play size={15} /> {nextUnwatchedUnit ? `Continue #${String(nextUnwatchedUnit.position).padStart(3, "0")}` : "Archive complete"}</button>{resumeTitleUnit && resumeTitleUnit.id !== nextUnwatchedUnit?.id && <button className={styles.resumeButton} type="button" onClick={() => focusUnit(resumeTitleUnit)}><Play size={15} /> Resume {resumeTitleUnit.title}</button>}<button className={styles.clearButton} type="button" aria-pressed={statusFilter === "unwatched"} onClick={() => changeStatus(statusFilter === "unwatched" ? "all" : "unwatched")}>Remaining only</button></div>

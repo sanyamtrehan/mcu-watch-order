@@ -508,9 +508,9 @@
     "semantic_hash": "fe284d600257aa57e1cf0134866ae88f"
   },
   "web/src/app/catalog/catalog-client.tsx": {
-    "mtime": 1797095569.5014455,
-    "seen": 1797356012.257904,
-    "ast_hash": "4840095c517b8f383c806463a4cd1f27",
+    "mtime": 1797433910.3799944,
+    "seen": 1797433914.446945,
+    "ast_hash": "d7098db8a9b258f3ba326c0f1825a216",
     "semantic_hash": ""
   },
   "web/src/app/catalog/page.tsx": {

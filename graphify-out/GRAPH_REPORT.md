@@ -1,17 +1,17 @@
-# Graph Report - mcu-watch-order  (2026-12-15)
+# Graph Report - mcu-watch-order  (2026-12-16)
 
 ## Corpus Check
-- 179 files · ~112,703 words
+- 179 files · ~112,855 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 28 file(s) not represented in the graph (top: (none) 9, .css 7, .scss 6)
 
 ## Summary
-- 1536 nodes · 2192 edges · 132 communities (104 shown, 28 thin omitted)
+- 1537 nodes · 2196 edges · 130 communities (103 shown, 27 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 32 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9db4cb3c`
+- Built from commit: `1ace6e11`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -67,9 +67,9 @@
 - dashboard.ts
 - SKILL: Industrial Brutalism & Tactical Telemetry UI
 - Next.js And Supabase Migration Plan
-- next
-- User
-- writeLocalProgress
+- rxjs@^7.2.0
+- jwt.strategy.ts
+- eslint@^8.0.1
 - environment.prod.ts
 - Design System: Taste Standard
 - CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION
@@ -121,23 +121,21 @@
 - login/page.tsx
 - ts-jest@^27.0.3
 - history-client.tsx
-- mcu/mcu.service.ts
+- auth.module.ts
 - bcryptjs
 - local-progress.ts
 - title-filter-groups.ts
 - seed/README.md
 - data/README.md
 - web/AGENTS.md
-- passport@^0.5.2
+- eslint-plugin-prettier@^4.0.0
 - catalog-search.ts
 - dotenv@^16.0.0
 - catalog/README.md
-- pg@^8.23.0
+- source-map-support@^0.5.20
 - ref_node_assert
-- eslint-config-prettier@^8.3.0
-- @nestjs/cli@^8.0.0
-- @types/express@^4.17.13
-- @types/jest@27.4.1
+- tsconfig-paths@^3.10.1
+- @types/passport-jwt@^3.0.6
 - jest@^27.2.5
 - @nestjs/schematics@^8.0.0
 - mcp.json
@@ -146,7 +144,7 @@
 - catalog-artwork.test.mjs
 
 ## God Nodes (most connected - your core abstractions)
-1. `CatalogClient()` - 56 edges
+1. `CatalogClient()` - 57 edges
 2. `CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE` - 39 edges
 3. `CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION` - 39 edges
 4. `LocalDashboard()` - 28 edges
@@ -160,23 +158,23 @@
 ## Surprising Connections (you probably didn't know these)
 - `Phase 2: Command Dashboard System` --references--> `CommandNav()`  [INFERRED]
   docs/DASHBOARD_DELIVERY_PHASES.md → web/src/app/dashboard/local-dashboard.tsx
+- `refreshProgress()` --calls--> `writeLocalProgress()`  [EXTRACTED]
+  web/src/app/catalog/catalog-client.tsx → web/src/lib/progress/local-progress.ts
+- `setWatchProgress()` --calls--> `createClient()`  [EXTRACTED]
+  web/src/app/dashboard/actions.ts → web/src/lib/supabase/server.ts
 - `POST()` --calls--> `getSupabaseConfig()`  [EXTRACTED]
   web/src/app/auth/signout/route.ts → web/src/lib/supabase/config.ts
 - `CatalogClient()` --calls--> `SoundToggle()`  [EXTRACTED]
   web/src/app/catalog/catalog-client.tsx → web/src/components/sound-toggle.tsx
-- `CatalogClient()` --calls--> `WatchUndoToast()`  [EXTRACTED]
-  web/src/app/catalog/catalog-client.tsx → web/src/components/watch-undo-toast.tsx
-- `CatalogClient()` --calls--> `catalogEpisodeHeading()`  [EXTRACTED]
-  web/src/app/catalog/catalog-client.tsx → web/src/lib/catalog/catalog-display.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (132 total, 28 thin omitted)
+## Communities (130 total, 27 thin omitted)
 
 ### Community 0 - "catalog-client.tsx"
-Cohesion: 0.11
-Nodes (16): Account, FilterMenu(), FilterOption, PendingUndo, Props, QueryChanges, STATUS_OPTIONS, StatusFilter (+8 more)
+Cohesion: 0.13
+Nodes (22): Account, CatalogCard(), CatalogPoster(), CatalogRow(), CatalogSeriesCard(), EpisodeRunSummary(), FilterOption, formatFullDate() (+14 more)
 
 ### Community 1 - "frontend/package.json"
 Cohesion: 0.10
@@ -184,15 +182,15 @@ Nodes (28): devDependencies, @angular/cli@~13.3.0, @angular/compiler-cli@~13.3.0
 
 ### Community 2 - "mcu.controller.ts"
 Cohesion: 0.10
-Nodes (6): @nestjs/testing@^8.0.0, FilterMcuDto, SecretKeyDto, McuController, McuService, @nestjs/testing
+Nodes (5): FilterMcuDto, SecretKeyDto, McuController, McuService, @nestjs/passport
 
 ### Community 3 - "createClient"
-Cohesion: 0.25
-Nodes (7): next, nextConfig, setWatchProgress(), decideOAuthConsent(), ConsentError(), OAuthConsentPage(), createClient()
+Cohesion: 0.15
+Nodes (12): next, @supabase/ssr, nextConfig, POST(), setWatchProgress(), decideOAuthConsent(), ConsentError(), OAuthConsentPage() (+4 more)
 
 ### Community 4 - "dependencies"
 Cohesion: 0.08
-Nodes (24): dependencies, @nestjs/common@^8.0.0, @nestjs/core@^8.0.0, @nestjs/jwt@^8.0.0, @nestjs/passport@^8.2.1, @nestjs/platform-express@^8.0.0, @nestjs/swagger@^5.2.1, @nestjs/typeorm@^8.1.4 (+16 more)
+Nodes (25): dependencies, @nestjs/common@^8.0.0, @nestjs/core@^8.0.0, @nestjs/jwt@^8.0.0, @nestjs/passport@^8.2.1, @nestjs/platform-express@^8.0.0, @nestjs/swagger@^5.2.1, @nestjs/typeorm@^8.1.4 (+17 more)
 
 ### Community 5 - "app/app.module.ts"
 Cohesion: 0.21
@@ -216,7 +214,7 @@ Nodes (39): eslint-config-next, geist, gsap, @gsap/react, react-dom, @supabase/s
 
 ### Community 10 - "devDependencies"
 Cohesion: 0.10
-Nodes (21): devDependencies, eslint@^8.0.1, eslint-plugin-prettier@^4.0.0, prettier@^2.3.2, source-map-support@^0.5.20, ts-node@^10.0.0, tsconfig-paths@^3.10.1, @types/node@^16.0.0 (+13 more)
+Nodes (20): devDependencies, eslint-config-prettier@^8.3.0, @nestjs/cli@^8.0.0, @nestjs/testing@^8.0.0, supertest@^6.1.3, ts-loader@^9.2.3, ts-node@^10.0.0, @types/jest@27.4.1 (+12 more)
 
 ### Community 11 - "scripts"
 Cohesion: 0.11
@@ -238,17 +236,21 @@ Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModu
 Cohesion: 0.12
 Nodes (19): dependencies, dotenv@^18.0.4, pg@^8.23.0, devDependencies, supabase@2.118.0, dotenv, pg, name (+11 more)
 
+### Community 16 - "app.controller.ts"
+Cohesion: 0.16
+Nodes (6): AppController, AppModule, AppService, McuModule, @nestjs/common, @nestjs/testing
+
 ### Community 17 - "CatalogClient"
 Cohesion: 0.10
-Nodes (29): CatalogCard(), CatalogClient(), changeCollection(), changeKind(), changeSeason(), changeStatus(), changeTitle(), changeView() (+21 more)
+Nodes (24): CatalogClient(), changeCollection(), changeKind(), changeSeason(), changeStatus(), changeTitle(), changeView(), clearFilters() (+16 more)
 
 ### Community 18 - "mcu/mcu.service.ts"
 Cohesion: 0.13
-Nodes (4): InitialPostgresSchema1760000000000, NormalizedCatalog1760000001000, Mcu, typeorm
+Nodes (7): InitialPostgresSchema1760000000000, NormalizedCatalog1760000001000, Exceptions, Data, Mcu, @nestjs/typeorm, typeorm
 
 ### Community 19 - "backend/package.json"
 Cohesion: 0.15
-Nodes (12): author, description, supertest@^6.1.3, ts-loader@^9.2.3, engines, node, license, name (+4 more)
+Nodes (12): author, description, prettier@^2.3.2, @types/express@^4.17.13, engines, node, license, name (+4 more)
 
 ### Community 20 - "import-catalog-seed.ts"
 Cohesion: 0.17
@@ -295,8 +297,8 @@ Cohesion: 0.05
 Nodes (29): cachePath, catalog, catalogPath, chooseShow(), episodeCandidates, getJson(), imdbBasicsPath, imdbEpisodesPath (+21 more)
 
 ### Community 32 - "auth/auth.service.ts"
-Cohesion: 0.22
-Nodes (4): AuthController, CreateUserDto, LoginDto, @nestjs/swagger
+Cohesion: 0.17
+Nodes (5): AuthController, AuthService, CreateUserDto, LoginDto, @nestjs/swagger
 
 ### Community 33 - "production"
 Cohesion: 0.22
@@ -339,8 +341,8 @@ Cohesion: 0.11
 Nodes (18): 1. Define the Atmosphere, 2. Map the Color Palette, 3. Establish Typography Rules, 4. Define the Hero Section, 5. Describe Component Stylings, 6. Define Layout Principles, 7. Define Responsive Rules, 8. Encode Motion Philosophy (+10 more)
 
 ### Community 45 - "local-dashboard.tsx"
-Cohesion: 0.16
-Nodes (21): Account, AccountPanel(), CommandNav(), formatActivityTime(), formatDate(), historySnapshot(), label(), LocalDashboard() (+13 more)
+Cohesion: 0.13
+Nodes (26): Account, AccountPanel(), CommandNav(), formatActivityTime(), formatDate(), historySnapshot(), label(), LocalDashboard() (+18 more)
 
 ### Community 46 - "Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier)"
 Cohesion: 0.11
@@ -356,7 +358,7 @@ Nodes (19): author, name, interface, description, extensions, com.openai, brandC
 
 ### Community 49 - "dashboard.ts"
 Cohesion: 0.15
-Nodes (16): CatalogPage(), dynamic, DashboardPage(), dynamic, DashboardUnit, EpisodeRow, getReleaseOrderCatalog(), OrderingRow (+8 more)
+Nodes (20): CatalogPage(), dynamic, DashboardPage(), dynamic, dynamic, HistoryPage(), HistoryRow, DashboardUnit (+12 more)
 
 ### Community 50 - "SKILL: Industrial Brutalism & Tactical Telemetry UI"
 Cohesion: 0.12
@@ -366,17 +368,9 @@ Nodes (16): 1. Skill Meta, 2.1 Swiss Industrial Print, 2.2 Tactical Telemetry & 
 Cohesion: 0.12
 Nodes (14): Current State, Decision, Next.js And Supabase Migration Plan, Phase 0: Audit And Baseline, Phase 1: Move Database Ownership To Supabase, Phase 2: Catalog Queries And Database Functions, Phase 3: Build The Next.js Application, Phase 4: Testing And Deployment (+6 more)
 
-### Community 52 - "next"
-Cohesion: 0.35
-Nodes (6): @supabase/ssr, POST(), getSupabaseConfig(), updateSession(), config, proxy()
-
-### Community 53 - "User"
-Cohesion: 0.12
-Nodes (4): User, AuthService, JwtStrategy, JwtPayload
-
-### Community 54 - "writeLocalProgress"
-Cohesion: 0.29
-Nodes (8): saveWatched(), undoLastAction(), updateSelected(), mergeProgress(), setWatched(), undoLastAction(), writeLocalProgress(), appendLocalWatchHistory()
+### Community 53 - "jwt.strategy.ts"
+Cohesion: 0.19
+Nodes (3): JwtStrategy, JwtPayload, ENVIRONMENT
 
 ### Community 56 - "Design System: Taste Standard"
 Cohesion: 0.13
@@ -559,16 +553,16 @@ Cohesion: 0.50
 Nodes (3): Activate Supabase Auth, ChatGPT MCP setup, Connect ChatGPT
 
 ### Community 105 - "login/page.tsx"
-Cohesion: 0.38
+Cohesion: 0.32
 Nodes (6): LoginPage(), handleSubmit(), Mode, validatePasswordReset(), safeRedirectPath(), createClient()
 
 ### Community 107 - "history-client.tsx"
-Cohesion: 0.19
-Nodes (14): formatTimestamp(), HistoryClient(), Props, serverSnapshot(), snapshot(), subscribe(), unitLabel(), dynamic (+6 more)
+Cohesion: 0.25
+Nodes (11): formatTimestamp(), HistoryClient(), Props, serverSnapshot(), snapshot(), subscribe(), unitLabel(), LOCAL_WATCH_HISTORY_EVENT (+3 more)
 
-### Community 108 - "mcu/mcu.service.ts"
-Cohesion: 0.16
-Nodes (10): AppModule, AuthModule, ENVIRONMENT, Exceptions, Data, PasswordService, McuModule, @nestjs/common (+2 more)
+### Community 108 - "auth.module.ts"
+Cohesion: 0.13
+Nodes (4): User, AuthModule, PasswordService, @nestjs/jwt
 
 ### Community 110 - "local-progress.ts"
 Cohesion: 0.21
@@ -583,8 +577,8 @@ Cohesion: 0.47
 Nodes (4): matchesCatalogSearch(), normalize(), SearchableUnit, episode
 
 ### Community 121 - "ref_node_assert"
-Cohesion: 0.18
-Nodes (4): CatalogGridUnit, groupCatalogTitles(), buildSeasonFilterOptions(), SeasonUnit
+Cohesion: 0.15
+Nodes (7): CatalogGridUnit, groupCatalogTitles(), EpisodeRun, EpisodeRunUnit, groupAdjacentEpisodeRuns(), buildSeasonFilterOptions(), SeasonUnit
 
 ### Community 133 - "catalog-artwork.test.mjs"
 Cohesion: 0.21
@@ -593,19 +587,19 @@ Nodes (7): catalogArtworkForTitle(), CatalogPoster, catalog, titles, catalogDisp
 ## Knowledge Gaps
 - **1 isolated node(s):** `./tsconfig.json`
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 869 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **28 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **27 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `CatalogClient()` connect `CatalogClient` to `catalog-client.tsx`, `catalog-artwork.test.mjs`, `login/page.tsx`, `local-dashboard.tsx`, `local-progress.ts`, `catalog-metadata.ts`, `title-filter-groups.ts`, `dashboard.ts`, `catalog-search.ts`, `writeLocalProgress`, `ref_node_assert`, `sound-toggle.tsx`?**
+- **Why does `CatalogClient()` connect `CatalogClient` to `catalog-client.tsx`, `catalog-artwork.test.mjs`, `login/page.tsx`, `local-dashboard.tsx`, `local-progress.ts`, `catalog-metadata.ts`, `title-filter-groups.ts`, `dashboard.ts`, `catalog-search.ts`, `ref_node_assert`, `sound-toggle.tsx`?**
   _High betweenness centrality (0.009) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `CatalogClient()` (e.g. with `serverSnapshot()` and `snapshot()`) actually correct?**
   _`CatalogClient()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `./tsconfig.json` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `catalog-client.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.11052631578947368 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.13043478260869565 - nodes in this community are weakly interconnected._
 - **Why does `CommandNav()` connect `local-dashboard.tsx` to `sound-toggle.tsx`, `Dashboard Delivery Phases`?**
   _High betweenness centrality (0.008) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `LocalDashboard()` (e.g. with `historySnapshot()` and `serverSnapshot()`) actually correct?**
