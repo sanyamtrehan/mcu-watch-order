@@ -31,9 +31,9 @@ export function unitResult(unit: CatalogUnit) {
   }
 }
 
-export function summarizeProgress(units: CatalogUnit[], watchedIds: Set<string>) {
+export function summarizeProgress(units: CatalogUnit[], watchedIds: Set<string>, positions: Record<string, number> = {}) {
   const watched = units.filter((unit) => watchedIds.has(unit.id))
-  const watchedMinutes = watched.reduce((sum, unit) => sum + unit.runtimeMinutes, 0)
+  const watchedMinutes = units.reduce((sum, unit) => sum + (watchedIds.has(unit.id) ? unit.runtimeMinutes : Math.min(unit.runtimeMinutes, (positions[unit.id] ?? 0) / 60)), 0)
   const totalMinutes = units.reduce((sum, unit) => sum + unit.runtimeMinutes, 0)
 
   return {
@@ -46,7 +46,7 @@ export function summarizeProgress(units: CatalogUnit[], watchedIds: Set<string>)
   }
 }
 
-export function summarizeTitleProgress(units: CatalogUnit[], watchedIds: Set<string>, query: string) {
+export function summarizeTitleProgress(units: CatalogUnit[], watchedIds: Set<string>, query: string, positions: Record<string, number> = {}) {
   const needle = query.trim().toLocaleLowerCase()
   const matches = new Map<string, { titleId: string; title: string; type: CatalogUnit['titleKind']; totalUnits: number }>()
 
@@ -67,12 +67,13 @@ export function summarizeTitleProgress(units: CatalogUnit[], watchedIds: Set<str
   if (!selected) return { matches: choices }
 
   const titleUnits = units.filter(({ titleId }) => titleId === selected.titleId)
-  const summary = summarizeProgress(titleUnits, watchedIds)
+  const summary = summarizeProgress(titleUnits, watchedIds, positions)
   return {
     titleId: selected.titleId,
     title: selected.title,
     type: selected.type,
     ...summary,
-    units: titleUnits.map((unit) => ({ ...unit, watched: watchedIds.has(unit.id) })),
+    next: summary.next ? { ...summary.next, positionSeconds: positions[summary.next.id] ?? 0 } : null,
+    units: titleUnits.map((unit) => ({ ...unit, watched: watchedIds.has(unit.id), status: watchedIds.has(unit.id) ? "watched" : Object.hasOwn(positions, unit.id) ? "in_progress" : "unwatched", positionSeconds: watchedIds.has(unit.id) ? 0 : positions[unit.id] ?? 0 })),
   }
 }

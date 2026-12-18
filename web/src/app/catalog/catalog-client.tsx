@@ -8,6 +8,9 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SoundToggle } from "@/components/sound-toggle";
+import { ResumeControl } from "@/components/resume-control";
+import { useResumeProgress } from "@/lib/progress/use-resume-progress";
+import { formatResumePosition } from "@/lib/progress/local-progress";
 import { WatchUndoToast } from "@/components/watch-undo-toast";
 import type { DashboardUnit, TitleRelationship } from "@/lib/catalog/dashboard";
 import { matchesCatalogSearch } from "@/lib/catalog/catalog-search";
@@ -28,17 +31,18 @@ import styles from "./page.module.css";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 type ViewMode = "table" | "cards";
-type StatusFilter = "all" | "unwatched" | "watched";
+type StatusFilter = "all" | "unwatched" | "watched" | "in_progress";
 type Account = { id: string; email: string };
-type Props = { units: DashboardUnit[]; relationships: TitleRelationship[]; account: Account | null; initialRemoteWatchedUnitIds: string[] };
+type Props = { units: DashboardUnit[]; relationships: TitleRelationship[]; account: Account | null; initialRemotePositions: Record<string, number>; initialRemoteWatchedUnitIds: string[] };
 type FilterOption = { value: string; label: string; meta?: string };
 type VisibleEpisodeRun = EpisodeRun<DashboardUnit> & { visibleUnits: DashboardUnit[] };
 type QueryChanges = Record<string, string>;
-type PendingUndo = { unitIds: string[]; restoreWatched: boolean; message: string };
+type PendingUndo = { unitIds: string[]; restoreWatched: boolean; message: string; positions: Record<string, number> };
 
 const STATUS_OPTIONS: FilterOption[] = [
   { value: "all", label: "All progress" },
   { value: "unwatched", label: "Unwatched" },
+  { value: "in_progress", label: "In progress" },
   { value: "watched", label: "Watched" },
 ];
 const TYPE_OPTIONS: FilterOption[] = [
@@ -62,7 +66,7 @@ function titleFilterOption(unit: DashboardUnit, movieGroups: Map<string, TitleFi
   return { ...option, kind: unit.titleKind };
 }
 
-export function CatalogClient({ units, relationships, account, initialRemoteWatchedUnitIds }: Props) {
+export function CatalogClient({ units, relationships, account, initialRemotePositions, initialRemoteWatchedUnitIds }: Props) {
   const shell = useRef<HTMLElement>(null);
   const heroChimed = useRef(false);
   const dataMenu = useRef<HTMLDetailsElement>(null);
@@ -92,10 +96,11 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
   const serializedProgress = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
   const localWatched = useMemo(() => new Set(parseLocalProgress(serializedProgress, validUnitIds).watchedUnitIds), [serializedProgress, validUnitIds]);
   const watchedIds = useMemo(() => account ? new Set([...localWatched, ...remoteWatched]) : localWatched, [account, localWatched, remoteWatched]);
+  const resume = useResumeProgress(units, account, serializedProgress, watchedIds, initialRemotePositions);
   const movieGroups = useMemo(() => buildMovieTitleFilterGroups([...new Map(units.map((unit) => [unit.titleId, { id: unit.titleId, title: unit.title, kind: unit.titleKind }])).values()], relationships), [units, relationships]);
   const catalogRuns = useMemo(() => groupAdjacentEpisodeRuns(units), [units]);
   const titles = [...new Map(units.filter((unit) => (kindFilter === "all" || unit.unitKind === kindFilter) && (collectionFilter === "all" || catalogMetadata(unit.titleId).collectionId === collectionFilter)).map((unit) => { const option = titleFilterOption(unit, movieGroups); return [option.id, option]; })).values()].sort((a, b) => a.title.localeCompare(b.title));
-  const visibleUnits = units.filter((unit) => (statusFilter === "all" || (statusFilter === "watched") === watchedIds.has(unit.id)) && (kindFilter === "all" || unit.unitKind === kindFilter) && (collectionFilter === "all" || catalogMetadata(unit.titleId).collectionId === collectionFilter) && (titleFilter === "all" || titleFilterOption(unit, movieGroups).id === titleFilter) && (seasonFilter === "all" || unit.seasonId === seasonFilter) && matchesCatalogSearch(unit, searchQuery));
+  const visibleUnits = units.filter((unit) => (statusFilter === "all" || (statusFilter === "in_progress" ? Object.hasOwn(resume.positions, unit.id) : (statusFilter === "watched") === watchedIds.has(unit.id))) && (kindFilter === "all" || unit.unitKind === kindFilter) && (collectionFilter === "all" || catalogMetadata(unit.titleId).collectionId === collectionFilter) && (titleFilter === "all" || titleFilterOption(unit, movieGroups).id === titleFilter) && (seasonFilter === "all" || unit.seasonId === seasonFilter) && matchesCatalogSearch(unit, searchQuery));
   const visibleRuns = groupAdjacentEpisodeRuns(visibleUnits).map((run) => ({ ...run, visibleUnits: run.units }));
   const gridTitles = groupCatalogTitles(units, new Set(visibleUnits.map((unit) => unit.id)));
   const nextUnwatchedUnit = units.find((unit) => !watchedIds.has(unit.id));
@@ -133,6 +138,7 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
     try {
       const supabase = createBrowserClient();
       const progress = await collectPages<{ watch_unit_id: string }>((from, to) => supabase.from("watch_progress").select("watch_unit_id").eq("user_id", account.id).eq("status", "watched").order("watch_unit_id").range(from, to));
+      await resume.refresh();
       const next = new Set(progress.map((row) => row.watch_unit_id));
       // Keep device-only progress available for merging, but remove stale cloud copies.
       try {
@@ -154,63 +160,80 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
 
   async function saveWatched(unitIds: string[], watched: boolean, offerUndo = true) {
     if (progressBusy.current) return false;
-    const changedIds = [...new Set(unitIds)].filter((unitId) => watchedIds.has(unitId) !== watched);
+    const changedIds = [...new Set(unitIds)].filter((unitId) => watchedIds.has(unitId) !== watched || (!watched && Object.hasOwn(resume.positions, unitId)));
     if (changedIds.length === 0) return true;
+    progressBusy.current = true;
     setSaving(true);
     setProgressError(null);
+    try {
+      if (account) {
+        const supabase = createBrowserClient();
+        for (let start = 0; start < changedIds.length; start += 250) {
+          const batch = changedIds.slice(start, start + 250);
+          const { error } = watched
+            ? await supabase.from("watch_progress").upsert(batch.map((watchUnitId) => ({ user_id: account.id, watch_unit_id: watchUnitId, status: "watched", position_seconds: 0, watched_at: new Date().toISOString() })), { onConflict: "user_id,watch_unit_id" })
+            : await supabase.from("watch_progress").delete().eq("user_id", account.id).in("watch_unit_id", batch);
+          if (error) {
+            setProgressError(error.message);
+            setSaving(false);
+            return false;
+          }
+        }
+        setRemoteWatched((current) => {
+          const next = new Set(current);
+          for (const unitId of changedIds) {
+            if (watched) next.add(unitId);
+            else next.delete(unitId);
+          }
+          return next;
+        });
+      }
 
-    if (account) {
-      const supabase = createBrowserClient();
-      for (let start = 0; start < changedIds.length; start += 250) {
-        const batch = changedIds.slice(start, start + 250);
-        const { error } = watched
-          ? await supabase.from("watch_progress").upsert(batch.map((watchUnitId) => ({ user_id: account.id, watch_unit_id: watchUnitId, status: "watched", watched_at: new Date().toISOString() })), { onConflict: "user_id,watch_unit_id" })
-          : await supabase.from("watch_progress").delete().eq("user_id", account.id).in("watch_unit_id", batch);
-        if (error) {
-          setProgressError(error.message);
-          setSaving(false);
-          return false;
+      const next = new Set(watchedIds);
+      for (const unitId of changedIds) {
+        if (watched) next.add(unitId);
+        else next.delete(unitId);
+      }
+      resume.clear(changedIds);
+      writeLocalProgress(next);
+      if (!account) {
+        try {
+          appendLocalWatchHistory(changedIds, watched ? "watched" : "unwatched", validUnitIds);
+        } catch {
+          setProgressError("Progress was saved, but this device could not store its activity history.");
         }
       }
-      setRemoteWatched((current) => {
-        const next = new Set(current);
-        for (const unitId of changedIds) {
-          if (watched) next.add(unitId);
-          else next.delete(unitId);
-        }
-        return next;
-      });
-    }
-
-    const next = new Set(watchedIds);
-    for (const unitId of changedIds) {
-      if (watched) next.add(unitId);
-      else next.delete(unitId);
-    }
-    writeLocalProgress(next);
-    if (!account) {
-      try {
-        appendLocalWatchHistory(changedIds, watched ? "watched" : "unwatched", validUnitIds);
-      } catch {
-        setProgressError("Progress was saved, but this device could not store its activity history.");
+      if (offerUndo) {
+        const first = units.find((unit) => unit.id === changedIds[0]);
+        const subject = changedIds.length === 1 ? first?.title ?? "Entry" : `${first?.title ?? "Entry"} + ${changedIds.length - 1} more`;
+        setPendingUndo({ unitIds: changedIds, restoreWatched: !watched, positions: Object.fromEntries(changedIds.filter((id) => Object.hasOwn(resume.positions, id)).map((id) => [id, resume.positions[id]])), message: `${subject} marked ${watched ? "watched" : "unwatched"}.` });
       }
-    }
-    if (offerUndo) {
-      const first = units.find((unit) => unit.id === changedIds[0]);
-      const subject = changedIds.length === 1 ? first?.title ?? "Entry" : `${first?.title ?? "Entry"} + ${changedIds.length - 1} more`;
-      setPendingUndo({ unitIds: changedIds, restoreWatched: !watched, message: `${subject} marked ${watched ? "watched" : "unwatched"}.` });
-    }
-    setSaving(false);
-    return true;
+      return true;
+    } catch (error) {
+      setProgressError(error instanceof Error ? error.message : "Unable to save progress.");
+      return false;
+    } finally { progressBusy.current = false; setSaving(false); }
+  }
+
+  async function saveResume(unit: DashboardUnit, seconds: number) {
+    if (progressBusy.current) throw new Error("Wait for the current update to finish.");
+    progressBusy.current = true; setSaving(true);
+    try { await resume.save(unit, seconds); setPendingUndo(null); }
+    finally { progressBusy.current = false; setSaving(false); }
   }
 
   const dismissUndo = useCallback(() => setPendingUndo(null), []);
 
-  function undoLastAction() {
+  async function undoLastAction() {
     if (!pendingUndo) return;
     const action = pendingUndo;
     setPendingUndo(null);
-    void saveWatched(action.unitIds, action.restoreWatched, false);
+    const partialIds = Object.keys(action.positions);
+    const otherIds = action.unitIds.filter((id) => !partialIds.includes(id));
+    if (await saveWatched(action.restoreWatched ? otherIds : action.unitIds, action.restoreWatched, false)) {
+      try { for (const [id, seconds] of Object.entries(action.positions)) { const unit = units.find((unit) => unit.id === id); if (unit) await saveResume(unit, seconds); } }
+      catch (error) { setProgressError(error instanceof Error ? error.message : "Unable to restore position."); }
+    }
   }
 
   async function updateSelected(watched: boolean) {
@@ -286,7 +309,7 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
   }
 
   function exportProgress() {
-    const url = URL.createObjectURL(new Blob([serializeProgressBackup(watchedIds)], { type: "application/json" }));
+    const url = URL.createObjectURL(new Blob([serializeProgressBackup(watchedIds, resume.positions)], { type: "application/json" }));
     const link = document.createElement("a");
     link.href = url;
     link.download = `mcu-watch-progress-${new Date().toISOString().slice(0, 10)}.json`;
@@ -301,7 +324,14 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
     setProgressError(null);
     try {
       if (file.size > 1_000_000) throw new Error("Backup must be smaller than 1 MB.");
-      const importedIds = parseProgressBackup(await file.text(), validUnitIds);
+      const contents = await file.text();
+      const importedIds = parseProgressBackup(contents, validUnitIds);
+      const importedPositions = parseLocalProgress(contents, validUnitIds).positions ?? {};
+      const completed = new Set([...watchedIds, ...importedIds]);
+      for (const [id, seconds] of Object.entries(importedPositions)) {
+        const unit = units.find((unit) => unit.id === id);
+        if (unit && !completed.has(id)) await resume.save(unit, seconds);
+      }
       if (await saveWatched(importedIds, true)) setProgressNotice(`Restored ${importedIds.length} valid entries without removing existing progress.`);
     } catch (error) {
       setProgressError(error instanceof Error ? error.message : "Unable to import this backup.");
@@ -323,6 +353,7 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
     <section className={styles.catalogHero} data-catalog-hero><Image className={styles.characterBackdrop} src="/images/iron-man-avengers.jpg" alt="Iron Man from The Avengers" fill priority sizes="100vw" /><div><p>J.A.R.V.I.S. ARCHIVE / FULL INVENTORY</p><h1>Every unit.<br /><span>On record.</span></h1><div className={styles.marvelMark}><Image src="/images/avengers-promo.webp" alt="Marvel Studios The Avengers" width={320} height={180} priority /></div></div><div className={styles.heroCount}><span>Archive integrity</span><strong>{units.length}</strong><small>indexed watch units</small></div><i /></section>
     <section className={styles.content}>
       <div className={styles.heading} data-catalog-workspace><div><p>Release order controls</p><h2>Find your next watch.</h2></div><span aria-live="polite">{visibleUnits.length} of {units.length} entries</span></div>
+      {Object.keys(resume.positions).length > 0 && <section className={styles.catalogShortcuts} aria-label="Continue watching"><h3>Continue watching</h3><div>{units.filter((unit) => Object.hasOwn(resume.positions, unit.id)).map((unit) => <button key={unit.id} className={styles.resumeButton} type="button" onClick={() => focusUnit(unit)}>{unit.title} · {unitLabel(unit)} · {formatResumePosition(resume.positions[unit.id])}</button>)}</div></section>}
       <div className={styles.stickyControls}>
         <section className={styles.toolbar} aria-label="Catalog controls">
           <header className={styles.filterHeader}><div><SlidersHorizontal size={18} /><span>Catalog query</span><strong>Refine release order</strong></div><p><b>{activeFilterCount}</b> {activeFilterCount === 1 ? "filter" : "filters"} active</p></header>
@@ -355,17 +386,17 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
         <table role="table" aria-label="Release-order catalog"><thead role="rowgroup"><tr role="row"><th scope="col" aria-label="Select units">Select</th><th scope="col">Archive ref</th><th scope="col">Title / episode</th><th scope="col">Class</th><th scope="col">Released</th><th scope="col">Progress</th><th scope="col">Command</th></tr></thead><tbody role="rowgroup">{visibleRuns.map((run) => {
           if (!isEpisodeRun(run)) {
             const unit = run.visibleUnits[0];
-            return <CatalogRow key={unit.id} unit={unit} collection={titleFilterOption(unit, movieGroups).title} watched={watchedIds.has(unit.id)} selected={selectedIds.has(unit.id)} saving={saving} onSelect={toggleSelection} onInspect={setActiveTitleId} onChange={(item, watched) => void saveWatched([item.id], watched)} />;
+            return <CatalogRow key={unit.id} unit={unit} collection={titleFilterOption(unit, movieGroups).title} watched={watchedIds.has(unit.id)} selected={selectedIds.has(unit.id)} saving={saving} position={resume.positions[unit.id]} resumeControl={(unit) => <ResumeControl unit={unit} seconds={resume.positions[unit.id]} disabled={saving} onSave={saveResume} />} onSelect={toggleSelection} onInspect={setActiveTitleId} onChange={(item, watched) => void saveWatched([item.id], watched)} />;
           }
           const expandedByDefault = run.id === resumeRunId || Boolean(searchQuery);
           const expanded = runExpansion[run.id] ?? expandedByDefault;
-          return <Fragment key={run.id}><tr role="row" id={`catalog-run-${run.id}`} className={styles.episodeRunRow}><td role="cell" colSpan={7}><EpisodeRunSummary run={run} watchedIds={watchedIds} selectedIds={selectedIds} expanded={expanded} onSelect={toggleRunSelection} onInspect={setActiveTitleId} onToggle={() => toggleRun(run.id, expandedByDefault)} /></td></tr>{expanded && run.visibleUnits.map((unit) => <CatalogRow key={unit.id} unit={unit} collection={titleFilterOption(unit, movieGroups).title} watched={watchedIds.has(unit.id)} selected={selectedIds.has(unit.id)} saving={saving} onSelect={toggleSelection} onInspect={setActiveTitleId} onChange={(item, watched) => void saveWatched([item.id], watched)} />)}</Fragment>;
+          return <Fragment key={run.id}><tr role="row" id={`catalog-run-${run.id}`} className={styles.episodeRunRow}><td role="cell" colSpan={7}><EpisodeRunSummary run={run} watchedIds={watchedIds} selectedIds={selectedIds} expanded={expanded} onSelect={toggleRunSelection} onInspect={setActiveTitleId} onToggle={() => toggleRun(run.id, expandedByDefault)} /></td></tr>{expanded && run.visibleUnits.map((unit) => <CatalogRow key={unit.id} unit={unit} collection={titleFilterOption(unit, movieGroups).title} watched={watchedIds.has(unit.id)} selected={selectedIds.has(unit.id)} saving={saving} position={resume.positions[unit.id]} resumeControl={(unit) => <ResumeControl unit={unit} seconds={resume.positions[unit.id]} disabled={saving} onSave={saveResume} />} onSelect={toggleSelection} onInspect={setActiveTitleId} onChange={(item, watched) => void saveWatched([item.id], watched)} />)}</Fragment>;
         })}</tbody></table>{visibleUnits.length === 0 && <p className={styles.libraryEmpty} role="status">No entries match these filters. <button type="button" onClick={clearFilters}>Clear filters</button></p>}
       </div> : <>
         <div className={styles.libraryHeading}><span>{gridTitles.length} {gridTitles.length === 1 ? "title" : "titles"}</span><span>By first release · Open a series for episodes</span></div>
         <div className={styles.cardGrid} data-catalog-workspace>{gridTitles.length === 0 && <p className={styles.libraryEmpty} role="status">No titles match these filters. <button type="button" onClick={clearFilters}>Clear filters</button></p>}{gridTitles.map((group) => {
           const first = group.units[0];
-          if (first.titleKind !== "series") return <CatalogCard key={group.titleId} unit={first} watched={watchedIds.has(first.id)} selected={selectedIds.has(first.id)} saving={saving} onSelect={toggleSelection} onInspect={setActiveTitleId} onChange={(unit, watched) => void saveWatched([unit.id], watched)} />;
+          if (first.titleKind !== "series") return <CatalogCard key={group.titleId} unit={first} watched={watchedIds.has(first.id)} selected={selectedIds.has(first.id)} saving={saving} resumeControl={(unit) => <ResumeControl unit={unit} seconds={resume.positions[unit.id]} disabled={saving} onSave={saveResume} />} onSelect={toggleSelection} onInspect={setActiveTitleId} onChange={(unit, watched) => void saveWatched([unit.id], watched)} />;
           const expandedByDefault = Boolean(searchQuery) && !matchesCatalogSearch({ title: first.title }, searchQuery);
           const expanded = runExpansion[group.titleId] ?? expandedByDefault;
           return <Fragment key={group.titleId}>
@@ -375,7 +406,7 @@ export function CatalogClient({ units, relationships, account, initialRemoteWatc
               <ol>{group.visibleUnits.map((unit) => <li key={unit.id} id={`catalog-unit-${unit.id}`} tabIndex={-1}>
                 <label className={styles.episodeSelect}><input type="checkbox" checked={selectedIds.has(unit.id)} onChange={() => toggleSelection(unit.id)} aria-label={`Select ${unit.title} ${unitLabel(unit)}`} /></label>
                 <div className={styles.gridEpisodeTitle}><strong>{catalogEpisodeHeading(unit)}</strong><span>{formatFullDate(unit.releaseDate)} · {formatRuntime(unit.runtimeMinutes)}</span></div>
-                <WatchButton unit={unit} watched={watchedIds.has(unit.id)} disabled={saving} onChange={(item, watched) => void saveWatched([item.id], watched)} />
+                <div className={styles.gridEpisodeActions}>{!watchedIds.has(unit.id) && <ResumeControl unit={unit} seconds={resume.positions[unit.id]} disabled={saving} onSave={saveResume} />}<WatchButton unit={unit} watched={watchedIds.has(unit.id)} disabled={saving} onChange={(item, watched) => void saveWatched([item.id], watched)} /></div>
               </li>)}</ol>
             </section>}
           </Fragment>;
@@ -417,7 +448,7 @@ function EpisodeRunSummary({ run, watchedIds, selectedIds, expanded, onSelect, o
   </div>;
 }
 
-function CatalogCard({ unit, watched, selected, saving, onSelect, onInspect, onChange }: { unit: DashboardUnit; watched: boolean; selected: boolean; saving: boolean; onSelect: (unitId: string) => void; onInspect: (titleId: string) => void; onChange: (unit: DashboardUnit, watched: boolean) => void }) {
+function CatalogCard({ unit, watched, selected, saving, resumeControl, onSelect, onInspect, onChange }: { unit: DashboardUnit; watched: boolean; selected: boolean; saving: boolean; resumeControl: (unit: DashboardUnit) => import("react").ReactNode; onSelect: (unitId: string) => void; onInspect: (titleId: string) => void; onChange: (unit: DashboardUnit, watched: boolean) => void }) {
   return <article id={`catalog-unit-${unit.id}`} className={styles.libraryCard} tabIndex={-1} data-selected={selected} data-watched={watched}>
     <div className={styles.libraryPosterFrame}>
       <button className={styles.libraryPosterButton} type="button" onClick={() => onInspect(unit.titleId)} aria-label={`View ${unit.title} details`}><CatalogPoster titleId={unit.titleId} className={styles.libraryPoster} /></button>
@@ -428,6 +459,7 @@ function CatalogCard({ unit, watched, selected, saving, onSelect, onInspect, onC
       <h3><button type="button" onClick={() => onInspect(unit.titleId)}>{unit.title}</button></h3>
       <p className={styles.libraryMetadata}>{unit.releaseDate.slice(0, 4)}<span aria-hidden="true"> · </span>{formatRuntime(unit.runtimeMinutes)}</p>
     </div>
+    {!watched && resumeControl(unit)}
     <button type="button" className={styles.libraryAction} data-watched={watched} disabled={saving} aria-label={`${watched ? "Mark unwatched" : "Mark watched"}: ${unit.title}`} onClick={() => onChange(unit, !watched)}>{watched ? <Check size={16} /> : <span className={styles.unwatchedCircle} aria-hidden="true" />}{watched ? "Watched" : "Mark watched"}</button>
   </article>;
 }
@@ -454,7 +486,7 @@ function CatalogSeriesCard({ units, visibleUnits, watchedIds, selectedIds, expan
   </article>;
 }
 
-function CatalogRow({ unit, collection, watched, selected, saving, onSelect, onInspect, onChange }: { unit: DashboardUnit; collection: string; watched: boolean; selected: boolean; saving: boolean; onSelect: (unitId: string) => void; onInspect: (titleId: string) => void; onChange: (unit: DashboardUnit, watched: boolean) => void }) {
+function CatalogRow({ unit, collection, watched, selected, saving, position, resumeControl, onSelect, onInspect, onChange }: { unit: DashboardUnit; collection: string; watched: boolean; selected: boolean; saving: boolean; position?: number; resumeControl: (unit: DashboardUnit) => import("react").ReactNode; onSelect: (unitId: string) => void; onInspect: (titleId: string) => void; onChange: (unit: DashboardUnit, watched: boolean) => void }) {
   const className = [watched ? styles.watchedRow : "", selected ? styles.selectedRow : ""].filter(Boolean).join(" ");
   const meta = UNIT_META[unit.unitKind];
   const isEpisode = unit.unitKind === "episode";
@@ -465,8 +497,8 @@ function CatalogRow({ unit, collection, watched, selected, saving, onSelect, onI
     <td role="cell" className={styles.titleCell}><div className={styles.rowIdentity}><CatalogPoster titleId={unit.titleId} className={styles.rowPoster} /><div className={styles.rowTitleText}><button className={styles.inspectTitle} type="button" onClick={(event) => { event.stopPropagation(); onInspect(unit.titleId); }}><strong>{isEpisode ? catalogEpisodeHeading(unit) : unit.title}</strong><Info size={14} /></button>{isEpisode && <p className={styles.seriesSubtitle}>{unit.title}</p>}{!isEpisode && collection !== unit.title && <div className={styles.rowMeta}><span>{collection} collection</span></div>}<div className={styles.identityBadges}><span className={styles.collectionBadge}>{archive.collectionLabel}</span><span className={styles.mediaBadge}>{archive.mediaCode} / {archive.mediaLabel}</span></div></div></div></td>
     <td role="cell" className={styles.classCell}><strong>{meta.label}</strong><span>{formatRuntime(unit.runtimeMinutes)}</span></td>
     <td role="cell" className={styles.releaseCell}><time dateTime={unit.releaseDate}>{formatFullDate(unit.releaseDate)}</time><span>UTC / public release</span></td>
-    <td role="cell" className={styles.progressCell}><span className={watched ? styles.statusWatched : styles.statusUnwatched}><i /> {watched ? "Viewed" : "Pending"}</span><small>{watched ? "Log complete" : "Awaiting input"}</small></td>
-    <td role="cell" className={styles.actionCell}><WatchButton unit={unit} watched={watched} disabled={saving} onChange={onChange} /></td>
+    <td role="cell" className={styles.progressCell}><span className={watched ? styles.statusWatched : styles.statusUnwatched}><i /> {watched ? "Viewed" : position === undefined ? "Pending" : "In progress"}</span><small>{watched ? "Log complete" : position === undefined ? "Awaiting input" : formatResumePosition(position)}</small></td>
+    <td role="cell" className={styles.actionCell}>{!watched && resumeControl(unit)}<WatchButton unit={unit} watched={watched} disabled={saving} onChange={onChange} /></td>
   </tr>;
 }
 
@@ -521,7 +553,7 @@ function FilterMenu({ label, value, options, searchable = false, onChange }: { l
 }
 
 function unitLabel(unit: DashboardUnit) { return unit.unitKind === "episode" ? `S${unit.seasonNumber} E${unit.episodeNumber}${unit.episodeTitle ? ` · ${unit.episodeTitle}` : ""}` : unit.unitKind; }
-function isStatusFilter(value: string | null): value is StatusFilter { return value === "all" || value === "unwatched" || value === "watched"; }
+function isStatusFilter(value: string | null): value is StatusFilter { return value === "all" || value === "unwatched" || value === "watched" || value === "in_progress"; }
 function isKindFilter(value: string | null) { return value === "all" || value === "movie" || value === "episode" || value === "special"; }
 function isCollectionFilter(value: string | null) { return value === "all" || CATALOG_COLLECTIONS.some((collection) => collection.id === value); }
 function formatFullDate(value: string) { return new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${value}T00:00:00Z`)); }

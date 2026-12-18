@@ -25,5 +25,24 @@ Available tools:
 - `get_progress_summary`
 - `get_next_unwatched`
 - `set_watch_status`
+- `save_watch_position`
 
 The first tool call opens the existing account sign-in and consent flow. Supabase RLS restricts progress reads and writes to that signed-in account.
+
+## Partial progress
+
+Use save_watch_position with an exact movie or episode watch-unit ID:
+
+- “Stopped at 40 minutes”: seconds 2400, mode set.
+- “Another 20 minutes”: seconds 1200, mode add.
+- “Finished episode 3”: set_watch_status with watched true.
+
+Clarify whether “watched 40 minutes today” means a resume position or elapsed
+time when context does not resolve it. Resolve ambiguous titles and episode
+numbers before writing. Never automatically retry relative additions.
+Progress summaries and title details include resume positions; bookmarks
+remain incomplete until explicitly marked watched.
+
+Apply migration 20261218000100_add_resume_progress.sql before deploying the
+updated function and web app. It adds position_seconds, in_progress status,
+position history, and the RLS-protected save_resume_position RPC.

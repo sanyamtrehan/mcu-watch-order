@@ -20,7 +20,7 @@ export async function setWatchProgress(formData: FormData) {
 
   if (watched) {
     const { error } = await supabase.from("watch_progress").upsert(
-      { user_id: authData.user.id, watch_unit_id: watchUnitId, status: "watched", watched_at: new Date().toISOString() },
+      { user_id: authData.user.id, watch_unit_id: watchUnitId, status: "watched", position_seconds: 0, watched_at: new Date().toISOString() },
       { onConflict: "user_id,watch_unit_id" },
     );
     if (error) throw new Error(`Unable to save progress: ${error.message}`);

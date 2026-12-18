@@ -3,6 +3,7 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { Check, Cloud, History, RotateCcw } from "lucide-react";
 import type { DashboardUnit } from "@/lib/catalog/dashboard";
+import { formatResumePosition } from "@/lib/progress/local-progress";
 import { LOCAL_WATCH_HISTORY_EVENT, LOCAL_WATCH_HISTORY_KEY, parseLocalWatchHistory, type WatchHistoryEntry } from "@/lib/progress/watch-history";
 import styles from "./page.module.css";
 
@@ -28,7 +29,7 @@ export function HistoryClient({ units, account, initialRemoteHistory }: Props) {
         <span className={styles.sequence}>{String(entries.length - index).padStart(4, "0")}</span>
         <span className={entry.action === "watched" ? styles.watchedIcon : styles.unwatchedIcon}>{entry.action === "watched" ? <Check size={17} /> : <RotateCcw size={17} />}</span>
         <div className={styles.title}><strong>{unit.title}</strong><small>{unitLabel(unit)} · archive #{String(unit.position).padStart(3, "0")}</small></div>
-        <span className={entry.action === "watched" ? styles.watched : styles.unwatched}>Marked {entry.action}</span>
+        <span className={entry.action === "watched" ? styles.watched : styles.unwatched}>{entry.action === "in_progress" ? `Stopped at ${formatResumePosition(entry.positionSeconds ?? 0)}` : `Marked ${entry.action}`}</span>
         <time dateTime={entry.occurredAt} suppressHydrationWarning>{formatTimestamp(entry.occurredAt)}</time>
       </li>)}</ol> : <div className={styles.empty}><History size={28} /><strong>No actions recorded yet</strong><p>Mark something watched in the catalog and it will appear here.</p><a href="/catalog">Open catalog</a></div>}
     </section>

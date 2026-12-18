@@ -7,6 +7,9 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SoundToggle } from "@/components/sound-toggle";
+import { ResumeControl } from "@/components/resume-control";
+import { useResumeProgress } from "@/lib/progress/use-resume-progress";
+import { formatResumePosition } from "@/lib/progress/local-progress";
 import { WatchUndoToast } from "@/components/watch-undo-toast";
 import type { DashboardUnit, ReleaseOrderCatalog } from "@/lib/catalog/dashboard";
 import { playScrollChime } from "@/lib/ui/scroll-chime";
@@ -17,10 +20,10 @@ import styles from "./page.module.css";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 type Account = { id: string; email: string };
-type Props = { catalog: ReleaseOrderCatalog; account: Account | null; initialRemoteWatchedUnitIds: string[]; initialRemoteHistory: WatchHistoryEntry[] };
-type PendingUndo = { unit: DashboardUnit; restoreWatched: boolean; message: string };
+type Props = { catalog: ReleaseOrderCatalog; account: Account | null; initialRemotePositions: Record<string, number>; initialRemoteWatchedUnitIds: string[]; initialRemoteHistory: WatchHistoryEntry[] };
+type PendingUndo = { unit: DashboardUnit; restoreWatched: boolean; message: string; position?: number };
 
-export function LocalDashboard({ catalog, account, initialRemoteWatchedUnitIds, initialRemoteHistory }: Props) {
+export function LocalDashboard({ catalog, account, initialRemotePositions, initialRemoteWatchedUnitIds, initialRemoteHistory }: Props) {
   const { units } = catalog;
   const shell = useRef<HTMLElement>(null);
   const bootSequence = useRef<HTMLElement>(null);
@@ -28,6 +31,8 @@ export function LocalDashboard({ catalog, account, initialRemoteWatchedUnitIds, 
   const [remoteWatched, setRemoteWatched] = useState(() => new Set(initialRemoteWatchedUnitIds));
   const [remoteHistory, setRemoteHistory] = useState(initialRemoteHistory);
   const [syncError, setSyncError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const busy = useRef(false);
   const [merging, setMerging] = useState(false);
   const [pendingUndo, setPendingUndo] = useState<PendingUndo | null>(null);
   const validIds = useMemo(() => new Set(units.map((unit) => unit.id)), [units]);
@@ -36,6 +41,7 @@ export function LocalDashboard({ catalog, account, initialRemoteWatchedUnitIds, 
   const localWatched = useMemo(() => new Set(parseLocalProgress(stored, validIds).watchedUnitIds), [stored, validIds]);
   const localHistory = useMemo(() => parseLocalWatchHistory(storedHistory, validIds), [storedHistory, validIds]);
   const watchedIds = useMemo(() => account ? new Set([...localWatched, ...remoteWatched]) : localWatched, [account, localWatched, remoteWatched]);
+  const resume = useResumeProgress(units, account, stored, watchedIds, initialRemotePositions);
   const recentHistory = (account ? remoteHistory : localHistory).slice(0, 5);
 
   useGSAP(() => {
@@ -83,24 +89,45 @@ export function LocalDashboard({ catalog, account, initialRemoteWatchedUnitIds, 
   ];
 
   async function setWatched(unit: DashboardUnit, value: boolean, offerUndo = true) {
-    if (watchedIds.has(unit.id) === value) return;
-    const next = new Set(watchedIds);
-    if (value) next.add(unit.id);
-    else next.delete(unit.id);
-    if (account) { setSyncError(null); const supabase = createBrowserClient(); const { error } = value ? await supabase.from("watch_progress").upsert({ user_id: account.id, watch_unit_id: unit.id, status: "watched", watched_at: new Date().toISOString() }, { onConflict: "user_id,watch_unit_id" }) : await supabase.from("watch_progress").delete().eq("user_id", account.id).eq("watch_unit_id", unit.id); if (error) { setSyncError(error.message); return; } setRemoteWatched((current) => { const updated = new Set(current); if (value) updated.add(unit.id); else updated.delete(unit.id); return updated; }); const activity = { id: crypto.randomUUID(), watchUnitId: unit.id, action: value ? "watched" : "unwatched", occurredAt: new Date().toISOString() } satisfies WatchHistoryEntry; setRemoteHistory((current) => [activity, ...current].slice(0, 5)); }
-    writeLocalProgress(next);
-    if (!account) {
-      try { appendLocalWatchHistory([unit.id], value ? "watched" : "unwatched", validIds); }
-      catch { setSyncError("Progress was saved, but this device could not store its activity history."); }
+    if (busy.current) return false;
+    if (watchedIds.has(unit.id) === value) return true;
+    busy.current = true; setSaving(true);
+    try {
+      const next = new Set(watchedIds);
+      if (value) next.add(unit.id);
+      else next.delete(unit.id);
+      if (account) { setSyncError(null); const supabase = createBrowserClient(); const { error } = value ? await supabase.from("watch_progress").upsert({ user_id: account.id, watch_unit_id: unit.id, status: "watched", position_seconds: 0, watched_at: new Date().toISOString() }, { onConflict: "user_id,watch_unit_id" }) : await supabase.from("watch_progress").delete().eq("user_id", account.id).eq("watch_unit_id", unit.id); if (error) { setSyncError(error.message); return false; } setRemoteWatched((current) => { const updated = new Set(current); if (value) updated.add(unit.id); else updated.delete(unit.id); return updated; }); const activity = { id: crypto.randomUUID(), watchUnitId: unit.id, action: value ? "watched" : "unwatched", occurredAt: new Date().toISOString() } satisfies WatchHistoryEntry; setRemoteHistory((current) => [activity, ...current].slice(0, 5)); }
+      resume.clear([unit.id]);
+      writeLocalProgress(next);
+      if (!account) {
+        try { appendLocalWatchHistory([unit.id], value ? "watched" : "unwatched", validIds); }
+        catch { setSyncError("Progress was saved, but this device could not store its activity history."); }
+      }
+      if (offerUndo) setPendingUndo({ unit, restoreWatched: !value, position: resume.positions[unit.id], message: `${unit.title} marked ${value ? "watched" : "unwatched"}.` });
+      return true;
+    } catch (error) { setSyncError(error instanceof Error ? error.message : "Unable to save progress."); return false; }
+    finally { busy.current = false; setSaving(false); }
+  }
+  async function saveResume(unit: DashboardUnit, seconds: number) {
+    if (busy.current) throw new Error("Wait for the current update to finish.");
+    busy.current = true; setSaving(true);
+    try {
+      await resume.save(unit, seconds); setPendingUndo(null);
+      if (account) setRemoteHistory((current) => [{ id: crypto.randomUUID(), watchUnitId: unit.id, action: "in_progress", positionSeconds: seconds, occurredAt: new Date().toISOString() } satisfies WatchHistoryEntry, ...current].slice(0, 5));
     }
-    if (offerUndo) setPendingUndo({ unit, restoreWatched: !value, message: `${unit.title} marked ${value ? "watched" : "unwatched"}.` });
+    finally { busy.current = false; setSaving(false); }
   }
   const dismissUndo = useCallback(() => setPendingUndo(null), []);
-  function undoLastAction() { if (!pendingUndo) return; const action = pendingUndo; setPendingUndo(null); void setWatched(action.unit, action.restoreWatched, false); }
+  async function undoLastAction() { if (!pendingUndo) return; const action = pendingUndo; setPendingUndo(null); if (await setWatched(action.unit, action.restoreWatched, false) && action.position !== undefined) { try { await saveResume(action.unit, action.position); } catch (error) { setSyncError(error instanceof Error ? error.message : "Unable to restore position."); } } }
   async function mergeProgress() {
-    if (!account) return; setMerging(true); setSyncError(null); const merged = new Set([...localWatched, ...remoteWatched]); const missing = [...merged].filter((id) => !remoteWatched.has(id));
-    if (missing.length > 0) { const supabase = createBrowserClient(); for (let start = 0; start < missing.length; start += 250) { const batch = missing.slice(start, start + 250); const { error } = await supabase.from("watch_progress").upsert(batch.map((watchUnitId) => ({ user_id: account.id, watch_unit_id: watchUnitId, status: "watched", watched_at: new Date().toISOString() })), { onConflict: "user_id,watch_unit_id" }); if (error) { setSyncError(error.message); setMerging(false); return; } } }
-    setRemoteWatched(merged); writeLocalProgress(merged); setMerging(false);
+    if (!account || busy.current) return; busy.current = true; setMerging(true); setSyncError(null);
+    try {
+      const merged = new Set([...localWatched, ...remoteWatched]); const missing = [...merged].filter((id) => !remoteWatched.has(id));
+      if (missing.length > 0) { const supabase = createBrowserClient(); for (let start = 0; start < missing.length; start += 250) { const batch = missing.slice(start, start + 250); const { error } = await supabase.from("watch_progress").upsert(batch.map((watchUnitId) => ({ user_id: account.id, watch_unit_id: watchUnitId, status: "watched", position_seconds: 0, watched_at: new Date().toISOString() })), { onConflict: "user_id,watch_unit_id" }); if (error) throw new Error(error.message); } }
+      await resume.merge(merged);
+      setRemoteWatched(merged); writeLocalProgress(merged);
+    } catch (error) { setSyncError(error instanceof Error ? error.message : "Unable to merge progress."); }
+    finally { busy.current = false; setMerging(false); }
   }
 
   return <main ref={shell} className={styles.appShell}>
@@ -127,12 +154,13 @@ export function LocalDashboard({ catalog, account, initialRemoteWatchedUnitIds, 
       </div></section>
       <section className={styles.collectionStage} data-archive-stage aria-label="Series and continuation tracking"><div className={styles.stageHeading} data-telemetry><p>Continuity map</p><h2>Stories are systems.</h2><span>Inspect season-level progress, then keep the sequence moving.</span></div><div className={styles.collectionGrid}>
         <section className={`${styles.seasonMatrix} ${styles.panel}`} data-telemetry><header><div><p>Series matrix</p><h2>Season completion map</h2></div><span>{seriesTelemetry.length} series</span></header><div className={styles.matrixRows}>{seriesTelemetry.map((series) => <article key={series.id}><div><strong>{series.title}</strong><small>{series.watched} / {series.total}</small></div><div className={styles.seasonBlocks}>{series.seasons.sort(([a], [b]) => a - b).map(([number, season]) => <span key={number} className={styles[`season${progressClass(season.watched, season.total)}`]} title={`Season ${number}: ${season.watched} of ${season.total} watched`}>S{number}<b>{season.watched}/{season.total}</b></span>)}</div></article>)}</div></section>
-        <section className={`${styles.queuePanel} ${styles.panel}`} data-telemetry><header><div><p>Continuation queue</p><h2>Next in release order</h2></div><a href="/catalog?status=unwatched">Open remaining</a></header>{upcoming[0] && <button className={styles.priorityAction} type="button" onClick={() => void setWatched(upcoming[0], true)}><Check size={16} /> Complete next</button>}<ol>{upcoming.slice(0, 5).map((unit) => <li key={unit.id}><span>{String(unit.position).padStart(3, "0")}</span><div><strong>{unit.title}</strong><small>{label(unit)} · {formatDate(unit.releaseDate)}</small></div><button type="button" onClick={() => void setWatched(unit, true)} aria-label={`Mark ${unit.title} watched`}><Check size={15} /></button></li>)}</ol></section>
+        <section className={`${styles.queuePanel} ${styles.panel}`} data-telemetry><header><div><p>Continuation queue</p><h2>Next in release order</h2></div><a href="/catalog?status=unwatched">Open remaining</a></header>{upcoming[0] && <button className={styles.priorityAction} type="button" disabled={saving || merging} onClick={() => void setWatched(upcoming[0], true)}><Check size={16} /> Complete next</button>}<ol>{upcoming.slice(0, 5).map((unit) => <li key={unit.id}><span>{String(unit.position).padStart(3, "0")}</span><div><strong>{unit.title}</strong><small>{label(unit)} · {formatDate(unit.releaseDate)}</small><ResumeControl unit={unit} seconds={resume.positions[unit.id]} disabled={saving} onSave={saveResume} /></div><button type="button" disabled={saving || merging} onClick={() => void setWatched(unit, true)} aria-label={`Mark ${unit.title} watched`}><Check size={15} /></button></li>)}</ol></section>
       </div></section>
+      <section className={`${styles.resumePanel} ${styles.panel}`} aria-label="Continue watching"><header><h2>Continue watching</h2>{account && resume.hasLocalPositions && <button type="button" disabled={merging || saving} onClick={() => void mergeProgress()}>{merging ? "Merging…" : "Merge device bookmarks"}</button>}</header>{units.filter((unit) => Object.hasOwn(resume.positions, unit.id)).map((unit) => <article key={unit.id}><strong>{unit.title}</strong><small> · {label(unit)} · Stopped at {formatResumePosition(resume.positions[unit.id])}</small><ResumeControl unit={unit} seconds={resume.positions[unit.id]} disabled={saving} onSave={saveResume} /><button type="button" disabled={saving || merging} onClick={() => void setWatched(unit, true)}>Mark watched</button></article>)}{Object.keys(resume.positions).length === 0 && <p>Save a position in the catalog to pick up where you stopped.</p>}</section>
       <AccountPanel account={account} local={localWatched} remote={remoteWatched} error={syncError} merging={merging} onMerge={mergeProgress} />
-      {recentHistory.length > 0 && <section className={styles.recent} data-telemetry><header><p>Recent activity</p><a href="/history">View complete history</a></header>{recentHistory.map((entry) => { const unit = units.find((candidate) => candidate.id === entry.watchUnitId); return unit ? <article key={entry.id}>{entry.action === "watched" ? <Check size={14} /> : <RotateCcw size={14} />}<div><strong>{unit.title}</strong><small>{label(unit)} · {entry.action} · {formatActivityTime(entry.occurredAt)}</small></div></article> : null; })}</section>}
+      {recentHistory.length > 0 && <section className={styles.recent} data-telemetry><header><p>Recent activity</p><a href="/history">View complete history</a></header>{recentHistory.map((entry) => { const unit = units.find((candidate) => candidate.id === entry.watchUnitId); return unit ? <article key={entry.id}>{entry.action === "watched" ? <Check size={14} /> : <RotateCcw size={14} />}<div><strong>{unit.title}</strong><small>{label(unit)} · {entry.action === "in_progress" ? `Stopped at ${formatResumePosition(entry.positionSeconds ?? 0)}` : entry.action} · {formatActivityTime(entry.occurredAt)}</small></div></article> : null; })}</section>}
     </div>
-    {pendingUndo && <WatchUndoToast message={pendingUndo.message} saving={false} onUndo={undoLastAction} onDismiss={dismissUndo} />}
+    {pendingUndo && <WatchUndoToast message={pendingUndo.message} saving={saving} onUndo={undoLastAction} onDismiss={dismissUndo} />}
   </main>;
 }
 

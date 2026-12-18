@@ -5,6 +5,7 @@ export type LocalProgress = {
   version: 1;
   watchedUnitIds: string[];
   updatedAt: string;
+  positions?: Record<string, number>;
 };
 
 const EMPTY_PROGRESS: LocalProgress = {
@@ -24,11 +25,12 @@ export function parseLocalProgress(value: string | null, validUnitIds: Set<strin
     if (!value) return EMPTY_PROGRESS;
 
     const parsed = JSON.parse(value) as Partial<LocalProgress>;
-    if (parsed.version !== 1 || !Array.isArray(parsed.watchedUnitIds)) return EMPTY_PROGRESS;
+    if (!parsed || typeof parsed !== "object" || parsed.version !== 1 || !Array.isArray(parsed.watchedUnitIds)) return EMPTY_PROGRESS;
 
     return {
       version: 1,
       watchedUnitIds: [...new Set(parsed.watchedUnitIds.filter((id): id is string => typeof id === "string" && validUnitIds.has(id)))],
+      positions: sanitizePositions(parsed.positions, validUnitIds, new Set(parsed.watchedUnitIds)),
       updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : EMPTY_PROGRESS.updatedAt,
     };
   } catch {
@@ -36,10 +38,13 @@ export function parseLocalProgress(value: string | null, validUnitIds: Set<strin
   }
 }
 
-export function writeLocalProgress(watchedUnitIds: Iterable<string>): LocalProgress {
+export function writeLocalProgress(watchedUnitIds: Iterable<string>, positions?: Record<string, number>): LocalProgress {
+  const ids = [...new Set(watchedUnitIds)];
+  const previous = positions ?? readStoredPositions();
   const progress: LocalProgress = {
     version: 1,
-    watchedUnitIds: [...new Set(watchedUnitIds)],
+    watchedUnitIds: ids,
+    positions: sanitizePositions(previous, new Set(Object.keys(previous)), new Set(ids)),
     updatedAt: new Date().toISOString(),
   };
 
@@ -48,10 +53,11 @@ export function writeLocalProgress(watchedUnitIds: Iterable<string>): LocalProgr
   return progress;
 }
 
-export function serializeProgressBackup(watchedUnitIds: Iterable<string>) {
+export function serializeProgressBackup(watchedUnitIds: Iterable<string>, positions: Record<string, number> = {}) {
   return JSON.stringify({
     version: 1,
     watchedUnitIds: [...new Set(watchedUnitIds)],
+    positions,
     updatedAt: new Date().toISOString(),
   } satisfies LocalProgress, null, 2);
 }
@@ -63,9 +69,37 @@ export function parseProgressBackup(value: string, validUnitIds: Set<string>) {
   } catch {
     throw new Error("This is not a valid JSON backup.");
   }
-  if (parsed.version !== 1 || !Array.isArray(parsed.watchedUnitIds) || parsed.watchedUnitIds.some((id) => typeof id !== "string")) {
+  if (!parsed || typeof parsed !== "object" || parsed.version !== 1 || !Array.isArray(parsed.watchedUnitIds) || parsed.watchedUnitIds.some((id) => typeof id !== "string")) {
     throw new Error("This backup is not a supported MCU Watch Order export.");
   }
 
   return [...new Set(parsed.watchedUnitIds.filter((id): id is string => typeof id === "string" && validUnitIds.has(id)))];
+}
+
+export function sanitizePositions(value: unknown, validIds: Set<string>, watchedIds = new Set<string>()): Record<string, number> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  return Object.fromEntries(Object.entries(value).filter(([id, seconds]) =>
+    validIds.has(id) && !watchedIds.has(id) && typeof seconds === "number" && Number.isSafeInteger(seconds) && seconds >= 0 && seconds <= 2147483647,
+  ));
+}
+
+function readStoredPositions(): Record<string, number> {
+  try { return JSON.parse(window.localStorage.getItem(LOCAL_PROGRESS_KEY) ?? "{}")?.positions ?? {}; }
+  catch { return {}; }
+}
+
+export function parseResumeTimestamp(value: string): number {
+  const text = value.trim();
+  if (!/^\d+(?::[0-5]\d){0,2}$/.test(text)) throw new Error("Enter minutes, mm:ss, or hh:mm:ss.");
+  const parts = text.split(":").map(Number);
+  const seconds = parts.length === 1 ? parts[0] * 60 : parts.reduce((total, part) => total * 60 + part, 0);
+  if (!Number.isSafeInteger(seconds) || seconds > 2147483647) throw new Error("That timestamp is too large.");
+  return seconds;
+}
+
+export function formatResumePosition(seconds: number) {
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor(seconds / 60) % 60;
+  const remainder = String(seconds % 60).padStart(2, "0");
+  return hours ? `${hours}:${String(minutes).padStart(2, "0")}:${remainder}` : `${minutes}:${remainder}`;
 }

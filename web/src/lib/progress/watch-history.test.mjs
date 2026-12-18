@@ -16,3 +16,8 @@ test("rejects malformed local history", () => {
   assert.deepEqual(parseLocalWatchHistory("broken", new Set()), []);
   assert.deepEqual(parseLocalWatchHistory('{"entries":[]}', new Set()), []);
 });
+
+test("retains timestamped resume activity", () => {
+  const entry = { id: "resume", watchUnitId: "a", action: "in_progress", positionSeconds: 2400, occurredAt: "2026-12-18T00:00:00Z" };
+  assert.deepEqual(parseLocalWatchHistory(JSON.stringify([entry]), new Set(["a"])), [entry]);
+});

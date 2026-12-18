@@ -74,3 +74,19 @@ test('searches episode titles and preserves the parent series in tool results', 
   assert.equal(progress.next?.episodeTitle, 'Glorious Purpose')
   assert.equal(progress.units?.[0].episodeTitle, 'Glorious Purpose')
 })
+
+test('partial positions contribute runtime without completing movies or episodes', () => {
+  const units = [unit('1', 100), { ...unit('2', 50), kind: 'episode', titleKind: 'series' }, unit('3', 25)]
+  const positions = { '1': 2400, '2': 600, missing: 900 }
+  const summary = summarizeProgress(units, new Set(['3']), positions)
+  assert.equal(summary.watchedUnits, 1)
+  assert.equal(summary.percentComplete, 33.3)
+  assert.equal(summary.watchedMinutes, 75)
+  assert.equal(summary.remainingMinutes, 100)
+  assert.equal(summary.next.id, '1')
+  const title = summarizeTitleProgress(units, new Set(), 'Title 2', positions)
+  assert.equal(title.units[0].status, 'in_progress')
+  assert.equal(title.units[0].positionSeconds, 600)
+  assert.equal(title.units[0].watched, false)
+  assert.equal(summarizeProgress(units, new Set(['1']), positions).watchedMinutes, 110)
+})

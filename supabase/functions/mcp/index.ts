@@ -71,10 +71,18 @@ async function loadCatalog(supabase: SupabaseClient): Promise<CatalogUnit[]> {
   })
 }
 
-async function loadWatchedIds(supabase: SupabaseClient) {
-  const { data, error } = await supabase.from('watch_progress').select('watch_unit_id').eq('status', 'watched')
-  if (error) throw new Error(`Unable to load watch progress: ${error.message}`)
-  return new Set((data ?? []).map(({ watch_unit_id }) => watch_unit_id as string))
+async function loadProgress(supabase: SupabaseClient) {
+  const rows: { watch_unit_id: string; status: string; position_seconds: number }[] = []
+  for (let start = 0; ; start += 1000) {
+    const { data, error } = await supabase.from('watch_progress').select('watch_unit_id,status,position_seconds').order('watch_unit_id').range(start, start + 999)
+    if (error) throw new Error(`Unable to load watch progress: ${error.message}`)
+    rows.push(...(data ?? []))
+    if (!data || data.length < 1000) break
+  }
+  return {
+    watchedIds: new Set(rows.filter((row) => row.status === 'watched').map((row) => row.watch_unit_id)),
+    positions: Object.fromEntries(rows.filter((row) => row.status === 'in_progress').map((row) => [row.watch_unit_id, row.position_seconds])),
+  }
 }
 
 function result(value: Record<string, unknown>) {
@@ -91,7 +99,7 @@ Deno.serve(
       const handler = createMcpHandler(() => {
         const server = new McpServer(
           { name: 'mcu-watch-order', version: '1.0.0' },
-          { instructions: 'Use search_catalog to find stable watch-unit IDs. Use get_title_progress for watched status within a movie, special, or series. Use set_watch_status only after the user clearly asks to change progress. get_next_unwatched returns release order.' },
+          { instructions: 'Use search_catalog to find stable watch-unit IDs. Use get_title_progress for watched status within a movie, special, or series. Use set_watch_status only after the user clearly asks to change progress. Use save_watch_position only after the user clearly asks to save or update a resume bookmark: set means an absolute position; add means additional elapsed time. Ask whether a duration is elapsed or an absolute position when unclear; never guess the title or episode. Do not retry add calls automatically, because they accumulate time. A bookmark never marks an item completed. get_next_unwatched returns release order.' },
         )
 
         server.registerTool(
@@ -126,8 +134,8 @@ Deno.serve(
             _meta: oauthMeta,
           },
           async ({ title }) => {
-            const [units, watchedIds] = await Promise.all([loadCatalog(supabase), loadWatchedIds(supabase)])
-            return result(summarizeTitleProgress(units, watchedIds, title))
+            const [units, { watchedIds, positions }] = await Promise.all([loadCatalog(supabase), loadProgress(supabase)])
+            return result(summarizeTitleProgress(units, watchedIds, title, positions))
           },
         )
 
@@ -140,11 +148,12 @@ Deno.serve(
             _meta: oauthMeta,
           },
           async () => {
-            const [units, watchedIds] = await Promise.all([loadCatalog(supabase), loadWatchedIds(supabase)])
-            const summary = summarizeProgress(units, watchedIds)
+            const [units, { watchedIds, positions }] = await Promise.all([loadCatalog(supabase), loadProgress(supabase)])
+            const summary = summarizeProgress(units, watchedIds, positions)
             return result({
               ...summary,
-              next: summary.next ? unitResult(summary.next) : null,
+              next: summary.next ? { ...unitResult(summary.next), positionSeconds: positions[summary.next.id] ?? 0 } : null,
+              continueWatching: units.filter((unit) => Object.hasOwn(positions, unit.id) && !watchedIds.has(unit.id)).map((unit) => ({ ...unitResult(unit), positionSeconds: positions[unit.id] })),
             })
           },
         )
@@ -158,9 +167,32 @@ Deno.serve(
             _meta: oauthMeta,
           },
           async ({ limit }) => {
-            const [units, watchedIds] = await Promise.all([loadCatalog(supabase), loadWatchedIds(supabase)])
-            const unitsToWatch = units.filter((unit) => !watchedIds.has(unit.id)).slice(0, limit).map(unitResult)
+            const [units, { watchedIds, positions }] = await Promise.all([loadCatalog(supabase), loadProgress(supabase)])
+            const unitsToWatch = units.filter((unit) => !watchedIds.has(unit.id)).slice(0, limit).map((unit) => ({ ...unitResult(unit), positionSeconds: positions[unit.id] ?? 0 }))
             return result({ units: unitsToWatch, count: unitsToWatch.length })
+          },
+        )
+
+        server.registerTool(
+          'save_watch_position',
+          {
+            description: 'Save a movie or individual episode resume position. For “stopped at 40 minutes”, use mode set and seconds 2400. For “another 20 minutes”, use mode add and seconds 1200. Resolve the exact watch-unit ID first; clarify ambiguous durations or episodes. Does not mark completed. Relative additions are not idempotent: do not automatically retry.',
+            inputSchema: z.object({
+              watchUnitId: z.string().min(1),
+              seconds: z.number().int().min(0).max(2147483647),
+              mode: z.enum(['set', 'add']),
+            }),
+            annotations: { destructiveHint: true, idempotentHint: false },
+            _meta: oauthMeta,
+          },
+          async ({ watchUnitId, seconds, mode }) => {
+            const unit = (await loadCatalog(supabase)).find((entry) => entry.id === watchUnitId)
+            if (!unit) throw new Error('Unknown watch-unit ID.')
+            const { data, error } = await supabase.rpc('save_resume_position', {
+              p_watch_unit_id: watchUnitId, p_seconds: seconds, p_mode: mode,
+            })
+            if (error) throw new Error(`Unable to save resume position: ${error.message}`)
+            return result({ ...unitResult(unit), status: data.status, positionSeconds: data.position_seconds })
           },
         )
 
@@ -187,7 +219,7 @@ Deno.serve(
             if (watched) {
               const timestamp = new Date().toISOString()
               const { error } = await supabase.from('watch_progress').upsert(
-                ids.map((watchUnitId) => ({ user_id: auth.user.id, watch_unit_id: watchUnitId, status: 'watched', watched_at: timestamp })),
+                ids.map((watchUnitId) => ({ user_id: auth.user.id, watch_unit_id: watchUnitId, status: 'watched', position_seconds: 0, watched_at: timestamp })),
                 { onConflict: 'user_id,watch_unit_id' },
               )
               if (error) throw new Error(`Unable to save progress: ${error.message}`)

@@ -30,7 +30,7 @@ Movies and specials have one watch unit directly under their title. Series conta
 ## Progress
 
 The canonical cloud table, `watch_progress`, references `auth.users(id)` and a
-watch unit. It records watched/unwatched status and watched-at time. Supabase
+watch unit. It records unwatched, in-progress, or watched status, a resume position in whole seconds, and watched-at time. Supabase
 Row Level Security ensures an authenticated user can only read or change their
 own progress rows. Aggregates are calculated, not stored as competing counters:
 
@@ -38,6 +38,31 @@ own progress rows. Aggregates are calculated, not stored as competing counters:
 - Title progress: watched units belonging to one title divided by that title's units.
 - Season progress: watched episodes divided by that season's episodes.
 - Next item: the first unwatched ordering entry in the selected ordering.
+
+### Resume bookmarks
+
+A movie, special, or individual episode can have a resume position such as
+40:00. Saving a position never completes the unit, even at the end of its
+runtime. Completion counts and percentages remain based on finished units.
+Runtime summaries include the saved position for unfinished units; this is
+estimated progress through the catalog, not a viewing-session diary.
+
+The UI accepts minutes, mm:ss, or hh:mm:ss and offers bookmarks separately
+from Mark watched. Started units appear in Continue watching and the catalog's
+In progress filter. Completing or resetting a unit clears its bookmark; the
+UI's completion undo restores the previous position.
+
+The authenticated save_resume_position RPC supports absolute set and atomic
+relative add operations under the existing user RLS policies. Negative positions
+and positions beyond a known runtime are rejected. Adding to a completed unit
+requires an explicit absolute position to start it again. Relative additions
+must not be retried automatically because they accumulate time.
+
+Anonymous bookmarks use the optional positions map in the existing version 1
+local-progress format, preserving compatibility with old backups. Exports and
+restores retain positions. Account merge imports device-only bookmarks, gives
+completed units priority, and keeps an existing cloud bookmark when both sides
+have one. History records position updates with their timestamps.
 
 ## Anonymous-First Tracking
 
@@ -52,6 +77,7 @@ only what is needed to reconstruct progress, for example:
 type LocalProgress = {
   version: 1;
   watchedUnitIds: string[];
+  positions?: Record<string, number>; // watch-unit ID to resume seconds
   updatedAt: string;
 };
 ```

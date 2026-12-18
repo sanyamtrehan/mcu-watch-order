@@ -1371,3 +1371,11 @@
   color: #07304a;
   font-weight: 800;
 }
+
+.resumePanel { padding: clamp(1rem, 3vw, 2rem); }
+.resumePanel header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.resumePanel article { padding-block: 1rem; border-top: 1px solid rgb(138 190 255 / .2); }
+.resumePanel small, .resumePanel > p { color: var(--muted); }
+.resumePanel button { background: rgb(36 215 255 / .08); border: 1px solid rgb(36 215 255 / .3); color: var(--cyan); border-radius: 6px; min-height: 44px; padding: .6rem .9rem; cursor: pointer; }
+.resumePanel button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.resumePanel button:disabled { cursor: wait; opacity: .5; }

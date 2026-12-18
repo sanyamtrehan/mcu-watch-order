@@ -397,3 +397,8 @@
   .catalogShortcuts > div:last-child > button { flex: 1; }
   .dataMenu { flex: 0 0 auto; }
 }
+
+.gridEpisodeActions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem; }
+@media (max-width: 600px) {
+  .gridEpisodeActions { grid-column: 2; justify-content: flex-start; }
+}

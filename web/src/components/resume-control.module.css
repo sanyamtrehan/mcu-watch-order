@@ -1,0 +1,8 @@
+.control { position: relative; font-size: .8rem; color: var(--cyan, #60d8f4); margin-block: .5rem; }
+.control summary { cursor: pointer; padding: .5rem; }
+.control form { display: grid; gap: .65rem; padding: 1rem; border: 1px solid #344753; background: #101820; color: #edf4f7; min-width: min(230px, 65vw); }
+.control input { width: 100%; min-width: 0; padding: .65rem; border: 1px solid #536371; border-radius: 4px; color: #fff; background: #080f16; font: inherit; }
+.control button { padding: .65rem; border: 1px solid #60d8f4; border-radius: 4px; color: #60d8f4; background: #132531; cursor: pointer; }
+.control button:disabled { opacity: .5; cursor: wait; }
+.control p { color: #ffb4b4; }
+.control :focus-visible { outline: 2px solid #60d8f4; outline-offset: 3px; }
